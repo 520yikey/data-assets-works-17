@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html data-page-node-id="8xs2gxbcgiynAn2KRiroRc" lang="zh-CN">
+<head data-page-node-id="18TtCUznZiC0BkkOqyHtbX">
+<meta data-page-node-id="KsK0PB0tdaU8rtF8vrMlGE" charset="UTF-8">
+<meta data-page-node-id="n0G37i6RkG7pFzP7nqooaZ" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="PJusG52nRxC1l36X1sICcj" data-pnid-children="iu0gcAauLJflBXbEhZIaVD">三维大场景与校园三维模型案例</title>
+<style data-page-node-id="TnkZZaRinkEbLah7MMOFoF" data-pnid-children="hQbaEj7Pp0bpqVfWlbDqYw">
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --ink:#1f2937; --muted:#64748b;
+    --line:#e2e8f0; --brand:#2f6fed; --brand-soft:#eaf1ff;
+    --green:#0f9d76; --green-soft:#e7f8f1; --amber:#d97706; --amber-soft:#fff5e6;
+    --purple:#7c5cd6; --purple-soft:#f2edff; --shadow:0 6px 24px rgba(31,41,55,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.7}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(246,248,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:16px;letter-spacing:.3px}
+  .logo span{color:var(--brand)}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+  nav.links a{color:var(--muted)}
+  nav.links a:hover{color:var(--brand)}
+  .hero{background:linear-gradient(135deg,#eaf1ff 0%,#f0fdf8 100%);border-bottom:1px solid var(--line);padding:58px 0 46px}
+  .hero h1{font-size:38px;line-height:1.25;margin:0 0 14px;letter-spacing:-.5px}
+  .hero p{margin:0;color:var(--muted);max-width:760px;font-size:15px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:12px;padding:10px 18px;min-width:130px}
+  .stat b{display:block;font-size:22px;color:var(--brand)}
+  .stat small{color:var(--muted)}
+  section{padding:46px 0}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:25px;margin:0 0 6px}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px}
+  .kicker{display:inline-block;font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+  .grid{display:grid;gap:18px}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .cat h3{margin:0 0 6px;font-size:16px}
+  .cat p{margin:0;font-size:13px;color:var(--muted)}
+  .cat .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+  .cases{grid-template-columns:repeat(2,1fr)}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .thumb{height:158px;border-bottom:1px solid var(--line);display:block;width:100%}
+  .case-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+  .case-top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .num{font-size:12px;color:#94a3b8;font-weight:800}
+  .case h3{font-size:17px;margin:0;line-height:1.4}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+  .tag{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+  .tag.g{background:var(--green-soft);color:var(--green)}
+  .tag.a{background:var(--amber-soft);color:var(--amber)}
+  .tag.p{background:var(--purple-soft);color:var(--purple)}
+  .case p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .case .point{font-size:13px;background:#f8fafc;border-left:3px solid var(--brand);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:12px}
+  .case .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700}
+  .pill.hi{background:var(--green-soft);color:var(--green)}
+  .pill.mid{background:var(--amber-soft);color:var(--amber)}
+  .pill.low{background:#f1f5f9;color:#64748b}
+  .pitfalls{grid-template-columns:repeat(3,1fr)}
+  .pit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .pit h4{margin:0 0 6px;font-size:14.5px}
+  .pit p{margin:0;font-size:13px;color:var(--muted)}
+  .pit b{color:var(--amber)}
+  .demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tabs button{border:1px solid var(--line);background:#f8fafc;color:var(--muted);padding:7px 16px;border-radius:99px;font-size:13px;cursor:pointer;font-family:inherit}
+  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .stage{border:1px dashed var(--line);border-radius:12px;background:#fbfcfe;padding:8px}
+  .stage svg{width:100%;height:auto;display:block}
+  .stage .hidden{display:none}
+  .note{font-size:12px;color:#94a3b8;margin-top:10px}
+  .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative}
+  .step .badge{position:absolute;top:16px;right:18px;font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:2px 10px}
+  .step h3{margin:0 0 8px;font-size:16px;padding-right:70px}
+  .step ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+  .step li{margin-bottom:5px}
+  .spotlight{display:grid;gap:16px}
+  .spot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);display:grid;grid-template-columns:164px 1fr;gap:22px}
+  .spot-aside{border-right:1px solid var(--line);padding-right:18px}
+  .spot-aside .when{font-size:12px;color:var(--brand);font-weight:800}
+  .spot-aside .who{font-size:17px;font-weight:800;line-height:1.35;margin:6px 0}
+  .spot-aside .kind{font-size:11.5px;color:var(--muted)}
+  .spot h3{margin:0 0 8px;font-size:16px}
+  .spot p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  .metrics{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .metric{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;color:var(--muted)}
+  .metric b{color:var(--brand);font-size:13px}
+  .spot .tech{font-size:12px;color:var(--green)}
+  .spot .src-link{font-size:12px}
+  @media(max-width:760px){.spot{grid-template-columns:1fr}.spot-aside{border-right:none;border-bottom:1px solid var(--line);padding:0 0 12px}}
+  .src{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:13px;color:var(--muted)}
+  .src ol{margin:8px 0 0;padding-left:20px}
+  .src li{margin-bottom:5px}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;text-align:center;color:#94a3b8;font-size:12px}
+  @media(max-width:900px){.grid-4,.grid-2,.cases,.pitfalls,.plan{grid-template-columns:1fr}.hero h1{font-size:29px}}
+</style>
+</head>
+<body data-page-node-id="4XZXRAyzxsBwQdgufTD0RT">
+
+<header data-page-node-id="CnPF5oszcDmw6v6lXZUy0R" class="nav">
+  <div data-page-node-id="OnSREJx35EzZ85P0StjXG4" class="nav-inner">
+    <div data-page-node-id="H1ViE6yhsuKLyUxEsAKZSz" class="logo"><!--pnid:Xidvc6ySBpImtaiVsRUiiB-->三维场景<span data-page-node-id="4b1UixioAeLGsidYgyJPLE"><!--pnid:FBS4boU5ELotD6ZFe4rMmJ-->案例集</span></div>
+    <nav data-page-node-id="iOxZMEAyRRElX946j7aZTR" class="links">
+      <a data-page-node-id="u7DZyV9Az2mAG6kWWZ6Hmi" href="#overview"><!--pnid:gkGW3eVoXSA2wyLCz3NXV1-->场景概览</a>
+      <a data-page-node-id="N3IKbQLh6F6D39j0Jwcsmy" href="#cases"><!--pnid:ca0ppnQGtP0lfi7VXZK0du-->典型案例</a>
+      <a data-page-node-id="zyaXWEBp0cDoOsuFLb814F" href="#real"><!--pnid:Bnn4uonvgHQkG1pWIvLjoC-->真实落地</a>
+      <a data-page-node-id="VzCuxwPnRxi3tgfPVNrsun" href="#compare"><!--pnid:vZGFxrnwMhDvBsnHUHJz5z-->技术选型</a>
+      <a data-page-node-id="7BO9YVN5cdmaFoCD5Aofzh" href="#demo"><!--pnid:iCNrBJTFoRxrfAY57W97T2-->平面到三维</a>
+      <a data-page-node-id="EaAqyIuFTmPlxTQGTUjOjq" href="#pitfalls"><!--pnid:EGgaW6vtIoMcjwhH7TMVh6-->避坑清单</a>
+      
+    </nav>
+  </div>
+</header>
+
+<div data-page-node-id="yqifHzGYykX1yxHXL7391I" class="hero">
+  <div data-page-node-id="IXEIF1zNlb0wIglduHgKHC" class="wrap">
+    <h1 data-page-node-id="8RLL09WTJy5yeqjnJozT5R"><!--pnid:BoHVAQxjmGS4kn0HXfAOcl-->三维大场景与校园三维模型案例</h1>
+    <p data-page-node-id="goHM3DKAqyInsTGiQBIirZ"><!--pnid:oEvwkJ1lToOICthbYFmYvB-->从高德地图上的智慧校园，到 Cesium 数字孪生大场景，再到 WorkBuddy 用九轮提示词把平面方案"升"成三维预览——把可直接借鉴的做法挑出来，供乡村农文旅可视化项目参考。</p>
+    <div data-page-node-id="bNYzbcCyCH7R0iFW4LlgcE" class="stats">
+      <div data-page-node-id="wtzK1p1iBmls8t4VYgWkpd" class="stat"><b data-page-node-id="GFiVktzcoXm6vPPqRMJ9aK"><!--pnid:eAxkJTGAGOPpkzWh3SIEpv-->14</b><small data-page-node-id="8yiQEM4hCL0LHNhH615lzV"><!--pnid:eVK0ywDBcG0Gcpy1KLEUfs-->精选案例</small></div>
+      <div data-page-node-id="hOfkmYr7Yn277MPtxRZjs9" class="stat"><b data-page-node-id="LOQ44FznkzOzEXhxoEzKuU"><!--pnid:PN3vXEw00Mmm5VBnegylLu-->4</b><small data-page-node-id="FOjCFqdKdbBy9owi41rxKz"><!--pnid:oTBztlrAp1bz0NVHtpIGoq-->技术路线</small></div>
+      <div data-page-node-id="3jz6lMVCkuyNCctOtn9oJG" class="stat"><b data-page-node-id="BApO5T9t08x5mscL3exm6o"><!--pnid:X3PmNKSbFI2ioNDrJ002qA-->6</b><small data-page-node-id="Q9MjLH3rRABa9FO0j4BdgM"><!--pnid:nT9mPD0Wjoh0KJGbWRzBOv-->关键避坑点</small></div>
+      <div data-page-node-id="FyaB0M5lYl9FGdr8uKY1Uc" class="stat"><b data-page-node-id="tzQfhsnx0qcFN8s705XEKL"><!--pnid:gwgTlbQfIRCMysDXnuQwMp-->2026</b><small data-page-node-id="w04VHmq94sSFYfhxVRvCJz"><!--pnid:7wGwFBFSNadKhl0ExVMNtJ-->最新落地案例</small></div>
+      
+    </div>
+  </div>
+</div>
+
+<section data-page-node-id="BJmdRU6vliv0saKaVC3PqV" id="overview">
+  <div data-page-node-id="KFWPrbBTC80gZhMSDOY4Xr" class="wrap">
+    <div data-page-node-id="HyO8taYrWlVPsJURCzBMOs" class="sec-head"><span data-page-node-id="7ftmRS9Cb9ceVz8gTo31Q1" class="kicker"><!--pnid:f8g0Mcv9TcpGiiU1IlCg24-->场景概览</span><h2 data-page-node-id="20kqgcksgxrOOUMHwwVpnZ"><!--pnid:oQoB2OZXqa4z9HE0wwc5Rm-->四条主流路线，对应四种需求</h2><p data-page-node-id="20L3pVcSvilOa91bEUBjJL"><!--pnid:bBw91LNRz1aJg67c2zrfCU-->先判断你要的是"能看的展示"还是"能查的系统"，再决定技术栈。</p></div>
+    <div data-page-node-id="X4slb12W8YktVLDY2lzs3w" class="grid grid-4">
+      <div data-page-node-id="uPpYLsUfUW80URAy0ZiGS5" class="cat"><h3 data-page-node-id="dM3uiGiNkxjRkYD0zO4GHt"><i data-page-node-id="I6D59yUIlJnAwEgWkVfy7i" class="dot" style="background:#2f6fed"></i><!--pnid:MEjW0XpkZcn92U6N25YHEU-->地图上的三维</h3><p data-page-node-id="NWOVUdw5g329SJRo6MM454"><!--pnid:ggeeuR4HoqhbFUgK2H1Cx5-->高德 JS API 2.0 + GLTF / Three.js。底图是真地图，模型落在真实经纬度上，适合导览与位置叙事。</p></div>
+      <div data-page-node-id="M797ErJ0y3FTurmiwXApD0" class="cat"><h3 data-page-node-id="KnYcghgwgMUNORqmfH1KKv"><i data-page-node-id="sqr33sBlXoUJPr4SxKPEOB" class="dot" style="background:#0f9d76"></i><!--pnid:XRul3dGuiw3REyRECGaVsl-->数字孪生大场景</h3><p data-page-node-id="V1t3JYhC5MfF3qanvEmwjb"><!--pnid:juvjEUmHW2mYLeWU7ec4e6-->Cesium + 3D Tiles。地形与建筑瓦片流式加载，全校区、多楼栋、地下管线都能装下。</p></div>
+      <div data-page-node-id="VmZc2zr9XQocWRfX5n6DOv" class="cat"><h3 data-page-node-id="HTSalxwG5hppODtp02fMFy"><i data-page-node-id="y7rasZy2CvnD5ALzLapQIw" class="dot" style="background:#d97706"></i><!--pnid:rtjGD43mdLrh3Rk5EkuEcf-->纯代码轻量场景</h3><p data-page-node-id="8ia7aVq7NUo2Bhke4zlOOH"><!--pnid:CkIS1uclzoSe19b38G04Ox-->Three.js 体块 + 程序化贴图。无需建模素材，轮廓和配色决定"像不像"，适合快速原型与大屏。</p></div>
+      <div data-page-node-id="sJMFBnlkQnMXoJKwg2EeiP" class="cat"><h3 data-page-node-id="QQXHUyCc3iDKpoUJtrFe0F"><i data-page-node-id="DStlrYfBEYVb7iysSPFXPb" class="dot" style="background:#7c5cd6"></i><!--pnid:6m0fVtSxgxhObTKZ7olWsW-->可核对的设计工具</h3><p data-page-node-id="Gl5BS71l5L1zU8qU2Y0knq"><!--pnid:9EpmzC2FkQ7RYESsu2tGCa-->米制平面 → 保存快照 → 三维预览。三维不是另画一套，而是把已确认方案换个角度展示。</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="pWPqEc5WmdKsQBEA7xcbvx" id="cases">
+  <div data-page-node-id="FvrPPm9JLZO96X14TZGr7y" class="wrap">
+    <div data-page-node-id="zQvMOIYrrDvFcvD3TzbZMN" class="sec-head"><span data-page-node-id="gP0V0MlHuiJhyLb5nZ7ixW" class="kicker"><!--pnid:SQwK4KutyuNv62QAH4XFqe-->典型案例</span><h2 data-page-node-id="biWx0lqJnpaIeNqPzyLwnO"><!--pnid:iX5FkCyKhEQLIKS2JmlgYJ-->八个可拆解的参考样本</h2><p data-page-node-id="4r3yQIboyaap3lmPLvHFXu"><!--pnid:tvFl30TK1r5vf8nDPAfERe-->每张卡片标出技术栈与最值得抄的一点。点击底部来源可读原文。</p></div>
+    <div data-page-node-id="bEJV3XHQMHfwnuMiPS7uMv" class="grid cases">
+
+      <article data-page-node-id="QMLBCbYH5fpqOJkEUOlonY" class="case">
+        <svg data-page-node-id="4rn4Noiu5FV8t9wlDcPBiz" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="Bz9gaFncYdgVUMy0XA7KlW" fill="#eaf1ff" height="158" width="400"/>
+          <path data-page-node-id="ajvdN0wRPWF9sNXkh1YGU6" d="M0 110 L400 70" stroke="#c7d9f7" stroke-width="16"/>
+          <path data-page-node-id="Z6wlPhzN0r0ttQg4j5XRcy" d="M140 0 L200 158" stroke="#c7d9f7" stroke-width="10"/>
+          <rect data-page-node-id="WD7lA88iN396PlBm4Sb4hP" fill="#7fa8ec" height="34" rx="3" width="52" x="60" y="42"/>
+          <rect data-page-node-id="sUoKF6nIq347LASZzkpi3j" fill="#7fa8ec" height="40" rx="3" width="66" x="250" y="82"/>
+          <rect data-page-node-id="PNpY3llSpakPjVRma4zulu" fill="#a9c4f3" height="30" rx="3" width="42" x="300" y="26"/>
+          <circle data-page-node-id="zVA6DvfMHdDsjF4dVK5p6S" cx="86" cy="38" fill="#2f6fed" r="7"/><path data-page-node-id="4XVN4IUxGwjQd7XMyQVaXX" d="M86 45 L86 63" stroke="#2f6fed" stroke-width="2"/>
+          <circle data-page-node-id="sC8xGp5xBlHQH1z0Sbn5uV" cx="283" cy="78" fill="#0f9d76" r="7"/><path data-page-node-id="lN0u8SnYYwA62TY13j7Rpf" d="M283 85 L283 100" stroke="#0f9d76" stroke-width="2"/>
+          <text data-page-node-id="FVSuP6wXIyBRw6pWQrLe2x" fill="#64748b" font-size="11" x="18" y="145"><!--pnid:PBHCGGB1yBxnn5e5vUv9HA-->AMap 3D 视图 · 控件 · 标注 · 路径动画</text>
+        </svg>
+        <div data-page-node-id="eJHz7s8AAo0a23Go9ol117" class="case-body">
+          <div data-page-node-id="Vjg5hrYhMyORJDfySQxEIn" class="case-top"><span data-page-node-id="oysyGvafRhhrJb1ZFbgj6t" class="num"><!--pnid:uEW1P2eFzdywB8BG4iiEjq-->01</span><h3 data-page-node-id="16oYbPot2VcXcdJ4jndwlh"><!--pnid:L2AvCGgayCPp7Z9tQsSKAw-->智慧校园 WebGIS 入门实战</h3></div>
+          <div data-page-node-id="2zl2vFHiP3yYICTiapbfgT" class="tags"><span data-page-node-id="hepdAGu1oJiYRau4rNMuvB" class="tag"><!--pnid:tRfn6aA5zG5Puyqawrsgtz-->高德 JS API 2.0</span><span data-page-node-id="8tJrWA83mnhSi3BvGyPYxh" class="tag g"><!--pnid:bRKTYkS3SAH8sA7NEEAbGw-->viewMode: 3D</span><span data-page-node-id="gWSonAJySzwunazjr9rGxN" class="tag a"><!--pnid:iNkAELtleBfnFJYvvbf36q-->路径规划动画</span></div>
+          <p data-page-node-id="xDNeqrBgEeRTSuw4wRWRM7"><!--pnid:2nvo6tSvBg1Y0fsLCssGRY-->用高德 JS API 做一个校园小案例：地图展示、工具条/比例尺/罗盘控件、标注点、所在打卡、驾车路径规划动画，附完整代码。</p>
+          <div data-page-node-id="rZ384LpBYr1WNBoPrUtzFI" class="point"><!--pnid:Va2BDc9WCM3bCuCMflLOhc-->值得抄：先跑通"底图 + 控件 + 标注"这条最小链路，再谈模型。3D 视图只差一个 <code data-page-node-id="ZtA4gWd9j7fUQ52lvqMMDK" data-pnid-children="2AMDg8l4esCXZD2UfZKUNk">viewMode:'3D'</code><!--pnid:f1bsJfV2vVqZwH5lCXYqYx--> 和俯仰角。</div>
+          <div data-page-node-id="C4HLeuxCV3LZBsORG96R3b" class="foot"><span data-page-node-id="lxUaSOMg3NGeg0oatyE8r3"><!--pnid:NcmEAYBzpILTJXfT7iL3sJ-->来源：qidao123 实战帖</span><a data-page-node-id="099bVuolk9t6V4RqmJmgOW" href="https://www.qidao123.com/bbs/thread-379239-1-1.html" rel="noopener" target="_blank"><!--pnid:t2lLkUHfyLIO4yqfqaxxBp-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="l0IKW8nAWBrwDJ8BGkUMmJ" class="case">
+        <svg data-page-node-id="zZ4BoeoMlcqmCyzjqY0dd0" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="EiJjk9KTw0nEyTx2MMPQ1h" fill="#e7f8f1" height="158" width="400"/>
+          <path data-page-node-id="dUyMxkTtX7ICkO9NAWH4fJ" d="M40 118 L140 88 L240 118 L140 148 Z" fill="#c5e8d8"/>
+          <path data-page-node-id="zpQzEzQnBOVr9SwpCxM6Mk" d="M40 118 L40 70 L140 40 L140 88 Z" fill="#8fd2b5"/>
+          <path data-page-node-id="QPbKT7PKf3HnurLEA83nf2" d="M140 88 L140 40 L240 70 L240 118 Z" fill="#a9ddc5"/>
+          <path data-page-node-id="7nLIucYfqgtkB46M6yl4QY" d="M170 100 L250 76 L310 100 L230 126 Z" fill="#e7f8f1" stroke="#0f9d76" stroke-width="1.5"/>
+          <path data-page-node-id="npFBs602Wq3tSuMnrPYpAq" d="M170 100 L170 62 L250 38 L250 76 Z" fill="#5cbf98"/>
+          <path data-page-node-id="N936kHSdnZVBigzZXoyeuX" d="M250 76 L250 38 L310 62 L310 100 Z" fill="#0f9d76"/>
+          <text data-page-node-id="JUEyr4CZM59I0o26k366PY" fill="#64748b" font-size="11" x="18" y="26"><!--pnid:TpxSlpAXNihT8Wuj0Om5Wi-->GLTF 建筑落位 · 坐标转换 · LOD</text>
+        </svg>
+        <div data-page-node-id="Yf35d1Jl5UpmXCNHRVSIsl" class="case-body">
+          <div data-page-node-id="Q4U5zbKuFoDaOMzdD8kpMm" class="case-top"><span data-page-node-id="ZOkdVLZfUQqc1tSxOpYVlk" class="num"><!--pnid:bnYaMhf6KwVJIwCuDjG0dD-->02</span><h3 data-page-node-id="OL5bbtB8foMDDYfbHxmuX9"><!--pnid:pzc1XWmc7R4ZNsxMTN1mrO-->Vue3 + GltfLoader 学校三维地图</h3></div>
+          <div data-page-node-id="bE6maKTNbougmBwtZ4mSzN" class="tags"><span data-page-node-id="ARmWZoRsYwIPJzANgKwK6J" class="tag"><!--pnid:cbrlYB0xArO5L54bq429nk-->Vue 3</span><span data-page-node-id="PXl2wo1t0YL1S01mSj3Os0" class="tag g"><!--pnid:wWDjwmQwNEpAdeJ0YGb0vM-->GLTF / GLB</span><span data-page-node-id="EpH7x5SHJNBpFzzi6VESPp" class="tag p"><!--pnid:xlVM2Tt3sxBKaMrnqAKF0k-->坐标校准</span></div>
+          <p data-page-node-id="qFdQAPjj3o6AAPVWY5Y6Yw"><!--pnid:g2h72bfviQsEJ5S4oxOmdH-->高德地图加载学校建筑 GLTF 模型：AMapLoader 加载 3D 地图，GltfLoader 载入模型，convertFrom 做坐标转换，setPosition / scale 校准位置尺寸。</p>
+          <div data-page-node-id="YQwXhJ9Liv10q8080njMN1" class="point"><!--pnid:srdeDEth1cKt2mSkkljlIb-->值得抄：量化阈值很实用——单模型面数 ≤ 50 万、纹理 ≤ 2048×2048；重复教学楼用实例化渲染，校区大时按层级动态加载。</div>
+          <div data-page-node-id="RdqB0hCYwwUEFsK4TLFKXZ" class="foot"><span data-page-node-id="CBaO10J4ldnOmWLGnS3QzD"><!--pnid:kzfpZQZq3N0ccZgzqvpq2S-->来源：CSDN 文库问答</span><a data-page-node-id="uhxjqNGncH37pNrKIKTcgD" href="https://wenku.csdn.net/answer/twzv8tiq7kr8" rel="noopener" target="_blank"><!--pnid:SoMp1JZA3syudCVqvDSdOu-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="tXZZ9O69uljyVGzVkfcZfI" class="case">
+        <svg data-page-node-id="eUZ5lp5Yi8r57DanZuQqVE" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="XV9DOp1Zhxym8xySU3dlyY" fill="#fff5e6" height="158" width="400"/>
+          <circle data-page-node-id="GYFR1TNVJoXQMhSlUm8MbG" cx="200" cy="80" fill="none" r="52" stroke="#f3c98b" stroke-dasharray="5 5" stroke-width="2"/>
+          <circle data-page-node-id="Fdv6kZgB2o7Z7WJo4IudtU" cx="200" cy="80" fill="none" r="34" stroke="#e6ad5e" stroke-width="2"/>
+          <path data-page-node-id="2gcjjDBe7CoYs9bRLPXt2D" d="M200 28 Q258 80 200 132" fill="none" stroke="#d97706" stroke-width="2.5"/>
+          <rect data-page-node-id="KntW6JTFyImN28NcWgl9Uf" fill="#d97706" height="36" rx="3" width="56" x="172" y="62"/>
+          <path data-page-node-id="9SvPPrgsj1aixzO8PzDwMz" d="M172 62 L200 46 L228 62" fill="#f2ad52"/>
+          <circle data-page-node-id="6LZ6cOokxpwyLKIU6BFF8Z" cx="200" cy="80" fill="#fff" r="6"/>
+          <text data-page-node-id="r8XBITtjWX7hPdXoOAfTOJ" fill="#64748b" font-size="11" x="18" y="145"><!--pnid:754VbXKQZ5DTsJzjkQe9GC-->高德底图 + Three.js 渲染 + Tween.js 动画</text>
+        </svg>
+        <div data-page-node-id="V3EBVf8KZtRg4K1AK5X7XA" class="case-body">
+          <div data-page-node-id="IrBAMZhmMdbNWCC9b7xHwh" class="case-top"><span data-page-node-id="t3y2SbsTvlsd4UHWdzKQ6v" class="num"><!--pnid:nm5WMCOJuBZ7d3ZyQdHNGG-->03</span><h3 data-page-node-id="MwINQAkB3AVfb6Hkx1afWu"><!--pnid:lLIwfJiAOXo48zE14nkE0Q-->高德 + Three.js + Tween.js 融合</h3></div>
+          <div data-page-node-id="YYPp8gGVUkIkdg2m30Wxzw" class="tags"><span data-page-node-id="xHZwBHuNlaHGs71OQSMp41" class="tag"><!--pnid:ShWPiTu4b87DKja9xu3Q7E-->Three.js</span><span data-page-node-id="aD76ZYr7tx0MVYIW7gXGl1" class="tag a"><!--pnid:9slAk6XFFrp0nDK1YAj0OD-->Tween.js</span><span data-page-node-id="SgIosIgv2hOc26OSWmMnI1" class="tag g"><!--pnid:PDrMnKYKVzn41JlmdNPA2W-->PBR / 阴影</span></div>
+          <p data-page-node-id="E5HjVZ7EJ3Gimalo9VM0kY"><!--pnid:5hrI6dp4r4ZHpIy0vccych-->把 Three.js 的渲染能力接到高德地图上，Tween.js 控制模型运动轨迹：地理定位精准、材质光影丰富、动画节奏可控。</p>
+          <div data-page-node-id="wl9IFxdY4OVYrvUsucyNFj" class="point"><!--pnid:rOIocn5duIcRifuqLn1lNn-->值得抄：三者分工清晰——高德管 LBS 定位，Three.js 管渲染表现，Tween.js 管动画。模型运动（如游览车、游船）特别适合这套组合。</div>
+          <div data-page-node-id="iSm98v8ItGpRKxSe9PqhmN" class="foot"><span data-page-node-id="54o7KBURINFHaVRzYPDNI3"><!--pnid:aqtAMrw5QYAaVbvcuzSFUW-->来源：百度智能云文章</span><a data-page-node-id="gI2j4C7jDjUW6KkBQYYm7E" href="https://cloud.baidu.com/article/4508827" rel="noopener" target="_blank"><!--pnid:LNIVSm0f6jlScXmDAI9jPa-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="iCnbmsBh19p3svQ0t6EZNn" class="case">
+        <svg data-page-node-id="qSNUdojaQ9uca7MREtDars" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="bmNPzCND2TbQZKKQG6eFcK" fill="#f2edff" height="158" width="400"/>
+          <g data-page-node-id="bWEvkWuFxbOfzusedy5mRo" stroke="#c7b6f0" stroke-width="1">
+            <path data-page-node-id="aheZcnLGMpCNHCTppdbEaB" d="M0 40H400M0 80H400M0 120H400M60 0V158M140 0V158M220 0V158M300 0V158M380 0V158"/>
+          </g>
+          <rect data-page-node-id="jMinM8oEQM3ZbTmWzrj59Y" fill="#7c5cd6" height="40" opacity=".85" rx="3" width="56" x="84" y="50"/>
+          <rect data-page-node-id="IGikGW4DeV128YTk1m7cYu" fill="#7c5cd6" height="30" opacity=".85" rx="3" width="56" x="224" y="88"/>
+          <path data-page-node-id="iGaqYSoGpRx8qhQbg6oFie" d="M112 50 L252 88" stroke="#7c5cd6" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle data-page-node-id="4XESx9flkSUcv4bwPO2E18" cx="112" cy="50" fill="#fff" r="5"/><circle data-page-node-id="YT8vJjnRDQ9r5d2GS3Kjst" cx="252" cy="88" fill="#fff" r="5"/>
+          <text data-page-node-id="akaQjLjyMB3glkJEwlmOtI" fill="#64748b" font-size="11" x="18" y="26"><!--pnid:xFs4CNg5lC2Dhrnj5OQBVg-->lngLatsToCoords · 相机每帧同步</text>
+        </svg>
+        <div data-page-node-id="crhiAQjfmBklCoI6uAgm6a" class="case-body">
+          <div data-page-node-id="i3SZkhe48ydaVWtOG3VPOj" class="case-top"><span data-page-node-id="iZLIv9aUgBdEp6DpLABOVH" class="num"><!--pnid:8rQb2H8Z9mcD2cVftOLhaV-->04</span><h3 data-page-node-id="XAWNwt6MWGC6q4kD7VnmH0"><!--pnid:viPigj1edp0tSw85rRuX59-->GLCustomLayer 接入 GLTF 实战</h3></div>
+          <div data-page-node-id="ktNRpyltCEr5Js4b0DNBeh" class="tags"><span data-page-node-id="4ceXsYX53Fkmq9xEd5Poyc" class="tag"><!--pnid:e0huhaxWVhPRh6sZUszlUx-->GLCustomLayer</span><span data-page-node-id="HAeOnGPknpwe9dWEVlSCpn" class="tag p"><!--pnid:3mkRUhvMgI4FW9afa5HQuK-->customCoords</span><span data-page-node-id="rUcTrHsYhBGqPdAqOBx7t5" class="tag g"><!--pnid:9RyOxBq1cYagSRW2HVeC2K-->Vue 3</span></div>
+          <p data-page-node-id="7WGbEmhENPheIMyNeL4EFW"><!--pnid:QmDygxlPPQ9xKPq2Yl9S7n-->高德 3D 模式负责底图、相机和地图交互，Three.js 通过 GLCustomLayer 复用 WebGL 上下文渲染 GLB 模型，每帧同步相机参数。</p>
+          <div data-page-node-id="O5e7gpksJqQsBXOal4Vlx2" class="point"><!--pnid:D05yFrTxIB7xaF4BYyCwO8-->值得抄：核心只有三件事——复用 WebGL 上下文、每帧对齐相机、用 customCoords.lngLatsToCoords 把经纬度转成场景坐标。Key 与环境密钥放环境变量。</div>
+          <div data-page-node-id="8DXQZjgicAu66s70xolKbT" class="foot"><span data-page-node-id="aVJyMoBVBf3xTdmXRMEQvW"><!--pnid:Hh4yS98t87smjWsE75me0s-->来源：稀土掘金</span><a data-page-node-id="Ri4YgUaBcqENxhLGugUV92" href="https://juejin.cn/post/7712326912941146139" rel="noopener" target="_blank"><!--pnid:n17wItcVgpVShwKjJ2Xuyh-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="ioQdIJoKG2KWvqAqFviJTl" class="case">
+        <svg data-page-node-id="J43cUFxtgOnBdswc7rvhQB" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="WG7G34OLvCfb2qPv8psH0y" fill="#eaf1ff" height="158" width="400"/>
+          <path data-page-node-id="ldFbJShuqggu2Vu6iX61He" d="M30 120 Q120 60 200 100 T370 60" fill="none" stroke="#9dbcf0" stroke-width="8"/>
+          <g data-page-node-id="xPvaYLZGMgbyy7MYDo3QzJ" fill="#2f6fed">
+            <rect data-page-node-id="5uj9nOBC7ZySGtKtOIyUyY" height="22" width="26" x="60" y="80"/><rect data-page-node-id="hKJvV7MZMUjWaGUioHPENC" height="24" width="26" x="96" y="70"/>
+            <rect data-page-node-id="wwEMHg1uijzymsyEyP6Xoi" height="20" width="26" x="136" y="78"/><rect data-page-node-id="NMriwHLSW6MwW2GuLogBDF" height="20" width="26" x="176" y="88"/>
+            <rect data-page-node-id="OyO7OjzmWTS5Gznjfajov2" height="18" width="26" x="216" y="96"/><rect data-page-node-id="gJFuQEZUPvBxmAJgJE8AUh" height="20" width="26" x="256" y="84"/>
+            <rect data-page-node-id="YwiI7vvahgPi0o30RQGqmm" height="22" width="26" x="296" y="70"/><rect data-page-node-id="3mZON0bKLtvn8W12Ey2nmm" height="22" width="26" x="336" y="62"/>
+          </g>
+          <g data-page-node-id="sBkXnjaPtdmI5UhlSWQInk" opacity=".8" stroke="#fff" stroke-width="2"><path data-page-node-id="16xgCba1YHSZn8eGrZc0aC" d="M40 40H360M40 140H360M40 30V145M360 30V145"/></g>
+          <text data-page-node-id="0pruzvvRZ6QhUUd26LG38f" fill="#64748b" font-size="11" x="18" y="26"><!--pnid:1vkI6Ms9JF4iGFUrQwVYnr-->3D Tiles 瓦片流式加载 · 全校区</text>
+        </svg>
+        <div data-page-node-id="m2Yrzkk3dSWDwgCLzaC4UW" class="case-body">
+          <div data-page-node-id="phAbm6UbkTy7WjY6X3ap5g" class="case-top"><span data-page-node-id="vgRSPkQxmPPZiNojY9pbUV" class="num"><!--pnid:qowwDgliM3dpD883cOuAlg-->05</span><h3 data-page-node-id="eQ481MrwbhQ1YgnZ9XFeXC"><!--pnid:PEYQFpTbXnERReNyk5nYTU-->数字孪生智慧校园（Cesium + 3D Tiles）</h3></div>
+          <div data-page-node-id="kl616B8xVT3FRhcT0vts9y" class="tags"><span data-page-node-id="gI2e8RPIPbmeobS1Aq9Mvl" class="tag"><!--pnid:PiXB84qfgZCG1R4Sq2Z3Vu-->Cesium</span><span data-page-node-id="C8cvFgSXcsbnHa3VRMv5zN" class="tag g"><!--pnid:hG3RpQc9tpkMpgWnvoPO9T-->3D Tiles</span><span data-page-node-id="weRFk5FUhSUepxgEmae3NW" class="tag a"><!--pnid:DuxSOWMIklVWEQk17dcwMg-->全校区</span></div>
+          <p data-page-node-id="lS9tRgMuGK94T4aadZeD6v"><!--pnid:q7gl3Gf8p2mClRPNWh16hO-->几十栋楼、几百个房间，叠加地下管线、停车场、消防疏散路径。Cesium + 3D Tiles 天然支持大范围地形与建筑的流式加载。</p>
+          <div data-page-node-id="nzj3rJCu4uWf1dqkDr2Xts" class="point"><!--pnid:y2CgU9wXh09VWeS3GZ4vfs-->值得抄：面数目标很明确——单栋楼 ≤ 50 万三角面，整个校园 ≤ 300 万；普通办公电脑上超过这个量级帧率会掉到 30 以下。</div>
+          <div data-page-node-id="RPujnGbYS9qYCoFyhfikdn" class="foot"><span data-page-node-id="aR7S4zmW6B5xxhjGHS7yMq"><!--pnid:0xLD5p1maPjxiZHqyKZEWb-->来源：CSDN DevPress</span><a data-page-node-id="nFZLsXA6ruZ8KZpgnAWdmt" href="https://devpress.csdn.net/v1/article/detail/165744768" rel="noopener" target="_blank"><!--pnid:K2K5mFu3MgZWYxSHiOoG94-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="m6El6aSsqZFNy6vMQtbSSl" class="case">
+        <svg data-page-node-id="905PZ1DKWFuX6Lz6ei9fPR" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="zJe0lX1NkKSqrrNnPj0yp8" fill="#f8fafc" height="158" width="400"/>
+          <rect data-page-node-id="MRm3coDAGCUPVmd0Vbnwjr" fill="#fff" height="102" rx="6" stroke="#e2e8f0" width="332" x="34" y="28"/>
+          <g data-page-node-id="j7Dte4f4qIFFNXVBBpMS2c" fill="#a9c4f3"><rect data-page-node-id="K2VZ9j22rH1xrJU6D4zGOw" height="30" width="54" x="56" y="52"/><rect data-page-node-id="Jje4XprNsHpcTIwkwbDArE" height="30" width="54" x="124" y="52"/><rect data-page-node-id="Jqgmx5VOZqCWHLqWHMil1s" height="30" width="54" x="192" y="52"/></g>
+          <path data-page-node-id="Dv8sy5iwXoHkWeutA9Uhab" d="M56 52 L83 38 L110 52" fill="#7fa8ec"/><path data-page-node-id="YAorZdUSudRMnR52q8yziw" d="M124 52 L151 38 L178 52" fill="#7fa8ec"/><path data-page-node-id="qotgVeE5ToKacp9CRVw6Iu" d="M192 52 L219 38 L246 52" fill="#7fa8ec"/>
+          <rect data-page-node-id="yHboDteqTzxtaWVJGUAkrL" fill="#e2e8f0" height="8" width="270" x="66" y="98"/>
+          <circle data-page-node-id="iEINCdY2xlfTrsrYpYliY2" cx="290" cy="66" fill="#d97706" r="12"/><path data-page-node-id="c3FRkkRyIoJO0VEBjU9pci" d="M290 54v24M278 66h24" stroke="#fff" stroke-width="2"/>
+          <text data-page-node-id="lzHf1Tt1CuBVdtFvTgflTZ" fill="#64748b" font-size="10" x="48" y="120"><!--pnid:r3dpNFQtmCcZfOdGcNb1fZ-->体块 + 坡屋顶 + 立面贴图</text>
+        </svg>
+        <div data-page-node-id="6ygwYOISnOmrsqjxSCGt2S" class="case-body">
+          <div data-page-node-id="Xb2T0zv6tVCZIoe61eme4m" class="case-top"><span data-page-node-id="T9CO4BZ09MnJzg9J0gxLkF" class="num"><!--pnid:paAMpAgIPsvxSt3KdhtWne-->06</span><h3 data-page-node-id="acyvUVyV4CdLe4hjNaLBrX"><!--pnid:ocUnjCaelGjegQlHPeWYrk-->零素材纯代码还原小学三维大屏</h3></div>
+          <div data-page-node-id="DDyxzjOvFLFG8bwQBuduB6" class="tags"><span data-page-node-id="NUax1RGfne6P7dDdGffWra" class="tag"><!--pnid:a4bcf9ybmcJztMc6cT02O4-->Three.js</span><span data-page-node-id="l0ZBW6wpylTccxsmu0kyFC" class="tag a"><!--pnid:5hyDkemTi3ljaYNa2fygLq-->中保真</span><span data-page-node-id="ult1EjdAJEwYatyV3Vc2Jp" class="tag g"><!--pnid:J7vI9wLGxE78kFK9Elt7Zm-->程序化贴图</span></div>
+          <p data-page-node-id="qRiowGQc8V8wrTXrIZOmVD"><!--pnid:8p51sRa9Gb8k8GCMBA4rPi-->没有模型素材，用体块 + 坡屋顶 + Canvas 程序化贴图还原真实小学；钟楼、校门等地标单独精建，配色取自实拍照片。</p>
+          <div data-page-node-id="TaF9v7cG6IWPhynX0SsozJ" class="point"><!--pnid:yP4kGHSZZIFtmMt0psA0uu-->值得抄：大屏观看距离 40–250 米，决定"像不像"的是轮廓和配色，不是细节；scene/ 目录完全不 import Vue，三维逻辑与界面解耦。</div>
+          <div data-page-node-id="C8hThV6fhBoxWQVNR8FBw5" class="foot"><span data-page-node-id="cCBWvOyz6smrWTrqx5IBNp"><!--pnid:3a2rJkgjkOeM4yiM5dusCy-->来源：Front Talk</span><a data-page-node-id="FS0T04SrfYcxDyF9TqlaQu" href="https://front-talk.com/news/j5W7k6zCkQ" rel="noopener" target="_blank"><!--pnid:e2sAv9idGKKMqytGponAst-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="kwxesVkFRn1AJcbo15MyKk" class="case">
+        <svg data-page-node-id="RbNxvQJltTJo6QofZEfnbU" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="JIakkNOBZ16sehoY5FJuTh" fill="#f2edff" height="158" width="400"/>
+          <rect data-page-node-id="du3JVntyu8p5Rn3V7i5boJ" fill="#fff" height="106" rx="6" stroke="#d9ccfa" width="150" x="26" y="26"/>
+          <g data-page-node-id="LcnSGtmgYrlK5ObTf5pzVb" fill="#c7b6f0"><rect data-page-node-id="hWHdngMsCA6DjgyzHchBD5" height="22" rx="2" width="42" x="42" y="42"/><rect data-page-node-id="HoD85g2cvzawL7pRUzIDBq" height="22" rx="2" width="42" x="42" y="74"/><rect data-page-node-id="b6j8QbGBUmvp01zPf2pf2u" height="14" rx="2" width="42" x="42" y="106"/></g>
+          <path data-page-node-id="30ZzpVsGUDWzYST39CfnLB" d="M100 40 L106 40 M100 55 L130 55 M100 70 L120 70" stroke="#7c5cd6" stroke-width="3"/>
+          <path data-page-node-id="qwA29WakoDdYkm3Gl932ZY" d="M176 79 H224" stroke="#7c5cd6" stroke-dasharray="4 4" stroke-width="2"/>
+          <path data-page-node-id="bVLNoDqJNhF2OFvwrWOesG" d="M236 79 L280 54 L324 79 L280 104 Z" fill="#7c5cd6" opacity=".2" stroke="#7c5cd6" stroke-width="2"/>
+          <path data-page-node-id="TIKuja7AxldlhH6XmLyAez" d="M236 79 L280 54 L324 79 L280 104 Z" fill="none" stroke="#7c5cd6" stroke-width="1"/>
+          <text data-page-node-id="8jHgoNg5iTiO1pkmFXXKyG" fill="#64748b" font-size="10" x="230" y="130"><!--pnid:jL80KJ1rBSeBt5HnEeM8p0-->savedSnapshot 三维预览</text>
+        </svg>
+        <div data-page-node-id="jxPdGM5c3cwSyVBOa0Ez6l" class="case-body">
+          <div data-page-node-id="S1YSF18qFCdMw4ZlirjuGY" class="case-top"><span data-page-node-id="yXF5LB04KCAue2X2v34C0J" class="num"><!--pnid:huihqPJTNaeUwSB7R4Za5X-->07</span><h3 data-page-node-id="MOQEyaSUk6fdZBUsWYSC8o"><!--pnid:AImODuUcLBNKN63rzVRLm9-->WorkBuddy 九轮提示词：平面 → 三维</h3></div>
+          <div data-page-node-id="rdLkPCZX7CkyvvyJUZWc0M" class="tags"><span data-page-node-id="ruC8Xi4b6g3Ahcwjk7w6f9" class="tag p"><!--pnid:SM0Wb2oMdgo2YA0tenaGB4-->米制平面</span><span data-page-node-id="6Or8ajNOpmCjiRTS626Mxj" class="tag g"><!--pnid:H7RT4TTiqr8tuj0iKC8sO5-->可核对</span><span data-page-node-id="uqiodOqNCDFfbSMvxQRqCQ" class="tag a"><!--pnid:biKL0ExM4JDIdnssaXSHVv-->Three.js</span></div>
+          <p data-page-node-id="B8wjesmqjSNSK8fhhVp4rD"><!--pnid:IamHhQcFpTcLvO9AK52Wrf-->九个提示词轮次搭一个独立 HTML 校园工具：米制编辑、测量记录、绿地统计、冲突检查、撤销保存，最后把已保存方案转成可旋转体块模型。</p>
+          <div data-page-node-id="GQgFdZJ7HtKZgGOhLNtlwb" class="point"><!--pnid:UWOpBmuOTDNav8lzQMwoUI-->值得抄：三维只读取 savedSnapshot，不从临时选中状态随机生成；未保存的改动明确提示，不伪装成已更新——这个是很多 Demo 会踩的坑。</div>
+          <div data-page-node-id="Azo7DKDIurpSPcCrClbZbv" class="foot"><span data-page-node-id="KtAlJrh8kYT0H1wAHa5iXj"><!--pnid:5qNZxFt244x6KwTDiaE70E-->来源：GeoKnow 公众号</span><a data-page-node-id="n3SpDrYTdlwVqK14R04oMT" href="http://mp.weixin.qq.com/s?__biz=MzU5ODY2MDE2Mg==&mid=2247489257&idx=1&sn=e862bdde8f98da4ba22076ec8db8f314" rel="noopener" target="_blank"><!--pnid:NR8A3CNamHzGItwaHWp0rl-->查看原文 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="9MwFn34PvuHKeZ3iuHkACk" class="case">
+        <svg data-page-node-id="LvZR7OUwkDz4lMS0OyJNsH" class="thumb" viewBox="0 0 400 158" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="hffbdO8rj3fkQKV8b1N4po" fill="#fff5e6" height="158" width="400"/>
+          <circle data-page-node-id="8VQBSjUNnwxNbsySd0So6W" cx="200" cy="76" fill="#fde3bd" r="56"/>
+          <circle data-page-node-id="9VWOLHiM5VCdqW2VsIsYDE" cx="200" cy="76" fill="none" r="40" stroke="#d97706" stroke-dasharray="6 5" stroke-width="2"/>
+          <circle data-page-node-id="jWy5YHx9nmpimUunftI0oB" cx="200" cy="76" fill="none" r="24" stroke="#d97706" stroke-width="2"/>
+          <path data-page-node-id="yizENPuywO4ac8caqgtNpv" d="M200 20V132M144 76H256" stroke="#f3c98b" stroke-width="2"/>
+          <path data-page-node-id="f4AgEOFxJmZVsLfPnPlTN5" d="M200 76 L250 48" stroke="#d97706" stroke-linecap="round" stroke-width="7"/>
+          <text data-page-node-id="MeHmWQ1pDIdfhSTA3ZpXqc" fill="#64748b" font-size="11" x="18" y="148"><!--pnid:z4YQOUL6RcroL9XKM4LPsP-->三维地图 + VR 全景 + AR 导航</text>
+        </svg>
+        <div data-page-node-id="P8yhwPF2ovEo4mXleMNKSe" class="case-body">
+          <div data-page-node-id="c71rxdElxtJjdCV3bOw4XE" class="case-top"><span data-page-node-id="fZqynXJwcdLaAMZZkoGmRB" class="num"><!--pnid:mUkc1hoSH45ot96ih7JupH-->08</span><h3 data-page-node-id="yyk94O9DzLnzDl3IBuSWcf"><!--pnid:uMnKMv7HzntlsUASFfsqp3-->校园导览：三维地图 + VR 全景</h3></div>
+          <div data-page-node-id="N9wTu4yyPCE3yuyLGoKjlI" class="tags"><span data-page-node-id="fXv34j8c4qnbrvAcIodyo9" class="tag"><!--pnid:iygI9ngPKw885i4FBvvvdw-->倾斜摄影</span><span data-page-node-id="xv7T2RxevnxTK3so9Rm8xP" class="tag g"><!--pnid:vJeEgRZ7W0vaQ92SaHWayF-->VR 全景</span><span data-page-node-id="RH6SgVoY3BtulDQIYdUIZ9" class="tag a"><!--pnid:u9i858ZWyOMnNQ6L0oLpTJ-->AR 导航</span></div>
+          <p data-page-node-id="RVBJQkY5gZwR4C3GbQvnYW"><!--pnid:H2Ax8XAiokGXXemzNsp2Tb-->无人机航拍 + 激光雷达生成建筑道路绿植实景模型，720° 全景预体验，手机摄像头叠加导航箭头，支持步行/骑行与无障碍路线。</p>
+          <div data-page-node-id="u1kQtq6QhpmENn4q9kbSlh" class="point"><!--pnid:4NhYPq5YArgAw8ij2HmXrJ-->值得抄："先 VR 预体验、再到实地"很适合游客服务：远客先看村貌与路线，进村后按实景箭头找点位，减少反复问路。</div>
+          <div data-page-node-id="t67aD0RpU1MqSsdX618rl7" class="foot"><span data-page-node-id="zW2BGyHD5hgIGbmkEs7joq"><!--pnid:QnKGfgu4WxDeOiiKnpo2Af-->来源：易览云</span><a data-page-node-id="kR7zfMPVR2qZUHqW3xCHmu" href="http://elanyun.cn/yejiedongtai/24647.html" rel="noopener" target="_blank"><!--pnid:rk1Voe9PsrrqrJsahQfkhc-->查看原文 →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="bSNdD3QFhmJXBNJ4kFTHUy" id="real">
+  <div data-page-node-id="NWhZp1Smx153wbD8NEd2as" class="wrap">
+    <div data-page-node-id="7OT4KEf8iyYHFHD5O3MoIp" class="sec-head"><span data-page-node-id="yJvXb3HFgbXV9hjqmxqJOj" class="kicker"><!--pnid:wyPgeo5C89qNgnulu4MqYl-->真实落地 · 2026 最新</span><h2 data-page-node-id="LWq4goGyhlq2KxFVMbH5hX"><!--pnid:uNhbaOf1r1E7MtTNeXeyOu-->高校与园区的"数字孪生"已跑通</h2><p data-page-node-id="8n72irHBNMFr54PDEHyqQB"><!--pnid:VVgSwtdafBKDsxUokZ8xKE-->以下为 2026 年公开报道的真实项目，含建模方式、建设规模与可核对的成效数据。</p></div>
+    <div data-page-node-id="CJKPo0iZ1SA5NeTh9gaI1U" class="spotlight">
+
+      <article data-page-node-id="bWsJaBibNmHWxAsULuOvtn" class="spot">
+        <div data-page-node-id="uWbU8GVsrCsEdLvSkvVK06" class="spot-aside"><div data-page-node-id="t0vbdyH5NdkNNmXcuDd0Tn" class="when"><!--pnid:L7M1KLzXHfwasHhmcKe7Xn-->2026 · 11</div><div data-page-node-id="n2agbbuyId3B02HV34ARMk" class="who"><!--pnid:oQwYWkfKTb7Ky9nh3ZOExl-->兰州理工大学</div><div data-page-node-id="AwW1Nkd2AI74RR7W5BcgJa" class="kind"><!--pnid:RVQLa0B2UeMxQ75wFiMe0Z-->数智校园数字孪生平台</div></div>
+        <div data-page-node-id="xvc6QeoEEBKp9cNzAekXEp">
+          <h3 data-page-node-id="7yETA31K3uPEQN9KMWETZM"><!--pnid:xSlbGAFsRB6xyJ82jgANI8-->把一座大学 1:1 搬进屏幕</h3>
+          <p data-page-node-id="Cj6N2zKpqzg4oR82qywFyd"><!--pnid:LLSlMdvqaLCAQKN9GNeDuN-->占地数百亩的校园被完整复刻，人流、能耗、教室使用、安防画面在同一平台实时跳动。全校运行数据、三维实景和业务系统汇聚流转。</p>
+          <div data-page-node-id="vDgVXZ99DMwMyv3JiOweKk" class="metrics"><span data-page-node-id="40hIAoKtUmmptwLeZh659k" class="metric"><!--pnid:fGdN3thbtoPeZpcGjhZ7FL-->倾斜摄影 · 激光点云 · <b data-page-node-id="6ltyYbqPSrPNdpaXwg9K0f"><!--pnid:fhIERpYNqZO69Tm17Rz8tr-->3DGS</b><!--pnid:wKUNb02MSYTpAjMyI2wpVa--> 多模态建模</span><span data-page-node-id="RXEAUvhemhIwqOFwOHm8JG" class="metric"><!--pnid:felFGxjY6txH2LBeSS7Tri-->覆盖 <b data-page-node-id="mZoJnfVAUBkqTucyAY01uK"><!--pnid:2iLOax4nuPAmSRFcX0F7xf-->12</b><!--pnid:RMeK4wAvZuFlCAaw3U0JZQ--> 个业务板块</span><span data-page-node-id="tUsW88OWxvNMBy9nvSzs1L" class="metric"><b data-page-node-id="GIh0fZSZ24uWpT8bIWD5Wv"><!--pnid:gcTtggJOk0xroJx3JyrCxC-->90</b><!--pnid:ixiq4RPRcDB0WwWhlsqeyP--> 间智慧教室</span><span data-page-node-id="RwWzpQuUNBKqIbI2pi5PeB" class="metric"><!--pnid:fIk0Pb8KFzJfHZg2EzK5Ll-->巡检效率 <b data-page-node-id="ddOLvGmgtoMaeoQ5zXADHs"><!--pnid:N7ST3PeC8LLP7gAj6i5Tjh-->+30%</b></span><span data-page-node-id="eri0oF3KJPtfglffcx1y2F" class="metric"><!--pnid:MGRLLzAdo36XV7Qf3IW9Si-->事件处置 <b data-page-node-id="unXcvOs66evSTp32Pede0t"><!--pnid:FZFzEEkyauNpekJIv1fXkD-->+35%</b></span></div>
+          <div data-page-node-id="r8zqfiUVsW28PBDPcI7fJj" class="tech"><!--pnid:6UFYGaGmt3zP2b3on3gCXt-->亮点：在虚拟校园设定事发位置、风向、时段，模拟报警联动与人员疏散路线，比较不同处置方案。</div>
+          <div data-page-node-id="e5yzFiK2hT5jZvcmx1IXBT" class="src-link"><a data-page-node-id="dVKTrb9dIdCv01JsZ7dYek" href="http://gs.news.cn/20261120/e60e190278a9408f9316d0828b871991/c.html" rel="noopener" target="_blank"><!--pnid:YakotLk6B2pzoTwMhuG1rX-->新华网甘肃频道报道 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="aI36yAC8viihiufyWiU7Rj" class="spot">
+        <div data-page-node-id="SVLKQssnA3mlmZ0qCZ1xom" class="spot-aside"><div data-page-node-id="MHj1qvWCH6SqwEE8o807VH" class="when"><!--pnid:iiYjsh4iJkCAsCpImoENUl-->2026 · 06</div><div data-page-node-id="r4AaxT5Laff26pzv9GO20d" class="who"><!--pnid:uHu3AxdGxSRFGyMNLXnkK2-->北京信息科技大学</div><div data-page-node-id="Nr4KH5do8SnvIPtGETvKLe" class="kind"><!--pnid:Mh6GaWS47lbCJQW4HX3lRR-->沙河校区智慧感知系统</div></div>
+        <div data-page-node-id="ENV3oM4h1vqmmRfCJwAYRj">
+          <h3 data-page-node-id="29SR8090ufo7jXyJXsu1mw"><!--pnid:xKK4WLsK6LzeMb23o0roT0-->23 栋楼、42 万㎡，三年磨一剑</h3>
+          <p data-page-node-id="5aGFJUen3lS5MwSdajXOBc"><!--pnid:zY3pgrpf2K05ymScmJxrn9-->从 2023 年申报到 2026 年 6 月验收，方案先后修改 18 稿。采用倾斜摄影 + 地面激光扫描重建 23 栋楼宇及室外空间，构建全要素数字底座。</p>
+          <div data-page-node-id="oVwA49afWUonwdTQoIQWaW" class="metrics"><span data-page-node-id="yAvaXLUZ7y3vNgIMFMYW09" class="metric"><b data-page-node-id="Ban7YZeHhCs2AKoJoN9RyA"><!--pnid:FukbbS7xZBmd64WBpJav56-->23</b><!--pnid:qp3q0ZK8G3VzENzWEdWuSx--> 栋楼宇 · <b data-page-node-id="j9kZtsJjMReAM1bEVi0O3M"><!--pnid:MftTbIYvCrnsNKC94O2uz5-->42</b><!--pnid:Eh4bWzf8FayzXbqgbumpe5--> 万㎡</span><span data-page-node-id="uEWfSCf7VEHE6smOr0qSTk" class="metric"><b data-page-node-id="LfX9DG4xTbhN23vee4PXp3"><!--pnid:85IqeZCtlyQvOhKwGS9Vef-->936</b><!--pnid:5gzJzDMIf88eOiBq85fi78--> 个摄像头</span><span data-page-node-id="yQvSkJG7kOtVQgBQ4aAXzd" class="metric"><b data-page-node-id="vNczOECmRNvMuAasmapBcM"><!--pnid:ARv8tMOS1Jixjhp6U23z89-->568</b><!--pnid:07FtwtwlasbRdA1zkYnjR8--> 只表具</span><span data-page-node-id="z4y0zhH7KKkuCHlNR9FjfZ" class="metric"><b data-page-node-id="LYGC5dcIrF4jcswwg2lDdD"><!--pnid:xoGXTUPfbcNwlRDf2xA2yo-->83</b><!--pnid:DmrE998eK2hoeeLoiazxuB--> 个环境传感器</span><span data-page-node-id="Yb9ltQ7XBEvmloaynGS9Bv" class="metric"><!--pnid:FSYAvfhuyPs4UqNq47I7my-->投资 <b data-page-node-id="wj45ia5jFSHNG0uTFZu7Z0"><!--pnid:Es2Q8DxZKTKuiSwItL27gR-->1122.7</b><!--pnid:iFyKV0dOuZ4TF2m9v52Jlq--> 万元</span></div>
+          <div data-page-node-id="3shGxezlyJX7GQgd3lOY5w" class="tech"><!--pnid:mJ1ouc01cKFNtuz0zB9jOA-->亮点：核心算法平台 100% 国产化替代，完成国产 GPU 三个月兼容适配，验证多路视频并发解码路线。</div>
+          <div data-page-node-id="M7o9g1BEvrE4uAfvM573hI" class="src-link"><a data-page-node-id="ZB7DvRVRzpegRJAlDvpIPY" href="http://mp.weixin.qq.com/s?__biz=MzA3NzA2NjU3Mg==&mid=2718706161&idx=1&sn=b1c6742b42cb6d6e517ed092d374a513" rel="noopener" target="_blank"><!--pnid:8yrOYeSbuVTuBrs1flGpdS-->学校官方公众号 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="gCTjj70DLjk7wFUp3McVR3" class="spot">
+        <div data-page-node-id="J58PYkvBjlUs9S80mOnMmP" class="spot-aside"><div data-page-node-id="ALCNopftxmpCBJzyl64Z2g" class="when"><!--pnid:piXib7e4rSKjSIXse23oBT-->2026 · 报道</div><div data-page-node-id="8BkVkdCZ0JiuonKFiXgMPV" class="who"><!--pnid:7wTy3d7VQz2Yb4dV3q5ote-->安徽大学</div><div data-page-node-id="Hs0lOOEq9h8EsGaTZXAYvx" class="kind"><!--pnid:P73Z5R5R5Uk86IWW364GED-->磬苑校区数字孪生</div></div>
+        <div data-page-node-id="KUPMMYu6IfNZQR30KWwSLs">
+          <h3 data-page-node-id="GsTopQ9F8NLXGPg72zLwRL"><!--pnid:UHTuQ3KiMpNaQllWmP49h4-->一屏统览、一站统管</h3>
+          <p data-page-node-id="43iKieap7dPfPa54BaSuZ3"><!--pnid:bSOYbAsFK1XkG7aaZHEdJb-->用统一数据标准整合不同维度的管理信息，实现园区、建筑、室内、设备的逐级可视；集成楼宇 IBMS，把视频监控、智能照明、供水供电、消防纳入同一 3D 场景。</p>
+          <div data-page-node-id="xufOLK9khP5W5c3ChS2e0R" class="metrics"><span data-page-node-id="y1zkbgnzNwoHxRLBHS6z7C" class="metric"><!--pnid:Qp1CDnJEhvqVW5Yzjr6QnL-->园区 → 建筑 → 室内 → <b data-page-node-id="IBQAJ56GnvkmMgl6F41VLZ"><!--pnid:zxLYEKJedUPcLXHkYDl2VS-->设备</b><!--pnid:YvnQLy5fggCJ8LW8WcK0W5--> 逐级可视</span><span data-page-node-id="aARtZr8iZvEjzuBiUQAaTF" class="metric"><!--pnid:G88EzwIOFslY2nfitQN8wY-->数据<b data-page-node-id="jHLsUBjgnB3KbnTuTx6QkD"><!--pnid:6KVe4KDVYKavZoILe9vtae-->可视 · 可查 · 可融合</b></span><span data-page-node-id="EOoPXrRO8kMgVBxFqFcom9" class="metric"><!--pnid:bT6opw36pXdB3lMj0rCSZY-->监控 / 门禁 / 停车 / 能耗联动</span></div>
+          <div data-page-node-id="HpWL3IfahET13PzaysjB9p" class="tech"><!--pnid:pegP1sFZdrnAyo3dfyqDGz-->亮点：管理者能"从监控工作站的电子地图窗口点击摄像头，调出实时画面"——三维场景直接成为日常操作台。</div>
+          <div data-page-node-id="r4UXDYJZrR8bBSF6k9OUOx" class="src-link"><a data-page-node-id="NiR4bIua5AxfWjDyXXcLx8" href="https://www.ictdedu.cn/html/2026/gaox_0701/89814.html" rel="noopener" target="_blank"><!--pnid:KQD3WIzBqG2MJnkSbzQPy2-->中国教育信息化网 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="NzFK2a9KUq9hE9o6hMGl3K" class="spot">
+        <div data-page-node-id="sJYjel3YEIHGtg2kBpvYaz" class="spot-aside"><div data-page-node-id="1eXnum0RyjidFB6MFfkkcq" class="when"><!--pnid:ccBZ4OujQLPhzaj4jFOMCK-->园区案例</div><div data-page-node-id="1pGfGCoGCOk2c5DL4gSXLM" class="who"><!--pnid:uwVEjAnwfCMwZIzwk9ul0l-->800 亩制造产业园</div><div data-page-node-id="lf2ABJ00Rl1cQZN4rg83uF" class="kind"><!--pnid:JpeuaQ2w1pFo6llz9DGBg7-->山海鲸可视化平台</div></div>
+        <div data-page-node-id="3Lh7V6A3W3t0cZshykOwfd">
+          <h3 data-page-node-id="PlXcg9vsi21zld3eUNm6rO"><!--pnid:9RY7vh6hdUK95VmUs265q5-->内部 IT 两周落地，处置效率 +55%</h3>
+          <p data-page-node-id="nYeeADC2mNj7YHfDIoqbta"><!--pnid:Zpkt1JYCLc3FvTuhZX9EYw-->此前安防、能耗、固定资产三套系统独立运行。传统定制方案报价近 70 万元，改用平台后由园区自己的 IT 人员两周完成三维场景落地并对接各类系统。</p>
+          <div data-page-node-id="KThGG7Uyd22CQMWRz0qeVE" class="metrics"><span data-page-node-id="QrMWJMAFrTtZ2ONJQ5D0eD" class="metric"><!--pnid:RhFD3l7ITdHMHtPuiDv0pA-->自主搭建 <b data-page-node-id="5KETaCKRMRjNWHCzuvpTyB"><!--pnid:0oNj34aHpQv5tY9eb4KJ4g-->2 周</b></span><span data-page-node-id="bylHohQm6rjWQnMFi8Xm1D" class="metric"><!--pnid:DFZyWBWpyJ0tprX7WZdwIu-->处置效率 <b data-page-node-id="Q6yNbQi0wq9uUrr7nn0s5V"><!--pnid:Oh8VWmS5PcbKEnnaAl4s4p-->+55%</b></span><span data-page-node-id="2oE6tMd6L5E2jfvgd9FfWq" class="metric"><!--pnid:L6pA0KAO4W4opxfj299481-->模型减面 + <b data-page-node-id="JTRLnWjMfxhcPBOhOut4iS"><!--pnid:0APxTK48kQPda6DxsgeYnG-->LOD</b><!--pnid:pOQ2Dz0M6q1HI0Tlmyt5OW--> 按需加载</span><span data-page-node-id="wKoblOSlQzx6J5aZ8QNiGY" class="metric"><!--pnid:TDhQMDPc5A1S7LqCY0hyR0-->普通工控机可流畅运行</span></div>
+          <div data-page-node-id="spTax1Gq3c4HSpDN1PKsaB" class="tech"><!--pnid:ML8AqsG5cW5VAlgvNVpt1K-->亮点：一套场景双模式切换——日常运维用轻量化流畅模式，接待汇报切高清写实模式。</div>
+          <div data-page-node-id="CdryiDzzedHLGGnmHfk3T0" class="src-link"><a data-page-node-id="yYIxUvcxfWKs5BgVQDCC5G" href="https://www.shanhaibi.com/article/v1/61sswahnqdcj" rel="noopener" target="_blank"><!--pnid:EG9RpDZSx1pZoSzen2Q4e4-->山海鲸案例文章 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="rwBiELHJTnp8Hg0IfcwEgc" class="spot">
+        <div data-page-node-id="PispkZE8i9Rf2bPIRtN2Sq" class="spot-aside"><div data-page-node-id="QaDnOYYMOAdxCcxGVKkxSE" class="when"><!--pnid:WckXTaofXyQBW3NZxrTwOD-->景区 / 园区</div><div data-page-node-id="hwRAheZrJPPqdrfYAQzS4Q" class="who"><!--pnid:xHSzff4RXKmpZQy1xvhJv8-->腾讯位置服务</div><div data-page-node-id="yJNnmaRvPCVukj04UD6Qlw" class="kind"><!--pnid:UyNQToeNTrtfUSZ86VyoK8-->三维地图 API 落地</div></div>
+        <div data-page-node-id="MXkKUx0Q26prA9jV8ajrIx">
+          <h3 data-page-node-id="UDjgbhsT4ogeZW3wD2wZxy"><!--pnid:S4Ex5h0O0wOqX3BLr17Jgr-->卫星影像 + BIM 叠加，时间轴看建成效果</h3>
+          <p data-page-node-id="xpfnuZaPNnkXuuaK6B7CtN"><!--pnid:m2ilANn5Tdx86PuoP2mAQ8-->华东某科技园区数字展厅：将卫星影像与施工 BIM 模型叠加，用时间轴动画呈现未来建成效果，并嵌入 AR 扫码互动。西南某智慧景区用热力图层 + 地形数据识别陡坡与观景台，动态调整广播与安保部署。</p>
+          <div data-page-node-id="49Irj2MDnpM5SngI1yZiHU" class="metrics"><span data-page-node-id="Qhtt8eCfa4p28pQ6BpklyF" class="metric"><!--pnid:ll5aYQ6Rxt5Mz4rsi0OaoI-->卫星影像 <b data-page-node-id="5KksqHyjyNaMNnnsy7pKko"><!--pnid:aPn3oV3IxdUzDORnsPz0Nd-->+</b><!--pnid:18Dpj2EURaMPJGPXoWrql5--> BIM</span><span data-page-node-id="iK0oRSTrfIuGjJJWusf7Kk" class="metric"><!--pnid:ryA9w5u3apGXVnGTXR1ECR-->时间轴动画</span><span data-page-node-id="sPTPggEfalPzjVgduDtKUW" class="metric"><!--pnid:860ApleaMQfBQTMqv99TDa-->AR 扫码互动</span><span data-page-node-id="GllqMKo2GJ6ZAeHoEizO3W" class="metric"><!--pnid:TlRbTkCpHtDJJz6Gx3mIM7-->热力图层 + 地形</span></div>
+          <div data-page-node-id="O6UQnpyRJUKPMIgo6WYgdZ" class="tech"><!--pnid:GhrEQTmzn2x4dOA94vW7tn-->亮点：官方反馈"比 PPT 汇报更具冲击力，招商谈判效率显著提升"——这条对农文旅招商场景尤其有参考价值。</div>
+          <div data-page-node-id="dW4BswBD7sxTODUTZRHIbe" class="src-link"><a data-page-node-id="QrW0NnrIyJJrrjnPsnVwwW" href="https://lbs.qq.com/article?id=1194" rel="noopener" target="_blank"><!--pnid:cbuOragXxmt2LpCy4entGV-->腾讯位置服务文章 →</a></div>
+        </div>
+      </article>
+
+      <article data-page-node-id="svLpoxH0xhv3CcxvzvS1m4" class="spot">
+        <div data-page-node-id="q2r9Yq25SbBQXHzY7Ps8EZ" class="spot-aside"><div data-page-node-id="rUYo0fkCuZn6gAcOVhWfjX" class="when"><!--pnid:CiY9Ol2vsZ1m6dvbHVGPgF-->2026 · 教育</div><div data-page-node-id="o0MYB1yYTDMceInLfvkVox" class="who"><!--pnid:X9OSsLX1gG9b5jo0BEOYeN-->WorkBuddy 教育场景</div><div data-page-node-id="hafEW8CmGZq06ekJNwQkvg" class="kind"><!--pnid:vURL4Xq1Pp6aamfTYI8OAb-->一线教师 3D 实践</div></div>
+        <div data-page-node-id="EwzM0NNC1l9hbUKF1PIoJ5">
+          <h3 data-page-node-id="d5WUDGHgpt5oDh8rqJ2kPm"><!--pnid:dJhMIKMxCC43MqxlGRjpQ3-->深圳 3D 遗址地图 · 贵州布依古寨课件</h3>
+          <p data-page-node-id="bjFWhSTIcnwCFNAxmW48Iw"><!--pnid:hJLUndX8T5OXl9IDxI8gRC-->深圳明德实验学校历史教师用 WorkBuddy 制作可交互的 3D 遗址地图（良渚城、龙骨山），设计成探秘式复习；贵州册亨县丫他民族中学把 3D 布依古寨搬进数学课，学生按定点、立柱、架梁、铺板、盖顶五步搭房子学几何。</p>
+          <div data-page-node-id="H04WzqmpLDZGIRjpGDibEz" class="metrics"><span data-page-node-id="x76raOrcIWxlmZGhq4mLhz" class="metric"><!--pnid:WLS00vwSPAcGc59KriYUgZ-->深圳福田 <b data-page-node-id="U7ikTy1MaGz3wm9FDQQaKZ"><!--pnid:EKP8duuTmaAnh0WcDi4SO5-->110</b><!--pnid:jed7oTUulzKYV1zuLW4JKq--> 所学校 · <b data-page-node-id="l3zSE8UpVQ23Ya8aTVFMAZ"><!--pnid:E3nr70KouKg36Eev2yc8sC-->1.3</b><!--pnid:PErP2M6NSQ5AOdTsXhBTu8--> 万教师</span><span data-page-node-id="00DFsfA2yTosCCxmbNZU1E" class="metric"><!--pnid:EmkS0pilyuQhorYk9DRqnL-->3D 遗址地图 / 探秘式复习</span><span data-page-node-id="KaJiRQ9VNzAhcEbDMNL7iV" class="metric"><!--pnid:Luz44LdB8s3rScHDZW67Rq-->3D 实景布依古寨</span><span data-page-node-id="SkzKeHv8iEXUFzBNyTW9iC" class="metric"><!--pnid:iSayYLjfT5GtEt75y1qzgM-->可旋转 3D 乐器模型</span></div>
+          <div data-page-node-id="4R7itD9RcKRwjtqr3xVZnm" class="tech"><!--pnid:YZUYVDQPo6bHSDOhshx9L2-->亮点："要由老师自己动手做，完全做不出来——要么会编程，要么会设计，用 AI 几句话就做出来了。"这正是低门槛三维工具的价值。</div>
+          <div data-page-node-id="SAFl0ZXCLxivCY2HtkEIUA" class="src-link"><a data-page-node-id="PKSkMRPGCmSKd5AvjFmEkS" href="https://www.cioage.com/article/858882.html" rel="noopener" target="_blank"><!--pnid:IvQjWaLdMt2N6k9KFIHcLp-->CIOAge 报道 →</a><!--pnid:pFcVvl4j8KoANHTUPbFExt--> · <a data-page-node-id="LXVcs4LKYIp8XlwZ9YFOjn" href="https://tech.cnr.cn/techgd/20261125/t20261125_527883065.shtml" rel="noopener" target="_blank"><!--pnid:NwPleLOmjhlvR5sKmrn4yl-->央广网报道 →</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p data-page-node-id="7FemNvZsScEzRGEgOOXqUV" class="note"><!--pnid:LMkWT3Y6e36RR5HSVZkd4M-->数据均来自公开报道，为报道方披露口径；不同项目统计范围不同，不宜直接横向比较。</p>
+  </div>
+</section>
+
+<section data-page-node-id="0ucX3gIDcPZfJzNBDaZcd8" id="compare">
+  <div data-page-node-id="VIZs2Dbt7JeGjSZ52Ph24o" class="wrap">
+    <div data-page-node-id="J0fQLhavwv0uu1Am0IryeJ" class="sec-head"><span data-page-node-id="rkjytXg26JR7OkLHSZ2p8O" class="kicker"><!--pnid:dgR8DjYmDMtNnO4DUYrY9P-->技术选型</span><h2 data-page-node-id="itA8MrE6AwVKm6COgeB4ic"><!--pnid:8i7EyURpCf9M8kXHHI3rCb-->四条路线怎么选</h2><p data-page-node-id="MyART4bgytglfchcJASwST"><!--pnid:BpSSHZWykI6V9uhSu5vLNi-->"大场景用 Cesium、小场景用 Unity、原型和可视分析用 Three.js"是常见判断逻辑；需要真实底图则优先高德。</p></div>
+    <div data-page-node-id="ugwN0dV6u3SMpN5S999R49" class="table-wrap">
+      <table data-page-node-id="1dx7UaoWfQjTU8HEOijBUS">
+        <thead data-page-node-id="DLYvonTkqdB8xkCL5p89Iy"><tr data-page-node-id="VuNXYoAJLK1LtWcOWo1O5N"><th data-page-node-id="TBej4pgVLpJRPHAXXoo0kt"><!--pnid:O7GIZhI7KxnTIFWO7LlUTL-->路线</th><th data-page-node-id="SCWYSj4vmfKIkYnrF5VVFC"><!--pnid:h8SdqKES6Ed8rM6vKwFkRx-->适合场景</th><th data-page-node-id="JPi6ZxyzIOcI7VMiy3cyeb"><!--pnid:fvjMFPcmhL9KmPy85heNpf-->加载方式</th><th data-page-node-id="wD0ljRAsFNgZWv6j8IvPrp"><!--pnid:gDquVL0AoecRTYxnIzCYMi-->上手成本</th><th data-page-node-id="Ed2v5LQ82dsCj6aw8nyjZ5"><!--pnid:HrKPN5VjDiEVGrbQhewsZR-->移动端</th></tr></thead>
+        <tbody data-page-node-id="p1aOo9jibua3mg3dKbDD7w">
+          <tr data-page-node-id="wN9ZoF0hhzrEQK2FE49D7w"></tr>
+          <tr data-page-node-id="FW1DsBTfDJRlLGS9xs8BRq"></tr>
+          <tr data-page-node-id="h3bJSZIGDKKOa9JwArWSCr"></tr>
+          <tr data-page-node-id="8HqJqPZS9W3FzjkR66zVph"></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-page-node-id="RyuBMh8JuliAy2UeJkKyKQ" class="note"><!--pnid:luX9glltGWmxa340ACDYEt-->说明：面数阈值参考案例经验值（单栋 ≤ 50 万面、全场 ≤ 300 万面），实际以目标设备实测为准。</p>
+  </div>
+</section>
+
+<section data-page-node-id="luR8M9TpOMcxdKEKBr0oFl" id="demo">
+  <div data-page-node-id="dZqTIt6pcyC18hnmZZqzP4" class="wrap">
+    <div data-page-node-id="PTxR3t5iXlD3qGKRNXUcM3" class="sec-head"><span data-page-node-id="y23hlrdPt9z7yGuQbJKlos" class="kicker"><!--pnid:bt7cgGjib1XUDi8vrOUudF-->平面到三维</span><h2 data-page-node-id="7zOSsit00PvZs28rt4G4UN"><!--pnid:YkrPZ2RsrTiv8XZfOntKF4-->同一份数据，换个观察角度</h2><p data-page-node-id="XiOtf9lownBEyJRo484mm9"><!--pnid:2xZ31e7yVueFufjDE5PzSq-->切换看看：三维不是另画一套校园，而是把平面上已确认的位置、朝向、长宽立起来。</p></div>
+    <div data-page-node-id="rC2oCqLrlq88xoYZ2XS5P8" class="demo">
+      <div data-page-node-id="OfFZDfLD1CphP2d0llBMuy" class="tabs">
+        <button data-page-node-id="0bC7q8YqaXW6WrGZX3o4Im" class="on" data-view="flat"><!--pnid:dRUHYULo05NspvJxS2xQBP-->二维平面（米制）</button>
+        <button data-page-node-id="DI0jW3DoROjOEsgdkBj5Yu" data-view="solid"><!--pnid:BaOduhQkgzIdLLBTkrreKG-->三维体块（俯视斜角）</button>
+      </div>
+      <div data-page-node-id="kaD2U4PUSfIXqvmE8nyGG3" class="stage">
+        <svg data-page-node-id="8WMm1HSsovGmkUBlQ5bUsj" id="flat" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+          <defs data-page-node-id="GtIuetO9ZTbiVsU75Bu80m"><pattern data-page-node-id="ZqnyUv2zRxU6XIzHIk8zhm" height="40" id="grid" patternUnits="userSpaceOnUse" width="40"><path data-page-node-id="ofJtSEaDXG3josfd7wBLva" d="M40 0H0V40" fill="none" stroke="#e6edf6" stroke-width="1"/></pattern></defs>
+          <rect data-page-node-id="Z4lcBF0KMpon55iQz58GXO" fill="#fbfcfe" height="400" width="900"/>
+          <rect data-page-node-id="79Cw1wOZffQPw7yo1NiTT0" fill="url(#grid)" height="320" stroke="#94a3b8" stroke-width="2" width="780" x="60" y="40"/>
+          <path data-page-node-id="0VWXdmTgVpbItBSZSE2jPh" d="M60 250 H840" stroke="#e2e8f0" stroke-width="26"/>
+          <path data-page-node-id="v9bUtoxhZGhcaMX8EyzRKK" d="M60 250 H840" stroke="#fff" stroke-dasharray="12 10" stroke-width="2"/>
+          <rect data-page-node-id="6lZr9233qQfb9o5nnSlQti" fill="#a9c4f3" height="60" stroke="#2f6fed" stroke-width="2" width="150" x="120" y="90"/>
+          <rect data-page-node-id="ICf0jC6Vg1i2oP2jMAB9sp" fill="#a9c4f3" height="60" stroke="#2f6fed" stroke-width="2" width="120" x="330" y="90"/>
+          <rect data-page-node-id="BlLwZ7l0GsKWhrrjdsSJcR" fill="#c5e8d8" height="50" stroke="#0f9d76" stroke-width="2" width="180" x="520" y="100"/>
+          <rect data-page-node-id="3QM0A7a6ia1dMIv7Wwcdd1" fill="#fde3bd" height="45" stroke="#d97706" stroke-width="2" width="190" x="150" y="290"/>
+          <circle data-page-node-id="6KrM91rYyLgNLnaBRBptNL" cx="720" cy="115" fill="#e7f8f1" r="26" stroke="#0f9d76" stroke-width="2"/>
+          <g data-page-node-id="f9trTplnwgrB6nnADfo8su" fill="#475569" font-size="12">
+            <text data-page-node-id="HzYvI1FG4qGW2RZfF7gLHE" x="135" y="125"><!--pnid:0FYZeAJ2eFrDJBOqND5aSz-->教学楼 30×12m</text><text data-page-node-id="ZiqAFpJfBTnyz1tXqaUIV1" x="345" y="125"><!--pnid:1aGSSFn8cxRITa47UaTRTz-->实验楼</text>
+            <text data-page-node-id="GxZ81aRkiZa05SscTG6PTN" x="540" y="130"><!--pnid:0RInd1YPqZqxL2URdA8Dwc-->绿地</text><text data-page-node-id="SII7kuzMJcCY9oj1okbBxk" x="165" y="318"><!--pnid:xgOuLwg7EuMKXsxQnH2tcd-->操场</text><text data-page-node-id="N0cwmnsyY0O29x3KARG97i" x="700" y="118"><!--pnid:UORCXp5Z6jsirITjyI1kyX-->树</text>
+          </g>
+          <g data-page-node-id="Iu0UJm2bapu6dsV6wasdWn" transform="translate(810,60)"><path data-page-node-id="3iviXM0jWjBjbpwbN8RkOC" d="M0 40 L0 0 L8 12 L16 0 L16 40 Z" fill="#2f6fed"/><text data-page-node-id="mi3L28ttRgAr18UJ7BEFdW" fill="#475569" font-size="12" x="22" y="20"><!--pnid:4qfKSpExMxbYH02s97isiI-->北</text></g>
+          <text data-page-node-id="f9Qw0Y8F6badyAy8mR98SP" fill="#94a3b8" font-size="11" x="60" y="388"><!--pnid:Q39dx8HtV55DCvxBjpyK7E-->示意数据：x 向东、y 向南；平面尺寸是唯一几何数据，缩放只改屏幕显示</text>
+        </svg>
+        <svg data-page-node-id="Bcsa4jGwcpJNJrttzOE7ie" class="hidden" id="solid" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+          <rect data-page-node-id="JmPVnDBYsTyXzJSvHLn0NG" fill="#fbfcfe" height="400" width="900"/>
+          <path data-page-node-id="CywPleR4nRwGAq3nUZkLSp" d="M110 250 L520 130 L830 250 L420 370 Z" fill="#eaf1ff" stroke="#c7d9f7" stroke-width="2"/>
+          <path data-page-node-id="O7BxWOYyhXFcbukA53J37n" d="M180 260 L180 180 L330 228 L330 306 Z" fill="#7fa8ec"/>
+          <path data-page-node-id="PUIIZDyqZGRTJ3PBlISgRX" d="M330 228 L330 148 L480 196 L480 274 Z" fill="#a9c4f3"/>
+          <path data-page-node-id="lt4kzHbwYZ1CD9KqfSmqpt" d="M180 180 L330 100 L480 148 L330 228 Z" fill="#c7d9f7"/>
+          <path data-page-node-id="IJKhDdqbgtQJN6CKN1XB07" d="M500 250 L500 202 L620 238 L620 286 Z" fill="#5cbf98"/>
+          <path data-page-node-id="v12GLhoEJ89nkFYYQfaXM1" d="M620 238 L620 190 L740 226 L740 274 Z" fill="#8fd2b5"/>
+          <path data-page-node-id="3Bh6UlPFHdsA0qHlq5OyOr" d="M500 202 L620 154 L740 190 L620 238 Z" fill="#b6e4d0"/>
+          <path data-page-node-id="ldUBfowlCahPyz10rtiDC9" d="M220 320 L400 264 L520 308 L340 364 Z" fill="#fde3bd" stroke="#e6ad5e"/>
+          <path data-page-node-id="Gxs3siXLwqIxfwJCByucRW" d="M240 318 L240 300 M270 308 L270 290 M300 298 L300 280" stroke="#d97706" stroke-width="2"/>
+          <g data-page-node-id="XbzZr5xnQZxTACUyeUtOzo" fill="#0f9d76"><circle data-page-node-id="vWF5MHB9SuavzgcbhmRJo4" cx="720" cy="196" r="9"/><path data-page-node-id="L8b2UyvnOXnzZ0SvWTmY9e" d="M718 204 h4 v22 h-4 z"/></g>
+          <text data-page-node-id="3TzYmMWWIIv3FZNFbMDWe2" fill="#94a3b8" font-size="11" x="60" y="388"><!--pnid:64YADkp9Fz9MT6tpUrcTkH-->平面 (x,y) 映射为三维 (X,Z)=(x,y)，世界 +Y 向上；旋转角按同一变换推导</text>
+        </svg>
+      </div>
+      <p data-page-node-id="7Yf3QDmESch8uHQDvvD7Ar" class="note"><!--pnid:H3VqoiMmxRg9jvwniCor9a-->切换只演示映射关系：真实项目里，三维模型必须读取"已保存"的平面快照，未保存改动要显式提示。</p>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="h2e3MuwYKxsBtmwuGWUiks" id="pitfalls">
+  <div data-page-node-id="Y9HO5y6YjGAlFBdTdbofEM" class="wrap">
+    <div data-page-node-id="qS0YNWSDSRDnYoGYetvEXW" class="sec-head"><span data-page-node-id="4wFgtDCcSBxSCItVuv9Zqa" class="kicker"><!--pnid:Bsjju0wxNH8va837eGdVxc-->避坑清单</span><h2 data-page-node-id="QcY6fwwAP00uCfX6Pe8tOj"><!--pnid:o8UDUBpMVKyXp44Jp3VZhI-->六个最容易翻车的地方</h2><p data-page-node-id="xTLEhVdi46g0yteiLiZEMu"><!--pnid:VVLjDx2OWduYmAm5IyssNc-->来自多个案例反复强调的经验，按顺序检查能省掉大半返工。</p></div>
+    <div data-page-node-id="1IWzpJRHRun1iIzgNNguOS" class="grid pitfalls">
+      <div data-page-node-id="YrEnN0gh1EOCXDzMsV6Dfn" class="pit"><h4 data-page-node-id="1om0g2UXZBopzFcs2sbsTk"><!--pnid:UgOB51J3cBDEtQ4ZTeIevq-->1. 坐标系对齐</h4><p data-page-node-id="154M3ZjazCv2cs2agOlIQm"><!--pnid:lEWXmo6X3dsSoZz7dcMWaD-->高德是 GCJ-02 偏移后的墨卡托平面坐标，GLTF 有本地原点，Three.js 是笛卡尔坐标。<b data-page-node-id="z5YemBXRsN3Pw1kaaQy2o9"><!--pnid:VmPvV1PM6LIy9Z87sRWnAf-->先用官方转换接口，再用实测点校验</b><!--pnid:I0hHgQX5Rm2cSjU91hqDTs-->，不要靠目测挪模型。</p></div>
+      <div data-page-node-id="cdx8rTvpC5hwDnGDytHfnV" class="pit"><h4 data-page-node-id="1sMVufkwcIGeLQhM6JxJiw"><!--pnid:AtDTmIvFkEl9TlBlpQMFSS-->2. 模型面数失控</h4><p data-page-node-id="rI6dsZGCZ38mYSdKDOd8o7"><!--pnid:Rx60ohe5hZfk6L5R9om3hh-->BIM / 倾斜摄影动辄几个 GB，直接丢进引擎一定卡。参考阈值：<b data-page-node-id="zwgY7RQSLYvNUfzQkasY1g"><!--pnid:QPdLlFXWc3dUqH7m9a69NQ-->单栋 ≤ 50 万面、全场景 ≤ 300 万面</b><!--pnid:SBCO2JoNByh516wM0C9MZC-->；重复楼栋做实例化。</p></div>
+      <div data-page-node-id="dNCiIoYyte7iIuneyfvzUI" class="pit"><h4 data-page-node-id="t5RC5kIBE0oymqEovuQBSX"><!--pnid:08dpqMipJEtYQxgodJWb9q-->3. 贴图跨域与 CDN</h4><p data-page-node-id="DqJMrhSGdC3HCgzAzF5tSA"><!--pnid:OPeYcaehZ1L6snHwE5Ws4H-->模型托管到 CDN 时注意跨域与纹理尺寸（≤ 2048×2048）。Key 与安全密钥<b data-page-node-id="ITeKJWpFKmEyKWpXhL0zbD"><!--pnid:gfMWLBQ7SCoBi9DGNdSfwK-->不要写进源码</b><!--pnid:mzlK1mGNpbonFTVJkWI1Im-->，放环境变量。</p></div>
+      <div data-page-node-id="nY5nu0JT2zPQAmJYMYBDN8" class="pit"><h4 data-page-node-id="rniHthM2DM7MgRzlZhzW9K"><!--pnid:Asm2KI28xqOi9i1HSdPbhW-->4. 移动端卡顿</h4><p data-page-node-id="nnXJ6s4r8CcCeNRk8bzJ0S"><!--pnid:TJ2aI6ciXIwrGRJoOv5jKB-->设置 LOD 细节层级，远景用简模；按整体包围盒调相机距离与裁剪面，限制最低高度避免钻到地下。</p></div>
+      <div data-page-node-id="gzIAtMSCbDtweNv3w0pTIa" class="pit"><h4 data-page-node-id="VLrnXGN4l7cILFOFBABtfs"><!--pnid:abbEoPjJduGKKVlbViV3XS-->5. 数据"看着真、其实编"</h4><p data-page-node-id="ZVT7jMXbjokaxBBy8d8etP"><!--pnid:6Debk1qoyofxEjpk4RYueY-->AI 一句话生成的 3D 校园，楼和图表数字都可能是猜的。<b data-page-node-id="owcJFC2qNwd9Jhztt0D6pD"><!--pnid:YIZKvlKRsW1HEsJLiVQ87X-->汇报与决策场景必须用可核对来源</b><!--pnid:1csMGfUvxOnazTkM6xmYWb-->，示例数据醒目标注。</p></div>
+      <div data-page-node-id="dxXipBWgec7afOLqd0cSLO" class="pit"><h4 data-page-node-id="kCyCIsP3zosDZ6h1CrYJE1"><!--pnid:fMDKI8gveEbI7zNZyLAEsT-->6. 快照是浅引用</h4><p data-page-node-id="GTmNOmwvOKfZ2nEHIyY2zV"><!--pnid:d30j3UEVB0ZTwY5LRgtZFW-->三维预览读当前编辑数组，改平面就悄悄变了。保存时建立<b data-page-node-id="TxqE1AIpsh9FBp1oOjnEFf"><!--pnid:kuIyt06Zo2d1Yh8DT60jSG-->独立快照与版本号</b><!--pnid:GoOZRsuBIIf6gTtGRYnaxE-->，草稿与已保存版本分开显示。</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section data-page-node-id="xxV5DXV3ZkyWNtVRF6f3we">
+  <div data-page-node-id="zeX8Q6YH4fSATfK3UF7uRL" class="wrap">
+    <div data-page-node-id="NbuUn8b3AUzGDa8NDSN0Tw" class="src">
+      <b data-page-node-id="ItHsNOqqiYrQHsWn8UHuIa"><!--pnid:Aa3wUkXXTG91zVqs8I5zpA-->资料来源</b>
+      <ol data-page-node-id="86rzAxya6m0bmismYl8NlV">
+        <li data-page-node-id="DXvIrpo6B0T8TBSrqh6inT"><a data-page-node-id="vPgabMFSR7pDjjbqAKfjln" href="https://www.qidao123.com/bbs/thread-379239-1-1.html" rel="noopener" target="_blank"><!--pnid:zZh2svGtLsPRoIzIe7Ee8B-->webgis 入门实战案例——智慧校园</a></li>
+        <li data-page-node-id="GuaK2BbtmL0L0xWTyxcDeS"><a data-page-node-id="4Xh4Yuqfj8D3UqvHuweAp0" href="https://wenku.csdn.net/answer/twzv8tiq7kr8" rel="noopener" target="_blank"><!--pnid:7QYIHUPJNnKvKJZadCfyVn-->Vue3 项目里怎么把学校做成逼真的 3D 地图</a></li>
+        <li data-page-node-id="0MJtkEReV0Jo8A6jFpSO5B"><a data-page-node-id="wbyGctk7R4QCTMjcy1DHpe" href="https://cloud.baidu.com/article/4508827" rel="noopener" target="_blank"><!--pnid:B25OIC3k6UY7aIKDy8xAle-->高德地图融合 Three.js 与 Tween.js：3D 模型动画的地图集成实践</a></li>
+        <li data-page-node-id="rSd1jRs2g1Laccz6Jz3lmh"><a data-page-node-id="GwMhYpMn07YwfDJGadggMN" href="https://juejin.cn/post/7712326912941146139" rel="noopener" target="_blank"><!--pnid:Awb55qBIKqFFGBcaKTghRp-->Three.js 实战：高德地图 3D 模式加载 GLTF 模型</a></li>
+        <li data-page-node-id="yirpKw45KdP9tIhhqNmQ9t"><a data-page-node-id="kUiZ1gjzuStQGHly5v1AVb" href="https://devpress.csdn.net/v1/article/detail/165744768" rel="noopener" target="_blank"><!--pnid:nc8RgMovG7gVQESgKOC5NT-->数字孪生智慧校园：从数据底座到运维闭环的建设指南</a></li>
+        <li data-page-node-id="A80jXoWq5cFEiIOvDw4NTn"><a data-page-node-id="SHJ99Wo98FYjmoeMV4F0Ef" href="https://front-talk.com/news/j5W7k6zCkQ" rel="noopener" target="_blank"><!--pnid:n8kmZlhi8BEY87X1ACr0nf-->零素材、纯代码：用 Three.js 还原一所真实小学的三维校园大屏</a></li>
+        <li data-page-node-id="0AUdshZ2XTWg9M7VBJNv7B"><a data-page-node-id="TOInfuXU7zF8QyhfPu8Im1" href="http://mp.weixin.qq.com/s?__biz=MzU5ODY2MDE2Mg==&mid=2247489257&idx=1&sn=e862bdde8f98da4ba22076ec8db8f314" rel="noopener" target="_blank"><!--pnid:dHTAdKFQzCBYoWP9ESlZRW-->用 WorkBuddy 做校园设计小工具：从平面测绘到三维预览的 9 轮提示词</a></li>
+        <li data-page-node-id="PPxNV4lbXjy6y3zS9mpRFV"><a data-page-node-id="IiszrCqmWkt0IScTX95P0Z" href="http://elanyun.cn/yejiedongtai/24647.html" rel="noopener" target="_blank"><!--pnid:TEvzwqXMIKYcf4ehYvWW7C-->校园导览导视系统：三维地图 + VR 全景</a></li>
+        <li data-page-node-id="L5xJGVK16lc3KDqPtkPUJU"><a data-page-node-id="AAwUjIfwEmJrDIMEorDoyJ" href="http://gs.news.cn/20261120/e60e190278a9408f9316d0828b871991/c.html" rel="noopener" target="_blank"><!--pnid:LFwF1Vu5NJlzfRH5ObF7mQ-->新华网：数智兴陇｜兰州，把一座大学"搬进"屏幕</a></li>
+        <li data-page-node-id="MMRg9qEodubofASdiEIcYA"><a data-page-node-id="0IrVrxrCPMHDJ2C2CtzXVv" href="http://mp.weixin.qq.com/s?__biz=MzA3NzA2NjU3Mg==&mid=2718706161&idx=1&sn=b1c6742b42cb6d6e517ed092d374a513" rel="noopener" target="_blank"><!--pnid:8EdVxCk2HBDznEE0kiD72p-->北京信息科技大学：数字孪生校园点亮沙河校区</a></li>
+        <li data-page-node-id="BNeGKYTy0RAAwb7K0vLcZN"><a data-page-node-id="Qj46qYP8N1Wi4vQA47vq6E" href="https://www.ictdedu.cn/html/2026/gaox_0701/89814.html" rel="noopener" target="_blank"><!--pnid:CyqJuiWZntwpaKWbyQjYWs-->安徽大学：数字孪生构建"一屏统览、一站统管"的智慧校园</a></li>
+        <li data-page-node-id="CJpP3fE77J4CxsNkaZ5dsO"><a data-page-node-id="ByAxjSrfGsvpZd6Wlt6F7P" href="https://www.shanhaibi.com/article/v1/61sswahnqdcj" rel="noopener" target="_blank"><!--pnid:k4EDPLDAZt7Mq8Z73B8JNe-->山海鲸：真实园区落地案例（800 亩制造产业园等）</a></li>
+        <li data-page-node-id="1BJwAF6uRIJ6sMiTebQBWL"><a data-page-node-id="vA4LLzLTxhcOxy1OoPiLLj" href="https://lbs.qq.com/article?id=1194" rel="noopener" target="_blank"><!--pnid:GK8etRd4cFc9WhFFYYr1Vm-->腾讯位置服务三维地图 API：打造沉浸式空间交互新体验</a></li>
+        <li data-page-node-id="vNsj0usSdiM4sEaGxLKOz2"><a data-page-node-id="JPyg2ZSsGDiMdgrF3nuLLw" href="https://www.cioage.com/article/858882.html" rel="noopener" target="_blank"><!--pnid:h4b1lcq3qo3t9HZFUUK6Fs-->CIOAge：WorkBuddy 教育公益版，深圳 3D 遗址地图案例</a></li>
+        <li data-page-node-id="X6BvWHi8AVKu9Zej3DXRi6"><a data-page-node-id="vpWM4sKjWP9fwv8PDxnGpk" href="https://tech.cnr.cn/techgd/20261125/t20261125_527883065.shtml" rel="noopener" target="_blank"><!--pnid:jvSSc0eYlnWWLQ06iiGKPQ-->央广网：AI 走进大山课堂，贵州布依古寨 3D 课件</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer data-page-node-id="sgkgz0AWsz32p4eQN2GDOx"><!--pnid:IFS9zkUucOe3YksqvpTJjx-->整理于 2026-11-30 · 案例要点摘自公开资料，实际效果以项目实测为准</footer>
+
+<script data-page-node-id="JWoVY0v0j1qbhPsyuNcllm" data-pnid-children="3Vo3Ngs3s6f104IyRosZOE">
+  var btns = document.querySelectorAll('.tabs button');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      var target = btn.getAttribute('data-view');
+      ['flat','solid'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(id === target){ el.classList.remove('hidden'); }
+        else { el.classList.add('hidden'); }
+      });
+    });
+  });
+</script>
+</body>
+</html>
