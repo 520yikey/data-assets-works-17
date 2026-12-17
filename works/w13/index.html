@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂作业作品集 · 胡云亮</title>
+<style>
+  :root{
+    --bg:#0e1117; --card:#161b22; --card-h:#1c2330; --line:#2a3140;
+    --txt:#e6edf3; --sub:#9aa7b8; --accent:#4dd0a7; --accent2:#6ea8fe;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 15% -10%,#1a2740 0%,transparent 55%),var(--bg);
+    color:var(--txt);line-height:1.6;min-height:100vh;padding:48px 20px 80px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header{margin-bottom:44px}
+  .kicker{color:var(--accent);font-size:13px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--sub);font-size:16px;max-width:680px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  a.card{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;transition:.2s ease;position:relative;overflow:hidden;
+  }
+  a.card:hover{background:var(--card-h);border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .num{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+  .card h2{font-size:20px;margin:8px 0 6px}
+  .card .en{font-size:11px;color:var(--sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .card p{font-size:14px;color:var(--sub);flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .tag{font-size:11px;background:#20283a;color:#9fc0ff;border-radius:6px;padding:3px 8px}
+  .go{margin-top:18px;font-size:13px;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:6px}
+  .go::after{content:"→";transition:.2s}
+  a.card:hover .go::after{transform:translateX(4px)}
+  .badge{position:absolute;top:18px;right:18px;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--sub);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  code{background:#20283a;padding:2px 6px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Course Works · 课堂作业归档</div>
+    <h1>把做过的网页，<span>都放到这里</span></h1>
+    <p class="lead">海口经济学院 · 城乡规划专业 2024 级 —— 过往带网址的课堂作业与网页作品，统一部署于 GitHub Pages。点击任意卡片打开对应作业。</p>
+    <div class="meta">
+      <span>共 8 项网页作业</span>
+      <span>静态站点 · GitHub Pages</span>
+      <span>2024 — 2026</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="works/portfolio/index.html">
+      <span class="badge">作品集</span>
+      <div class="num">01 / PORTFOLIO</div>
+      <h2>个人作品集</h2>
+      <div class="en">Personal Portfolio</div>
+      <p>两年规划学习的完整档案：清凉城市居住区设计、骑楼老街更新调研、成长轨迹与技能证书，35 个作品条目。</p>
+      <div class="tags"><span class="tag">规划</span><span class="tag">调研</span><span class="tag">作品集</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/hkcampus-sandbox/index.html">
+      <span class="badge">三维</span>
+      <div class="num">02 / 3D CAMPUS</div>
+      <h2>海口经济学院三维校园沙盘</h2>
+      <div class="en">HKCollege 3D Sandbox</div>
+      <p>基于平面图矢量化与官网实景校订，还原 68 栋建筑、热带椰林与标志地标，支持旋转缩放与建筑拾取。</p>
+      <div class="tags"><span class="tag">三维</span><span class="tag">校园</span><span class="tag">沙盘</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/pastoral-sandbox/index.html">
+      <span class="badge">三维</span>
+      <div class="num">03 / PASTORAL 3D</div>
+      <h2>田园牧歌 · 卡通三维沙盘</h2>
+      <div class="en">Pastoral 3D Sandbox</div>
+      <p>300×300m 卡通田园沙盘：房屋、树木、彩色农田、道路桥梁与湖泊水系分层，支持鸟瞰/环绕/平视与昼夜切换。</p>
+      <div class="tags"><span class="tag">Three.js</span><span class="tag">卡通风</span><span class="tag">沙盘</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/campus-3d-cases/index.html">
+      <span class="badge">调研</span>
+      <div class="num">04 / CASE STUDY</div>
+      <h2>三维大场景与校园案例</h2>
+      <div class="en">3D Campus Cases</div>
+      <p>14 个精选案例、4 条技术路线、6 个避坑点，梳理校园与农文旅三维可视化可借鉴做法，含 2026 真实落地项目。</p>
+      <div class="tags"><span class="tag">案例</span><span class="tag">技术选型</span><span class="tag">调研</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/opensource-3d-list/index.html">
+      <span class="badge">清单</span>
+      <div class="num">05 / OPEN SOURCE</div>
+      <h2>大场景三维开源清单</h2>
+      <div class="en">Open-source 3D List</div>
+      <p>可复用的校园/园区三维案例、引擎框架、瓦片工具链与大场景性能优化要点，每条仓库链接均经核实。</p>
+      <div class="tags"><span class="tag">Cesium</span><span class="tag">Three.js</span><span class="tag">清单</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/nanyang-survey-tool/index.html">
+      <span class="badge">工具</span>
+      <div class="num">06 / SURVEY TOOL</div>
+      <h2>南阳街调研数据配置工具</h2>
+      <div class="en">Nanyang St. Survey Tool</div>
+      <p>商业街区现状摸底的可配置字段工具：自定义增删改排序、必填与占整行设置、数据合并去重与备份。</p>
+      <div class="tags"><span class="tag">调研</span><span class="tag">工具</span><span class="tag">数据</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/hand-ninja/index.html">
+      <span class="badge">交互</span>
+      <div class="num">07 / HAND NINJA</div>
+      <h2>手势忍者 · 体感游戏</h2>
+      <div class="en">Hand Ninja Game</div>
+      <p>用食指切开水果的体感小游戏，基于 MediaPipe 手势识别，支持 COMBO 连击与最高分记录，也可用鼠标试玩。</p>
+      <div class="tags"><span class="tag">MediaPipe</span><span class="tag">体感</span><span class="tag">游戏</span></div>
+      <div class="go">打开作业</div>
+    </a>
+
+    <a class="card" href="works/gecko-pet/index.html">
+      <span class="badge">桌宠</span>
+      <div class="num">08 / DESKTOP PET</div>
+      <h2>睫角守宫桌宠打卡</h2>
+      <div class="en">Crested Gecko Pet</div>
+      <p>Q 版睫角守宫桌面宠物打卡页：温和陪伴、待办提醒与番茄钟，短句鼓励式交互。</p>
+      <div class="tags"><span class="tag">桌宠</span><span class="tag">打卡</span><span class="tag">交互</span></div>
+      <div class="go">打开作业</div>
+    </a>
+  </main>
+
+  <footer>
+    <div>海口经济学院 · 城乡规划 2024 级 · 胡云亮</div>
+    <div>部署于 <code>GitHub Pages</code> · 静态站点</div>
+  </footer>
+</div>
+</body>
+</html>
