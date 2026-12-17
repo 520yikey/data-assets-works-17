@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html data-page-node-id="gu4N00dIm9Z9SLUGXitZwL" lang="zh-CN">
+<head data-page-node-id="iWQF6OvzUeMVGLNwgaLgpM">
+<meta data-page-node-id="Q1iUM9Zr8wxtKXejA39rIA" charset="UTF-8">
+<meta data-page-node-id="dsLBcJDG16oEAn6FArRqy2" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="5VD6tWpf55spLOElmtVeHA" data-pnid-children="KZaxxzyqobNN3N3zQtPbdi">睫角守宫 · 每周饲养打卡</title>
+<style data-page-node-id="68ckgRjlNxMf3cO14EmHKi" data-pnid-children="TRVftmbF5uabvdFS8WHsj9">
+  :root {
+    --bg-cream: #faf6ea;
+    --bg-paper: #ffffff;
+    --green-50: #f1f7ec;
+    --green-100: #dceacd;
+    --green-200: #c5ddae;
+    --green-400: #95c475;
+    --green-500: #7ab04c;
+    --green-600: #5d9137;
+    --green-700: #3f6b25;
+    --brown-300: #bcae91;
+    --brown-500: #8d7656;
+    --brown-700: #5e4d35;
+    --pink-soft: #f7d7d3;
+    --yellow-soft: #fbe9a1;
+    --shadow: 0 4px 16px rgba(125, 154, 100, 0.10);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-cream);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: var(--brown-700);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 32px auto;
+    padding: 28px;
+    background: var(--bg-paper);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ------- Header ------- */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 22px;
+    background: linear-gradient(120deg, var(--green-100) 0%, var(--green-50) 70%, var(--yellow-soft) 100%);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-text h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: var(--green-700);
+  }
+  .header-text p {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: var(--brown-500);
+  }
+  .header-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .tag-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--green-600);
+    border: 1px solid var(--green-200);
+  }
+  .gecko-mascot {
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  /* ------- Section ------- */
+  .section {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1.5px dashed var(--green-200);
+    border-radius: var(--radius-lg);
+    background: var(--bg-paper);
+    position: relative;
+  }
+  .section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: -28px 0 12px 0;
+    padding: 6px 14px;
+    background: var(--bg-paper);
+    border: 1.5px solid var(--green-200);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--green-700);
+  }
+  .section-title .num {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-500);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+
+  /* ------- Legend (feeding type) ------- */
+  .legend-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 4px 0 14px 0;
+  }
+  .legend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: var(--green-50);
+    color: var(--green-700);
+    border: 1px solid var(--green-100);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot-cgd { background: #95c475; }
+  .dot-bug { background: #bcae91; }
+  .dot-water { background: #88c5e8; }
+
+  /* ------- Week Grid ------- */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 70px repeat(7, 1fr);
+    gap: 6px;
+    align-items: center;
+  }
+  .week-grid .head, .week-grid .row-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brown-500);
+    text-align: center;
+    padding: 6px 0;
+  }
+  .week-grid .row-label {
+    text-align: right;
+    padding-right: 8px;
+    color: var(--green-700);
+  }
+  .week-grid .head {
+    background: var(--green-50);
+    border-radius: var(--radius-sm);
+    color: var(--green-700);
+  }
+  .check-cell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--bg-paper);
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .check-cell:hover {
+    border-color: var(--green-400);
+    background: var(--green-50);
+  }
+  .check-cell input {
+    display: none;
+  }
+  .check-cell .checkmark {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--green-300);
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    background: #fff;
+  }
+  .check-cell input:checked + .checkmark {
+    background: var(--green-500);
+    border-color: var(--green-500);
+    color: #fff;
+  }
+  .check-cell input:checked ~ .cell-stamp { opacity: 1; }
+
+  .cell-row-label {
+    font-size: 12px;
+    color: var(--brown-500);
+    margin-right: 10px;
+    font-weight: 500;
+  }
+
+  /* ------- Frequency box ------- */
+  .freq-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .freq-input-card {
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    background: var(--green-50);
+  }
+  .freq-input-card label {
+    display: block;
+    font-size: 12px;
+    color: var(--brown-500);
+    margin-bottom: 6px;
+  }
+  .freq-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--green-200);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-size: 16px;
+    color: var(--green-700);
+    font-weight: 600;
+    outline: none;
+  }
+  .freq-input:focus {
+    border-color: var(--green-500);
+  }
+  .freq-hint {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--green-600);
+    line-height: 1.5;
+  }
+  .freq-hint strong { color: var(--green-700); }
+
+  /* ------- Status Grid ------- */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .status-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .status-chip:hover {
+    border-color: var(--green-400);
+    background: var(--green-50);
+  }
+  .status-chip input { display: none; }
+  .status-chip .box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--green-300);
+    background: #fff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .status-chip input:checked + .box {
+    background: var(--green-500);
+    border-color: var(--green-500);
+    color: #fff;
+  }
+  .status-chip .icon { font-size: 16px; }
+  .status-chip .label { font-size: 13px; color: var(--brown-700); }
+  .status-chip.warn { border-color: #f4c89a; }
+  .status-chip.warn .box { border-color: #f4a968; }
+  .status-chip.warn input:checked + .box { background: #ec8c4f; border-color: #ec8c4f; }
+  .status-chip.danger { border-color: #f0a8a8; }
+  .status-chip.danger .box { border-color: #e37878; }
+  .status-chip.danger input:checked + .box { background: #d65656; border-color: #d65656; }
+
+  /* ------- Env Params ------- */
+  .env-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .env-card {
+    padding: 14px;
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, #ffffff 0%, var(--green-50) 100%);
+  }
+  .env-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .env-card-head .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-700);
+  }
+  .env-card-head .left .icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--green-200);
+  }
+  .env-card-head .right {
+    font-size: 11px;
+    color: var(--brown-500);
+  }
+  .env-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid var(--green-200);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+  }
+  .env-input-row input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-700);
+    padding: 4px 0;
+  }
+  .env-input-row .unit {
+    font-size: 14px;
+    color: var(--brown-500);
+    font-weight: 500;
+  }
+  .env-bar {
+    margin-top: 10px;
+    height: 8px;
+    background: var(--green-50);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--green-100);
+  }
+  .env-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-400), var(--green-500));
+    border-radius: 999px;
+  }
+  .env-band {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--brown-500);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .env-band strong { color: var(--green-700); }
+
+  /* ------- Notes ------- */
+  .notes-box {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, #fffdf6 0%, #ffffff 100%);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--brown-700);
+    outline: none;
+    resize: vertical;
+    line-height: 1.7;
+    background-image:
+      linear-gradient(transparent 27px, var(--green-50) 28px);
+    background-size: 100% 28px;
+  }
+  .notes-box:focus { border-color: var(--green-400); }
+  .notes-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .notes-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-50);
+    color: var(--green-700);
+    border: 1px dashed var(--green-200);
+  }
+
+  /* ------- Tips Footer ------- */
+  .tips {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #fff8e1 0%, #f1f7ec 100%);
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed var(--green-200);
+  }
+  .tips h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: var(--green-700);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tips ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    color: var(--brown-700);
+    line-height: 1.9;
+  }
+  .tips li strong { color: var(--green-700); }
+  .tips li.warn { color: #b8623e; }
+  .tips li.warn strong { color: #b8451f; }
+
+  .footer-row {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--brown-500);
+  }
+  .footer-row .signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ------- Action Bar ------- */
+  .action-bar {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  .btn.primary {
+    background: var(--green-500);
+    color: #fff;
+  }
+  .btn.primary:hover { background: var(--green-600); }
+  .btn.ghost {
+    background: #fff;
+    color: var(--green-700);
+    border: 1.5px solid var(--green-200);
+  }
+  .btn.ghost:hover { border-color: var(--green-500); }
+
+  /* ------- Print ------- */
+  @media print {
+    body { background: #fff; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      padding: 12px;
+      max-width: 100%;
+    }
+    .action-bar { display: none; }
+    .section, .header, .tips { break-inside: avoid; }
+    .check-cell, .status-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 16px; margin: 12px; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .week-grid { grid-template-columns: 56px repeat(7, 1fr); gap: 4px; }
+    .status-grid { grid-template-columns: repeat(2, 1fr); }
+    .freq-block, .env-grid { grid-template-columns: 1fr; }
+    .header-text h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body data-page-node-id="nQxBv6NmzTUxEyObUxXiVp">
+
+<div data-page-node-id="bHHDrGPXBH2Aly3hBdyzQD" class="page">
+
+  <!--pnid:BZ8G675yFB4YJ2MrupOotl--><!-- ============= Header ============= -->
+  <div data-page-node-id="gCiG3CfkuZotPy8VIdpD3Z" class="header">
+    <div data-page-node-id="knLp4EEgQ7hSOaANR2KvRT" class="header-text">
+      <h1 data-page-node-id="Cnad1lfzeOh2fbLqeq24m2"><!--pnid:lRvKhQq3M71oUM3H0riMvE-->🦎 睫角守宫 · 每周饲养打卡</h1>
+      <p data-page-node-id="PByA7iGtzECRcH7mQ9prsz"><!--pnid:u40xJl0rNCNpOtp1kU2opz-->Crested Gecko Weekly Care Tracker ｜本周目标：吃好 · 长好 · 状态稳</p>
+      <div data-page-node-id="bQPQocqFXVDknfKFg079Hc" class="header-tags">
+        <span data-page-node-id="Hqj0GTUEGosp3b0JktkeRp" class="tag-pill"><!--pnid:8U3aCrrn8CkQkMxbHsUCMz-->#睫角守宫</span>
+        <span data-page-node-id="dK1jEA2Rg8a9pVPnyQNDoX" class="tag-pill"><!--pnid:9a6kTGXhtkq1ZijLYt7phu-->#爬宠日常</span>
+        <span data-page-node-id="TqlA98RrUpe3MIpEyEC8Iv" class="tag-pill"><!--pnid:TskdcqCf6lJkQATcXXF4O6-->#饲养记录</span>
+        <span data-page-node-id="KWMoAbJJam8B6vtpnVYpZt" class="tag-pill"><!--pnid:OqTX1CDcOtfJeNskCVPN5p-->#手账打卡</span>
+      </div>
+    </div>
+    <svg data-page-node-id="FoVkBOl8MI5aFCGaoACrFE" class="gecko-mascot" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+      <!--pnid:JbliV6h9Nb7PB7VsqdkE9V--><!-- leaf branch -->
+      <g data-page-node-id="YZSCpaw0NGcTBL87WEiT0H" opacity="0.6">
+        <path data-page-node-id="F2dvVvtFf8aLTtXyaMDVAG" d="M5 95 Q25 80 50 88" fill="none" stroke="#aed581" stroke-width="1.5"/>
+        <ellipse data-page-node-id="CMj6VWiD63p2Qq3zExuiaE" cx="14" cy="88" fill="#c8e6c9" rx="6" ry="3" transform="rotate(-25 14 88)"/>
+        <ellipse data-page-node-id="Zf6NDCxTVlCEBAhuRXHEAM" cx="32" cy="84" fill="#c8e6c9" rx="5" ry="2.5" transform="rotate(-15 32 84)"/>
+      </g>
+      <!--pnid:PWhrTqjjym7vL0mMLF5KZE--><!-- gecko body -->
+      <ellipse data-page-node-id="xVSzT0da8bDtlDyxIQnEll" cx="60" cy="65" fill="#c5ddae" rx="32" ry="26"/>
+      <ellipse data-page-node-id="JdjKlh90Jdk7h0M1hAUVxE" cx="60" cy="65" fill="#dceacd" rx="28" ry="22"/>
+      <!--pnid:Pe97yKKKi3SPKQ9669eCZY--><!-- belly -->
+      <ellipse data-page-node-id="ErLNcUolVKtXWUP0n87Gsi" cx="60" cy="73" fill="#faf6ea" rx="16" ry="11"/>
+      <!--pnid:utznyk4EkjzFexDx7sslRC--><!-- head -->
+      <ellipse data-page-node-id="uQW58BrvUEcsvIv7FKqX5N" cx="60" cy="40" fill="#c5ddae" rx="22" ry="18"/>
+      <ellipse data-page-node-id="IglSOzC5cyOzfiVi1ZlZaJ" cx="60" cy="42" fill="#dceacd" rx="18" ry="14"/>
+      <!--pnid:lCctXyehyzTlW5jeSFl0QP--><!-- crest eyelashes -->
+      <path data-page-node-id="TWhUtDBvoOxBatAnPiAeC0" d="M40 28 Q44 22 48 28" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <path data-page-node-id="bK0fBsyrG8a5WBvJRZnuP1" d="M46 26 Q49 19 52 26" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <path data-page-node-id="ObrOJwZKLIiaEAkwmzS4sB" d="M52 25 Q55 18 58 25" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <path data-page-node-id="FHoFfmH0bJmGtqYtscpqA7" d="M68 25 Q71 18 74 26" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <path data-page-node-id="uD1K5A86JjUH6dVGwSgAiK" d="M74 26 Q77 19 80 28" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <path data-page-node-id="0aSbqwGrJDS0AEcscgEUA9" d="M80 28 Q84 22 88 28" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="2"/>
+      <!--pnid:wvroiF67FTLMZWj5Ksv8Mw--><!-- eyes -->
+      <ellipse data-page-node-id="AR0Oym68C6pcnAY4xDhTDX" cx="50" cy="42" fill="#fff" rx="5" ry="6"/>
+      <ellipse data-page-node-id="WhlMD4bX2n48cPgYlDOwry" cx="70" cy="42" fill="#fff" rx="5" ry="6"/>
+      <ellipse data-page-node-id="45EyYx0blxTtUJdOliRYPB" cx="50" cy="44" fill="#3f6b25" rx="2.6" ry="4"/>
+      <ellipse data-page-node-id="DbGdQnpTTrME0EKi5npy8u" cx="70" cy="44" fill="#3f6b25" rx="2.6" ry="4"/>
+      <circle data-page-node-id="Hy5cFsiITo1oyYpSSYF1c9" cx="49" cy="42.5" fill="#fff" r="0.8"/>
+      <circle data-page-node-id="jPsJtT1uQ4pFMnV0MmO1Sd" cx="69" cy="42.5" fill="#fff" r="0.8"/>
+      <!--pnid:GgWJupTScUD8C5LDWCZuDg--><!-- smile -->
+      <path data-page-node-id="bQRTTIglcD7HO8wKTukOLh" d="M55 50 Q60 54 65 50" fill="none" stroke="#3f6b25" stroke-linecap="round" stroke-width="1.5"/>
+      <!--pnid:2RZo14j6wY7TkSY9fI6pth--><!-- cheek blush -->
+      <circle data-page-node-id="CvAOAvV4VMWGixjYDW2IOm" cx="44" cy="48" fill="#f7d7d3" opacity="0.7" r="3"/>
+      <circle data-page-node-id="yHxQdSio0vGEPBB6I4GA9h" cx="76" cy="48" fill="#f7d7d3" opacity="0.7" r="3"/>
+      <!--pnid:SCyT0OQlcN7paSP4GBtOmP--><!-- tail curl -->
+      <path data-page-node-id="yJzTb2gpJ5T0X9bZHsXBxQ" d="M85 70 Q105 60 100 80 Q95 95 80 90" fill="none" stroke="#aed581" stroke-linecap="round" stroke-width="6"/>
+      <path data-page-node-id="9Lx7nrj9ZaP42YfADlQ1L5" d="M85 70 Q105 60 100 80 Q95 95 80 90" fill="none" stroke="#c5ddae" stroke-linecap="round" stroke-width="3"/>
+      <!--pnid:v9opdyGstC280C7VXQRtAj--><!-- feet -->
+      <ellipse data-page-node-id="IUTm9BJQrpV1VAicXroFgB" cx="42" cy="88" fill="#c5ddae" rx="6" ry="3"/>
+      <ellipse data-page-node-id="Pqs1Glc6kgsIkcwsqZ51jl" cx="78" cy="88" fill="#c5ddae" rx="6" ry="3"/>
+      <circle data-page-node-id="5oIPzuh8e56XfwTAcgIV4H" cx="38" cy="86" fill="#3f6b25" opacity="0.6" r="1.5"/>
+      <circle data-page-node-id="2JWXcG3kEEkS3HyuHXeGy6" cx="46" cy="86" fill="#3f6b25" opacity="0.6" r="1.5"/>
+      <circle data-page-node-id="2W1eaGcXHKYwuFfOtacYJK" cx="74" cy="86" fill="#3f6b25" opacity="0.6" r="1.5"/>
+      <circle data-page-node-id="Tsu9AGrdkgEiLEJCYGuJWj" cx="82" cy="86" fill="#3f6b25" opacity="0.6" r="1.5"/>
+    </svg>
+  </div>
+
+  <!--pnid:lJDIO3JLdzB14RdaOI8Axz--><!-- ============= Section 1: 喂食打卡 ============= -->
+  <div data-page-node-id="bI4jl0NUeVkdYkAAtwxhSP" class="section">
+    <div data-page-node-id="qOPXzicKUDaksBksOvbte1" class="section-title"><span data-page-node-id="SHJt5Ti9QqKD7E6RD4mOVm" class="num"><!--pnid:IEXSeh32A9MFpbpTqwHAKD-->1</span><!--pnid:LgfPpNvBvY7bmoOV4tfrKd-->喂食打卡 · 本周</div>
+
+    <div data-page-node-id="9LqZWnaf6BtEQN3fw5ZfNA" class="legend-row">
+      <span data-page-node-id="FMwJOg9TEpbSPZo0JT6rD2" class="legend-pill"><span data-page-node-id="7A9BD3ikBfJKQ6uRxjqSVy" class="legend-dot dot-cgd"></span><!--pnid:OPUK3oUUAIRziYcrzgtMVj-->CGD 果泥主食</span>
+      <span data-page-node-id="SAaGbdTjg24aXXQyNFHJC7" class="legend-pill"><span data-page-node-id="jULA65DVBH01myQ1Hckb6t" class="legend-dot dot-bug"></span><!--pnid:IWhelGHCprFR5pqDszFeYH-->蟋蟀/面包虫等昆虫辅食</span>
+      <span data-page-node-id="jalPNb7Uz33FuQ9HSTHIQ5" class="legend-pill"><span data-page-node-id="DGpdi3jiX9pvNlGXl6AUTS" class="legend-dot dot-water"></span><!--pnid:gv0AfmtYq2Jl5Y7bGHh2wk-->仅喷水补水</span>
+    </div>
+
+    <div data-page-node-id="MaRMlIYPmNiJcNqlZ4Zefv" class="week-grid" id="feedingGrid">
+      <div data-page-node-id="D1ja1GJNWpALfmDM7KXM56" class="head"></div>
+      <div data-page-node-id="5OzNWmSD7dJIBcxIDZ8Dcz" class="head"><!--pnid:FbHaqrNKJqqgckGi6Iqttx-->周一</div>
+      <div data-page-node-id="w6N9eA0kVTPFmaeh7DsSw9" class="head"><!--pnid:VHbwH7wHN0XVkbwcL0ewG3-->周二</div>
+      <div data-page-node-id="rI3iFtSQSinkK5LTZhDbFG" class="head"><!--pnid:7YXIa6SruTcWoRnHpctmaq-->周三</div>
+      <div data-page-node-id="pGgKjNFyZNzf1UGUjgxAZj" class="head"><!--pnid:cdGLYpbySRjaOhecIAr2i2-->周四</div>
+      <div data-page-node-id="FliiJp9iK9rIxdJqfcyTN3" class="head"><!--pnid:A6pkquwmaG7LYRbhk9cz6U-->周五</div>
+      <div data-page-node-id="eVZNbPGiQdnkQ9kmcI76Pr" class="head"><!--pnid:U2HG45apDeQ6cqEO3toIyU-->周六</div>
+      <div data-page-node-id="lxichbYZulmt20oAh059UM" class="head"><!--pnid:SGZLc01zm61Q3yH2qJZ9fO-->周日</div>
+
+      <!--pnid:7i4BcfLYmyVhuSN3iHaI7n--><!-- CGD row -->
+      <div data-page-node-id="NEH5o5bU66KlM0hQe8ruat" class="row-label"><!--pnid:G013RydHYN0BTIId1ctWNt-->🍈 CGD果泥</div>
+      <label data-page-node-id="wFAMYwFLY024dNXvDOU9yi" class="check-cell"><input data-page-node-id="icCeZGGuoQyHsOUitGWHlU" type="checkbox"><span data-page-node-id="lsewxnbzYY0cQjqwZiUndk" class="checkmark"><!--pnid:DxMOvizTQiH3oOTBiyqqDT-->✓</span></label>
+      <label data-page-node-id="0LRJieH7YWTIOsft4LURPb" class="check-cell"><input data-page-node-id="c2k5yI2Bj7GDSJhR5gDWC2" type="checkbox"><span data-page-node-id="Q1ohxTFdoUwKt4LPNee4Lm" class="checkmark"><!--pnid:UrX3mkdnaLMY2yFhOo3M5a-->✓</span></label>
+      <label data-page-node-id="8R6HYKBAHfx6zV3GtMx2Ji" class="check-cell"><input data-page-node-id="sSf2BRsywV7had5nuHN60q" type="checkbox"><span data-page-node-id="IIKUMU8PVVzKTiQTH4X0dp" class="checkmark"><!--pnid:vr88IRFwnYoqkmn34yJJPW-->✓</span></label>
+      <label data-page-node-id="O5NtMAI78DBo42JGVKim1o" class="check-cell"><input data-page-node-id="mnfUSEjqvHFoSUh4P1A9E7" type="checkbox"><span data-page-node-id="fEFTqwUMecLPBFOmei0wsE" class="checkmark"><!--pnid:sPyTSGWOYZzA5V6mNSDcwv-->✓</span></label>
+      <label data-page-node-id="7jppjHTUX5yOtBCAiOPHsW" class="check-cell"><input data-page-node-id="yiDZSfCTQiTNfTGAw1z0a2" type="checkbox"><span data-page-node-id="E6F06NfuJSfXzLWDTlDIMu" class="checkmark"><!--pnid:VzVHiEwz4Uq4ZzDEGlzxdf-->✓</span></label>
+      <label data-page-node-id="yTW8ndwqEajB0O3pNHFmiD" class="check-cell"><input data-page-node-id="Ty1qRpp6fhvXq8cUalP7xg" type="checkbox"><span data-page-node-id="wxbj8EB6JSvLJ9YUQIkq2x" class="checkmark"><!--pnid:z4N14EO693Lihjr8t7TODd-->✓</span></label>
+      <label data-page-node-id="aWac86uXKnOHpY7wzBDAkq" class="check-cell"><input data-page-node-id="xqewOxI4z0BFMjz7ICICiF" type="checkbox"><span data-page-node-id="op1tnc68PWgE9bp7S6Sk5v" class="checkmark"><!--pnid:p6rLWak0PiDmJqnWG1mIsi-->✓</span></label>
+
+      <!--pnid:sN4nOS3Cg49NYCUM70n8nA--><!-- Bug row -->
+      <div data-page-node-id="OEkQ4gb4dK3d0UZFrwh9ry" class="row-label"><!--pnid:PIRmOnsQcXdXI7JDBZD3Vo-->🪲 昆虫辅食</div>
+      <label data-page-node-id="y32ma1EGdNs9WfBZ0B9G8J" class="check-cell"><input data-page-node-id="xHiC6SMUD5h5BNhaKSh2O3" type="checkbox"><span data-page-node-id="C8nfL2y1ZW3HdsfFvO7TM5" class="checkmark"><!--pnid:Wxb2tzfESpYNQ5zpBFv8SQ-->✓</span></label>
+      <label data-page-node-id="s55B40eDCmoeaKtrCzZMkd" class="check-cell"><input data-page-node-id="d76ayO6L99Ih2YHXDW4KFA" type="checkbox"><span data-page-node-id="y6y8GD0XpFbk6vwmidcfHN" class="checkmark"><!--pnid:VSvP4Hb3YOGzgmTiCjDsiY-->✓</span></label>
+      <label data-page-node-id="5LGGjQ3SkKlKUWIdjYU5ab" class="check-cell"><input data-page-node-id="a3pTI6ZEEVsQFSG6XqFIw0" type="checkbox"><span data-page-node-id="tI6SZ7DGXQ1GtSeNQ5TD0S" class="checkmark"><!--pnid:1RF3Gctwo1Jiu8bYu4pbCB-->✓</span></label>
+      <label data-page-node-id="sbasS9Zr38iDBwB4fwZuiz" class="check-cell"><input data-page-node-id="dm4iFL4jFFozBuy0xWSzdK" type="checkbox"><span data-page-node-id="MUWh6YUEoUWPwXahs2HJnP" class="checkmark"><!--pnid:VEcAg9kb04QHo09zu5LWnt-->✓</span></label>
+      <label data-page-node-id="XPNlLFPr7VXqPQ7TA4Qsx2" class="check-cell"><input data-page-node-id="VA069H8aOezM0VVVAvnRW1" type="checkbox"><span data-page-node-id="ggDU4kuGLXnzipcUh08N2p" class="checkmark"><!--pnid:0ImE8KyffUjz1DWiLEvW3G-->✓</span></label>
+      <label data-page-node-id="vcPOrwTF82JdzYxjcd8aKQ" class="check-cell"><input data-page-node-id="5q8iP7RFcjZdGWll3nNf8T" type="checkbox"><span data-page-node-id="q07EkBu380akGpAGZlDIXF" class="checkmark"><!--pnid:Tt6GHYEe21MTuZ47Q84AKv-->✓</span></label>
+      <label data-page-node-id="uUQwENl4M1ZDuers974Una" class="check-cell"><input data-page-node-id="ZKabcJzQpXs2DxUoqXrCMN" type="checkbox"><span data-page-node-id="yEI4fCT0lZYVKm5OOsCY4B" class="checkmark"><!--pnid:TlTZCU6HNU5Ck7TDSgbzMd-->✓</span></label>
+
+      <!--pnid:9fxEv5cw1iMzwOGcF9ZLnV--><!-- Water row -->
+      <div data-page-node-id="weZyhu3rUHzUlvjYzaP4Jn" class="row-label"><!--pnid:WdY9ltrtWuClqsjMn9Ypu9-->💧 仅补水</div>
+      <label data-page-node-id="x4BsqEvrUDEr2Y42BxVA2v" class="check-cell"><input data-page-node-id="s8JDnfpJkE0VScs6v9bpiY" type="checkbox"><span data-page-node-id="SG7aIMmHw66MXw47VdDB9G" class="checkmark"><!--pnid:WYP8EowJh4RTiuXK37Ioim-->✓</span></label>
+      <label data-page-node-id="yuDSd0FyLbSbKTLs6eqEsi" class="check-cell"><input data-page-node-id="9ZhwQgI8sjlLKsAKRe0BLJ" type="checkbox"><span data-page-node-id="aW3zp0rcGdrYsLQLmHHoo5" class="checkmark"><!--pnid:bkP9IkOMKsRVs0yycN8Fcj-->✓</span></label>
+      <label data-page-node-id="ovvulPubq0Z7q7g3GfRBNi" class="check-cell"><input data-page-node-id="WwHdqNZdcXtoGKCBQFuf6H" type="checkbox"><span data-page-node-id="IFTkWiEMovgwKQlmT2IhrK" class="checkmark"><!--pnid:T7aSLHfxwriFVvVxcd9o7q-->✓</span></label>
+      <label data-page-node-id="aTzACdm5aX8tLlhdDDEG3A" class="check-cell"><input data-page-node-id="bTLI3BwWqjtBiOlDz5Wqht" type="checkbox"><span data-page-node-id="sP5z5CrlqdMUXbLzkRdGD9" class="checkmark"><!--pnid:1DiMvNihRjPIQP22JsczQB-->✓</span></label>
+      <label data-page-node-id="NDV3uxnoyoyQgJFVwajvcy" class="check-cell"><input data-page-node-id="ftcn6XqbqVHiDF6GtEI3fm" type="checkbox"><span data-page-node-id="1BWoAlMdvmYE5iBfuNnKG6" class="checkmark"><!--pnid:Efl0PGOoAH8L3pzPUzJ5ue-->✓</span></label>
+      <label data-page-node-id="3VJI9ZfDeo6IjcoMOuAj5I" class="check-cell"><input data-page-node-id="McCd1rNYhqyQg4K0hmEn9P" type="checkbox"><span data-page-node-id="brBIwq5fxtPUG4g3MyEUXs" class="checkmark"><!--pnid:vWUhTeGkPqZZ0bNmrwQnWl-->✓</span></label>
+      <label data-page-node-id="TtxirC78hzW2XJu4qNzLKp" class="check-cell"><input data-page-node-id="11qViUEpKt09uKlSXl46lU" type="checkbox"><span data-page-node-id="IswcQFAIketwNzEWcl9WPW" class="checkmark"><!--pnid:wFq75PUxz36tfme34vLAYR-->✓</span></label>
+    </div>
+  </div>
+
+  <!--pnid:cIWiJuZV18tl5RLCDG95Lg--><!-- ============= Section 2: 喂食次数 ============= -->
+  <div data-page-node-id="onnCJCsBrvmRCoy5wrtpwi" class="section">
+    <div data-page-node-id="fAntBuuXeIFkuReWWPsQPL" class="section-title"><span data-page-node-id="zBC9DhlIXPHJKU3Eq23Sis" class="num"><!--pnid:LRhuBBlznzQxo91lL5ULv9-->2</span><!--pnid:q6NqoaOqaepWKZblkimQMe-->本周喂食次数</div>
+    <div data-page-node-id="DpuGGlF8FPJRJgXpjWHzWm" class="freq-block">
+      <div data-page-node-id="jGdxEBBuUR6xEHOpFsPEi6" class="freq-input-card">
+        <label data-page-node-id="VGiIyHZsceE7ogv3FuGKGh"><!--pnid:z0o03z0cJ8rB6tYvSvgifu-->🍈 CGD 果泥主食次数</label>
+        <input data-page-node-id="w5kvXGqoCdE3WNXA49AobO" class="freq-input" max="7" min="0" placeholder="0" type="number">
+        <div data-page-node-id="eRmCDA98gPKDLk5b7OHOwX" class="freq-hint"><strong data-page-node-id="uD5HA0N3nU2zdTrr52s7Kr"><!--pnid:QE8iCL6IYSzFZAQwbk3GnB-->建议：每周 2 – 3 次</strong><br data-page-node-id="U2CmYzZ7Keo9Hm0kQhODgM"><!--pnid:qIBqj83uklMmuKwvoWXBON-->幼体可适当增加，亚成体/成体保持 2–3 次即可</div>
+      </div>
+      <div data-page-node-id="kEHzqErIvVKf1xtVzMNzKc" class="freq-input-card">
+        <label data-page-node-id="5j4rSzXkSFVxCw0CwAgQng"><!--pnid:oqJPKWhsdtIWVBW90xjkOs-->🪲 昆虫辅食次数</label>
+        <input data-page-node-id="3nQs2AgnLxDIgxsz45qwMK" class="freq-input" max="7" min="0" placeholder="0" type="number">
+        <div data-page-node-id="Nnekaw9B18y2wkQBPTkuXv" class="freq-hint"><strong data-page-node-id="y3zjglOL9Am1eeLDGESUOT"><!--pnid:rELOknpTv1EIa8WHTXRnaH-->建议：每周 1 – 2 次</strong><br data-page-node-id="TwyS3S92n7F1M4RaWDYf59"><!--pnid:kXvUrbcliACsneOMeFfVps-->可选用蟋蟀、面包虫、杜比亚等，喂前需 gut-loading</div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:ENRk81Ll42SxqRw76hwSZN--><!-- ============= Section 3: 状态观察 ============= -->
+  <div data-page-node-id="WReYIGsxM3Zf5PH0AUIRVO" class="section">
+    <div data-page-node-id="juaZeSkqPqtjgw0CAHAHaL" class="section-title"><span data-page-node-id="qHmNrZeJ1pzTnZanH41jFB" class="num"><!--pnid:H8D9hGCODjNNri6TRGWhwp-->3</span><!--pnid:tdzCKUABZg5wVcYV8s9eZD-->本周个体状态观察</div>
+    <div data-page-node-id="M0pXRx3red3pyHF6JfI8Q0" class="status-grid" id="statusGrid">
+      <label data-page-node-id="lGarqxIHDMP9IMGbWHKAP0" class="status-chip">
+        <input data-page-node-id="tYn6Xy6V8gWAWJuedgCn4Z" type="checkbox">
+        <span data-page-node-id="qPHXpbMWQJfFEe8GdaGaQa" class="box"><!--pnid:qDjfUZD65tvxi6LEdWvJi4-->✓</span>
+        <span data-page-node-id="b13lpqGs4Q7CVPzIxHC7XJ" class="icon"><!--pnid:4ISQZRiVm1AcMaGkydDwVz-->🍽️</span>
+        <span data-page-node-id="PG4L4BGGK0b27OohZIFMKq" class="label"><!--pnid:E0rbESAlVA6G0HwrKv17Yu-->进食正常</span>
+      </label>
+      <label data-page-node-id="vrRtKflf3BtIkBi9Iwq5YE" class="status-chip">
+        <input data-page-node-id="C09OiL3WbBtZdWRFsUuWs3" type="checkbox">
+        <span data-page-node-id="5BsPwTuJPw5m8oBoFnRRXe" class="box"><!--pnid:DfQoA971TJRCb7UpYfYnWQ-->✓</span>
+        <span data-page-node-id="djVGMzjVtOl26mqRVYQuUR" class="icon"><!--pnid:rqVDnzae4xgNmr0eNF3dlA-->💩</span>
+        <span data-page-node-id="zswD7E1WsJDXFyuR9myLnw" class="label"><!--pnid:7FFG2Zcm0DC7of7j6VqiDW-->粪便正常</span>
+      </label>
+      <label data-page-node-id="Rn2PhBcHTKnVG418DCbHRu" class="status-chip">
+        <input data-page-node-id="AiTOmYo0ZouHWd9XyncJaV" type="checkbox">
+        <span data-page-node-id="ZK8FitxiXCXWaDCWE1PhtF" class="box"><!--pnid:xF5BpkHBnIvt3qOLacn15P-->✓</span>
+        <span data-page-node-id="IkLvMN6Pv9uqysMNuSoOq7" class="icon"><!--pnid:9l2jH1Jl6Vp7MeItTRVWJ9-->✨</span>
+        <span data-page-node-id="FapSGwP2u83PMLDhlG4yV7" class="label"><!--pnid:0rTs69xswgBdJ2ocVCmkXp-->活跃度良好</span>
+      </label>
+      <label data-page-node-id="XJt43GrJUDJU11GWKwEnev" class="status-chip">
+        <input data-page-node-id="6f7AouN4SUpwP9XWwlSp0j" type="checkbox">
+        <span data-page-node-id="fEMtWeJbSdnV3UIpw67Wyj" class="box"><!--pnid:8gycbfj8qAqoPCo83yOraF-->✓</span>
+        <span data-page-node-id="FBAuytIS9JKW901H0Q06d4" class="icon"><!--pnid:YBNxGoiru00dwxYZkMoFLQ-->🧦</span>
+        <span data-page-node-id="vejFM1DglG7jiLkpEqMBfz" class="label"><!--pnid:w3Sni3tzgLx7f6XQzkgV85-->蜕皮中</span>
+      </label>
+      <label data-page-node-id="0f86KwGjsNuRoey3yZlnyM" class="status-chip">
+        <input data-page-node-id="bAMjb58BCEaDBKZqiIb1SH" type="checkbox">
+        <span data-page-node-id="RSbzPgu5ra9HYiGgfVpVAe" class="box"><!--pnid:GaiOzzfk7E9m8rMU8HOiOh-->✓</span>
+        <span data-page-node-id="E6omCAtk8Ojwvy6NAAeKXi" class="icon"><!--pnid:57oPf3a9WV74pQU51b51bJ-->🦎</span>
+        <span data-page-node-id="YoCmrUTiZiNtXiFvNEIEC4" class="label"><!--pnid:3Jw6UbnwQlGmVPMf5raxyF-->尾巴状态正常</span>
+      </label>
+      <label data-page-node-id="KeSH5ZOgqkDcJ3tIAvs39B" class="status-chip warn">
+        <input data-page-node-id="8jPs7qGfCZUbBugzsOH7E9" type="checkbox">
+        <span data-page-node-id="mJ6d0EPmN64f7rJ5Jb0Urc" class="box"><!--pnid:LnY2izvmf0HP2BP4hCoFat-->!</span>
+        <span data-page-node-id="XrKWMDrSnzo7ltpOJusIDt" class="icon"><!--pnid:gAP7HNU32g8fe8vLimbQaC-->⚡</span>
+        <span data-page-node-id="a6zCEgFTgIARpTNEFaqZZb" class="label"><!--pnid:3AX6fUNfE3VM0IQWMxUqs0-->闪电尾预警</span>
+      </label>
+      <label data-page-node-id="DFCprSROnqKfU7xnOqZfLm" class="status-chip warn">
+        <input data-page-node-id="06RHk2zB1Z7I1nOXzEvxaB" type="checkbox">
+        <span data-page-node-id="VC1op9GhpkWx8z6D6QS66e" class="box"><!--pnid:iu5BdpULcbTBwKHJOCw7ji-->!</span>
+        <span data-page-node-id="EQBWAAoqeSaBliLZy0E3u3" class="icon"><!--pnid:yy73OznmqDDF1vEu79Fyjp-->🚫</span>
+        <span data-page-node-id="UAeQMKZvzrBCc40E9BD67S" class="label"><!--pnid:FD7l2o8Xf0R4VOYA3oxvTP-->拒食</span>
+      </label>
+      <label data-page-node-id="tvEPJhtyLvTKesHArm9zyB" class="status-chip danger">
+        <input data-page-node-id="UMyyw2CuOOJW9ekLXo3GXE" type="checkbox">
+        <span data-page-node-id="7g6i40yYwMSKC0yGAekfGs" class="box"><!--pnid:HNHIV0s44550ySf4ZwAyNt-->×</span>
+        <span data-page-node-id="btSOHddKFi9xyHCejYm6ek" class="icon"><!--pnid:etr42T0a7H4U6weIC6E07m-->📉</span>
+        <span data-page-node-id="ImZRaB6w8EgQlqFVatPUnd" class="label"><!--pnid:U1tqPsOQFRnq6I8uj5zZJs-->消瘦</span>
+      </label>
+      <label data-page-node-id="P8fCy4pZ3IwMPKnyFD0gqH" class="status-chip danger">
+        <input data-page-node-id="RHqgzCI00JlI14afFWdp7W" type="checkbox">
+        <span data-page-node-id="CLSY87aWtVlZGc37dM9Axd" class="box"><!--pnid:uj7fE4yGrIkQ1BjKkZVMhc-->×</span>
+        <span data-page-node-id="0x99kqB9398E5vcNAyXOWG" class="icon"><!--pnid:KRJHpBEkGMLT95TeLQnoYE-->😴</span>
+        <span data-page-node-id="E06m3oXLrxvIGxi9ym5N0k" class="label"><!--pnid:jAQ9vrkpVujniuprHVg5FA-->精神萎靡</span>
+      </label>
+    </div>
+  </div>
+
+  <!--pnid:yAA4suQ0Ea5VngKtcnqHWh--><!-- ============= Section 4: 环境参数 ============= -->
+  <div data-page-node-id="zkqSGmHzA7yZFBamPkSAUG" class="section">
+    <div data-page-node-id="sENCdNMdKEtMWE3sNhdVm4" class="section-title"><span data-page-node-id="sUFjcCbNXmDtQtxMnuwQv7" class="num"><!--pnid:jZft0TBs3UPZAvjpZ4pq9G-->4</span><!--pnid:0JNBTd12vLyG5fK5A2UQAq-->环境参数</div>
+    <div data-page-node-id="CmgfiamKGsG8Ay6aebhCTK" class="env-grid">
+      <div data-page-node-id="mj21FYAHK4cSok0SdzU3jk" class="env-card">
+        <div data-page-node-id="TGsMpOzXx4TJZtGFgJ29kY" class="env-card-head">
+          <div data-page-node-id="dGjeWlAYsl1zW0rXnJiDda" class="left">
+            <span data-page-node-id="yjcgePjqjDN2V6YeSGtD2l" class="icon"><!--pnid:vcyRwrKg7OJKBYMy9zCsuB-->🌡️</span>
+            <span data-page-node-id="tLrEGgWW174WLKVBHn2d4i"><!--pnid:7GUZ79kI72dVILq2ITdD8i-->箱内温度</span>
+          </div>
+          <div data-page-node-id="ZUAr7CfAZMncZKV11DEnAp" class="right"><!--pnid:dVuYY4jWaVKlaNEgyOQcQO-->白天建议 22–26℃</div>
+        </div>
+        <div data-page-node-id="YiVdK0OeJ2WvAUEhli31JK" class="env-input-row">
+          <input data-page-node-id="A5HbSfVftEbrHM8DwEEtZF" placeholder="--" step="0.1" type="number">
+          <span data-page-node-id="VuhcqzbG8Q06dKtPT4By13" class="unit"><!--pnid:bebSlg8RTVJxNo88bmXJUi-->℃</span>
+        </div>
+        <div data-page-node-id="UNwXsxTC8e5k3xEJtH4JsR" class="env-bar"><div data-page-node-id="b6HyQm9reuwTgkUx2GAHwT" class="env-bar-fill" style="width:55%"></div></div>
+        <div data-page-node-id="vxddXmSNkZSP9vWyEQBNwb" class="env-band"><!--pnid:bP37pd6JMcjLRycnPTUrLt-->⚠️ <strong data-page-node-id="LiITsektfNbbMYkKDoCAth"><!--pnid:TM0QJQhco5nMVmfXauXXu4-->严禁 > 28℃</strong><!--pnid:Qi158JELWDIotEV5pK2bji-->，高温是睫角守宫致命的最大风险</div>
+      </div>
+      <div data-page-node-id="Z47thKcBP7QTu8EFZ7053T" class="env-card">
+        <div data-page-node-id="ALabnZD2uugchdQoFM4ERu" class="env-card-head">
+          <div data-page-node-id="f4bTYyzvKq4CYuzBdN8y3H" class="left">
+            <span data-page-node-id="WxirR2qAC5KCa9k6Gy7Gd3" class="icon"><!--pnid:opzhANCijm3ItbA1M594Sd-->💧</span>
+            <span data-page-node-id="TVC4uWROe0f8LJfCca67iq"><!--pnid:qh8opAO3gQQj3FNDGMP594-->环境湿度</span>
+          </div>
+          <div data-page-node-id="VTRXOlXHsff67Ammu4GcNX" class="right"><!--pnid:YW3Tu2Ooysm5NgbTjcrmKy-->建议 50% – 70%</div>
+        </div>
+        <div data-page-node-id="2nnmWVk2dHTX2N4Ey13mC2" class="env-input-row">
+          <input data-page-node-id="ajuic2thZU3qicxar7jcBD" placeholder="--" type="number">
+          <span data-page-node-id="i9eIYfP9zWLUNKBdhT5qY8" class="unit"><!--pnid:2cWFkBljQ4p2tKv3Nfn6Or-->%</span>
+        </div>
+        <div data-page-node-id="101Ckt2kAnd8L4bDPAqxw8" class="env-bar"><div data-page-node-id="7RZBoQROjzHuBMF3IPpdoy" class="env-bar-fill" style="width:60%"></div></div>
+        <div data-page-node-id="yDEDa0ZfsXebLSwArDL5K8" class="env-band"><!--pnid:jmkpVgMpqCOq9sxCtjxpWL-->✅ <strong data-page-node-id="R0k3pTRzyqwYgqA2OPzDrP"><!--pnid:fuZ1KcONTfrQ919GcHBANg-->50–70%</strong><!--pnid:n3MOsvlXjVad3UvF7oL69A--> 适宜，蜕皮期可提高到 70%+</div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:wVzU5HD64O8rYRyfnF1B8o--><!-- ============= Section 5: 备忘 ============= -->
+  <div data-page-node-id="dn9AV3PUBUTjdkK5JCSpwv" class="section">
+    <div data-page-node-id="DHdTuEUqI8IOCltp16lWvG" class="section-title"><span data-page-node-id="gptXq9OHAvnwZEC7pGT6rU" class="num"><!--pnid:GMAQKVH3x96wacbADfHCyK-->5</span><!--pnid:AqgJ180IxhRmaTPh7HnQ7i-->本周备忘 · 备注</div>
+    <div data-page-node-id="KRDbJU7BMwFhvrWE7ve4a8" class="notes-tags">
+      <span data-page-node-id="IJGAVK9kgg62qCtloGKrTp" class="notes-tag"><!--pnid:jeh1rBEy5vktFICZ09p4V6-->应激情况</span>
+      <span data-page-node-id="VCJieDWjJac6XIODPRReKf" class="notes-tag"><!--pnid:lK4SWZnJt8ERktjNTSvnIf-->排便形态</span>
+      <span data-page-node-id="OXrVG01503Ee9x4cuGexHg" class="notes-tag"><!--pnid:PyUG4MCgqycKpBlTXFstVy-->新换食物</span>
+      <span data-page-node-id="sGWpvI6U75y42GUtLNaArx" class="notes-tag"><!--pnid:dgZc8wIXskijaXJESChkDN-->运输后适应</span>
+      <span data-page-node-id="Mh3CABmNRbsA01hHoqeCz1" class="notes-tag"><!--pnid:oeoY44Sn7R45MuPkFgpeWi-->蜕皮情况</span>
+    </div>
+    <textarea data-page-node-id="KOha7bcGg1yy5kjVX3UPcR" class="notes-box" placeholder="例如：周三换了 Pangea 芒果味 CGD，吃得一般；周六搬家后拒食一次，次日恢复正常；尾巴有明显闪电纹路，已调节湿度……"></textarea>
+  </div>
+
+  <!--pnid:L443wQL7a6hXT3Ixs2RHBm--><!-- ============= Tips Footer ============= -->
+  <div data-page-node-id="MCnzGzYT5OzSKWSEGrNzJS" class="tips">
+    <h3 data-page-node-id="U3GHtpYer9MwT8ud7DxWOK"><!--pnid:B7cUZHlychuUvUmfzlZaHD-->📅 睫角守宫饲养打卡提示</h3>
+    <ul data-page-node-id="GAjKiYQTvyOAkY2j4EfSs7">
+      <li data-page-node-id="Q7z9NcKH7IoFE7gTLtW8cW"><strong data-page-node-id="7DGtcfD21DRL0P2J0X0yaG"><!--pnid:xFzjiTf2aRKef2tWT40oHj-->主食 CGD 果泥：</strong><!--pnid:7RM1eG1SL08mP0AmatwYfD-->每周 2 – 3 次。</li>
+      <li data-page-node-id="CBIrBUoFgq1NcpE8mmwbG7"><strong data-page-node-id="Ga9htBspeIFND4SfSAJS1z"><!--pnid:okAZscmXgBGB20ZGVOTBtM-->昆虫辅食零食：</strong><!--pnid:2UgUDg3RrYTZlqXIPrT6nA-->每周 1 – 2 次。</li>
+      <li data-page-node-id="KxAaliC2JodSRbLUP7HHao"><strong data-page-node-id="988hxvZIlIIH2jbfquxPeZ"><!--pnid:19sYKCqyUKtqNarceehj0r-->每日观察重点：</strong><!--pnid:4RCePfQA42HOeb4TsydUUt-->吃食情况 / 粪便 / 尾巴有无闪电尾 / 蜕皮是否顺畅 / 活跃度。</li>
+      <li data-page-node-id="podxXq2SdirPBQ5fcGEt2q"><strong data-page-node-id="HDyYfDVhKqqea1qOc2eCyT"><!--pnid:fOaatQN3dGVKf25n4wRgdA-->环境提醒：</strong><!--pnid:XSZd5BHrOJUVJUkxIbkjNi-->温度 22 – 26 ℃，湿度 50 – 70 %，<strong data-page-node-id="sX8IUqPWTTTLCT1rAUuEZ7" class="warn-block"><!--pnid:BfnmFVvqCkx0lPV1oxuwu3-->严禁高于 28 ℃</strong><!--pnid:TWtcIQ016J2zAeO3AJEOoA-->。</li>
+      <li data-page-node-id="gEYJI1URmhHwBFVkEd17ty" class="warn"><strong data-page-node-id="rBi5x6BXRcMXahtAvZVQ6r"><!--pnid:bGIiUBu5LyOcFIBwub4eIE-->出现拒食 / 闪电尾 / 长期消瘦，及时排查应激与饲养环境。</strong></li>
+    </ul>
+    <div data-page-node-id="EplCwZcGRPB5czQRAHcCbu" class="footer-row">
+      <span data-page-node-id="Y76OQH3Y3pums8EQuKiF8R" class="signature"><!--pnid:IupmtUtzvw2srfl25dL2Yy-->🦎 Made with 🦷 for crested gecko parents</span>
+      <span data-page-node-id="kWz39RyBdlBpxcszCTHHqd"><!--pnid:kmaMdpOcT6VdpFzbasFPcl-->本周：__________ → __________</span>
+    </div>
+  </div>
+
+  <!--pnid:KZysrUnsIXIpuKSAcnaDQI--><!-- ============= Actions ============= -->
+  <div data-page-node-id="qoFK4v0T8R5ExqiMIDAUOd" class="action-bar">
+    <button data-page-node-id="RBmdRf8gyG3Q2VzVVEW3oo" class="btn ghost" onclick="window.print()"><!--pnid:pgg70hZaDrNtA3MuI6i1Bb-->🖨️ 打印 / 存为 PDF</button>
+    <button data-page-node-id="v6F6B4kvTNE1Tgnlcocl9W" class="btn ghost" onclick="resetWeek()"><!--pnid:NyxbGO8KizUjOcgFVCnGeq-->🔄 清空本周</button>
+    <button data-page-node-id="D2Hz97aRFHeIDwdKXHCQ25" class="btn primary" onclick="saveWeek()"><!--pnid:cUix9bg6EFW6X8AYkNolKK-->💾 保存本周数据</button>
+  </div>
+
+</div>
+
+<script data-page-node-id="3qzR1DqvnL0gnl7s4RTgOb" data-pnid-children="7X2tNWytlrQ6ASjbpKvg6M">
+  // 清空
+  function resetWeek() {
+    if (!confirm('确定要清空本周所有打卡吗？此操作仅清当前勾选状态。')) return;
+    document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('input[type=number], textarea').forEach(el => el.value = '');
+  }
+
+  // 保存（导出为本地 JSON 备份）
+  function saveWeek() {
+    const data = {
+      ts: new Date().toISOString(),
+      feeding: [],
+      bug: [],
+      water: [],
+      cgdCount: document.querySelectorAll('.freq-input')[0].value,
+      bugCount: document.querySelectorAll('.freq-input')[1].value,
+      status: Array.from(document.querySelectorAll('#statusGrid .status-chip')).map(chip => ({
+        label: chip.querySelector('.label').innerText,
+        checked: chip.querySelector('input').checked,
+      })),
+      temp: document.querySelectorAll('.env-card input')[0].value,
+      humidity: document.querySelectorAll('.env-card input')[1].value,
+      notes: document.querySelector('.notes-box').value,
+    };
+    const rows = document.querySelectorAll('#feedingGrid')[0].querySelectorAll('.check-cell input');
+    rows.forEach(cb => data.feeding.push(cb.checked));
+
+    localStorage.setItem('crestedGeckoCheckIn', JSON.stringify(data));
+    alert('已保存到本地缓存 ✅\n数据保存在 localStorage: crestedGeckoCheckIn');
+  }
+
+  // 加载
+  (function load() {
+    try {
+      const raw = localStorage.getItem('crestedGeckoCheckIn');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const cells = document.querySelectorAll('#feedingGrid .check-cell input');
+      cells.forEach((cb, i) => { if (data.feeding && data.feeding[i]) cb.checked = true; });
+      if (data.cgdCount) document.querySelectorAll('.freq-input')[0].value = data.cgdCount;
+      if (data.bugCount) document.querySelectorAll('.freq-input')[1].value = data.bugCount;
+      if (data.status) {
+        const chips = document.querySelectorAll('#statusGrid .status-chip');
+        data.status.forEach((s, i) => {
+          if (chips[i] && s.checked) chips[i].querySelector('input').checked = true;
+        });
+      }
+      const envInputs = document.querySelectorAll('.env-card input');
+      if (data.temp) envInputs[0].value = data.temp;
+      if (data.humidity) envInputs[1].value = data.humidity;
+      if (data.notes) document.querySelector('.notes-box').value = data.notes;
+    } catch (e) { console.warn('load failed', e); }
+  })();
+</script>
+
+</body>
+</html>
