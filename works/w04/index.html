@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>数据采集工具</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#1f2430;--sub:#6b7280;--line:#e7eaf0;
+  --brand:#e8603c;--brand2:#f08a3c;--brand-soft:#fff0ea;
+  --num:#2563eb;--num-soft:#eaf1ff;--req:#d92d20;--req-soft:#fdecea;
+  --ok:#0f9d58;--ok-soft:#e7f6ed;--shadow:0 2px 14px rgba(24,32,56,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:80px;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
+header h1{font-size:21px;font-weight:800}
+header .sub{font-size:13px;opacity:.9;margin-top:2px}
+.hstats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:7px 12px}
+.hstat b{font-size:18px;display:block;line-height:1.1}
+.hstat span{font-size:11px;opacity:.9}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(246,247,249,.95);backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+main{padding-top:18px}
+.view{display:none}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h2{font-size:17px;font-weight:800;margin-bottom:4px}
+.muted{color:var(--sub);font-size:13px}
+
+label.fld{display:block;margin-bottom:13px}
+label.fld .lb{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:5px}
+.req{color:var(--req)}
+.tag{font-size:10px;border-radius:5px;padding:1px 6px;font-weight:700}
+.t-num{background:var(--num-soft);color:var(--num)}
+.t-auto{background:#f0f1f3;color:#8b8f99}
+.t-note{font-weight:400;color:var(--sub)}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],select,textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:active{background:#c94e2d}
+.btn-g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-d{background:var(--req-soft);color:var(--req)}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.seltable{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.seltable::-webkit-scrollbar{display:none}
+.seltable .st{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer;font-weight:600}
+.seltable .st.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.imgprev{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:6px;display:none}
+.hint{font-size:12px;color:var(--sub);margin-top:3px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2430;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.toast.on{opacity:1;bottom:36px}
+
+.rec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.rec-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec-h b{font-size:15px}
+.rec-h .meta{font-size:11px;color:var(--sub)}
+.rec-body{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.kv{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv span{color:var(--sub)}
+.rec-actions{display:flex;gap:8px;margin-top:10px}
+.searchbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.searchbar input{border:0;outline:0;width:100%;font-size:15px;background:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fcard h3{font-size:15px;padding:12px 14px;background:var(--brand-soft);color:var(--brand);display:flex;justify-content:space-between}
+.fcard h3 small{font-weight:400;font-size:12px;color:var(--sub)}
+.frow{display:flex;align-items:center;gap:6px;padding:7px 14px;border-top:1px dashed var(--line);font-size:13px;flex-wrap:wrap}
+.frow .nm{font-weight:600}
+.frow .sp{flex:1}
+.callout{background:#fff8f1;border:1px solid #ffe0c2;border-radius:12px;padding:13px 15px;font-size:13px;color:#7a4b1d;margin-bottom:14px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.empty{text-align:center;color:var(--sub);padding:34px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>数据采集工具</h1>
+    <div class="sub">数据采集工具 · 海口经济学院东苑食堂 ｜ 手机 / 电脑都能用 · 数据存本地 · 可导出成资产包</div>
+    <div class="hstats">
+      <div class="hstat"><b id="hs-table">10</b><span>数据表</span></div>
+      <div class="hstat"><b id="hs-field">0</b><span>字段</span></div>
+      <div class="hstat"><b id="hs-rec">0</b><span>已采集记录</span></div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <div class="tab on" data-v="entry">＋ 录入采集</div>
+  <div class="tab" data-v="data">📋 数据管理</div>
+  <div class="tab" data-v="fields">📑 字段清单</div>
+  <div class="tab" data-v="io">🔄 导出 / 导入</div>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 录入 -->
+<section class="view on" id="v-entry">
+  <div class="card">
+    <h2>选择数据表</h2>
+    <div class="muted">先选表，再填写字段。带 <span class="req">*</span> 是现场必采项。</div>
+    <div class="seltable" id="tablePicker" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2 id="formTitle">填写字段</h2>
+    <div class="muted" id="formDesc"></div>
+    <div class="divider"></div>
+    <form id="entryForm" autocomplete="off"></form>
+    <div class="actions">
+      <button class="btn btn-p" type="button" id="saveBtn">保存记录</button>
+      <button class="btn btn-g" type="button" id="clearBtn">清空表单</button>
+      <span id="editFlag" class="muted" style="align-self:center"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 数据 -->
+<section class="view" id="v-data">
+  <div class="card">
+    <h2>已采集数据</h2>
+    <div class="muted">数据保存在本设备浏览器中。换设备请用「导出 / 导入」搬运。</div>
+    <div class="searchbar" style="margin-top:12px"><span>🔍</span><input id="recSearch" placeholder="搜索记录内容…"></div>
+    <div class="seltable" id="dataPicker"></div>
+  </div>
+  <div id="recList"></div>
+</section>
+
+<!-- 字段清单 -->
+<section class="view" id="v-fields">
+  <div class="callout"><b>现场采集优先级：</b>先记「必采」字段——档口名称+品类+位置、菜名+价格+照片、营业时间、采集时间+照片编号+GPS。口味类主观项统一用 <b>0–5 分</b>，后期才好统计。</div>
+  <div class="searchbar"><span>🔍</span><input id="fieldSearch" placeholder="搜索字段名…"></div>
+  <div class="grid" id="fieldCards"></div>
+</section>
+
+<!-- 导出导入 -->
+<section class="view" id="v-io">
+  <div class="card">
+    <h2>导出数据</h2>
+    <div class="muted">导出的文件就是你的「数据资产包」，可在另一台设备导入合并。</div>
+    <div class="actions" style="margin-top:14px">
+      <button class="btn btn-p" id="expJson">⬇ 导出全部 JSON（资产包）</button>
+      <button class="btn btn-g" id="copyJson">📋 复制 JSON</button>
+    </div>
+    <div class="divider"></div>
+    <label class="fld"><span class="lb">按单表导出 CSV</span>
+      <select id="csvTable"></select>
+    </label>
+    <button class="btn btn-g" id="expCsv">⬇ 导出该表 CSV（Excel 可开）</button>
+  </div>
+  <div class="card">
+    <h2>导入数据</h2>
+    <div class="muted">选择之前导出的 JSON 文件，合并进本设备。</div>
+    <div class="actions" style="margin-top:14px">
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+      <button class="btn btn-ok" id="impBtn">⬆ 选择 JSON 文件导入</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>危险操作</h2>
+    <div class="muted">清空本设备全部采集数据（不可恢复，建议先导出备份）。</div>
+    <div class="actions" style="margin-top:12px"><button class="btn btn-d" id="resetBtn">清空全部本地数据</button></div>
+  </div>
+</section>
+
+<footer>数据采集工具 · 海口经济学院东苑食堂数据资产包 v1 · 数据仅存本机浏览器</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- 字段结构定义 ---------- */
+const SCHEMA=[
+ {k:'canteen',t:'食堂基础档案',desc:'全食堂 1 条',f:[
+  {n:'食堂ID',t:'auto'},{n:'名称',t:'text',req:1,def:'海口经济学院东苑食堂'},{n:'所属学校',t:'text',req:1,def:'海口经济学院'},{n:'所属单位 / 校区',t:'text'},
+  {n:'详细地址',t:'text',req:1},{n:'经度',t:'num',req:1,note:'地图定位'},{n:'纬度',t:'num',req:1,note:'地图定位'},
+  {n:'建筑面积',t:'num',note:'㎡'},{n:'楼层数',t:'num'},{n:'档口总数',t:'num'},{n:'座位总数',t:'num'},
+  {n:'营业状态',t:'enum',opts:['营业中','暂停','装修','已关闭']},{n:'联系电话',t:'text'},
+  {n:'封面图',t:'img',req:1},{n:'备注',t:'textarea'}]},
+ {k:'floor',t:'楼层 / 区域',desc:'每层 1 条',f:[
+  {n:'楼层ID',t:'auto'},{n:'楼层号',t:'num',req:1},{n:'楼层名称',t:'text'},
+  {n:'功能区类型',t:'enum',opts:['就餐','售卖','加工','餐具回收','卫生间','其他']},{n:'座位数',t:'num'},
+  {n:'设施',t:'text',note:'空调/风扇/电梯/无障碍，可多选'},{n:'平面图或照片',t:'img'}]},
+ {k:'stall',t:'档口 / 商户',desc:'每档口 1 条',f:[
+  {n:'档口ID',t:'auto'},{n:'所属楼层',t:'text'},{n:'档口名称',t:'text',req:1},
+  {n:'经营品类',t:'enum',req:1,opts:['米饭','面食','小吃','饮品','水果','其他']},{n:'经营者 / 商户名',t:'text'},
+  {n:'位置描述',t:'text',req:1},{n:'营业时间',t:'text',req:1,note:'如 10:00-22:00'},
+  {n:'出餐时长',t:'num',note:'分钟'},{n:'人均价',t:'num',note:'元'},
+  {n:'支付方式',t:'text',note:'现金/微信/支付宝/校园卡，可多选'},{n:'是否支持外卖',t:'enum',opts:['是','否']},
+  {n:'招牌菜',t:'text'},{n:'当前状态',t:'enum',opts:['营业中','暂停','已撤档']},{n:'门头照片',t:'img',req:1}]},
+ {k:'dish',t:'菜品（核心）',desc:'每道菜 1 条',f:[
+  {n:'菜品ID',t:'auto'},{n:'所属档口',t:'text'},{n:'菜名',t:'text',req:1},
+  {n:'分类',t:'enum',opts:['主食','荤菜','素菜','汤','小吃','饮品','其他']},{n:'价格',t:'num',req:1,note:'元'},
+  {n:'计价单位',t:'enum',opts:['份','斤','个','碗']},{n:'份量估算',t:'text'},
+  {n:'辣度',t:'enum',opts:['0','1','2','3','4','5'],note:'0-5 分'},{n:'甜度',t:'enum',opts:['0','1','2','3','4','5'],note:'0-5 分'},
+  {n:'咸度',t:'enum',opts:['0','1','2','3','4','5'],note:'0-5 分'},{n:'油腻度',t:'enum',opts:['0','1','2','3','4','5'],note:'0-5 分'},
+  {n:'主要食材',t:'text'},{n:'过敏原',t:'text',note:'如花生/海鲜，可多选'},
+  {n:'清真 / 素食标识',t:'enum',opts:['无','清真','素食','清真+素食']},{n:'售卖时段',t:'text'},
+  {n:'常驻 / 季节限定',t:'enum',opts:['常驻','季节限定','临时']},{n:'菜品照片',t:'img',req:1},
+  {n:'推荐度',t:'enum',opts:['1','2','3','4','5'],note:'1-5'},{n:'备注',t:'textarea'}]},
+ {k:'combo',t:'套餐 / 组合',desc:'',f:[
+  {n:'套餐ID',t:'auto'},{n:'名称',t:'text'},{n:'包含菜品',t:'textarea',note:'多个菜名用逗号分隔'},
+  {n:'组合价',t:'num',note:'元'},{n:'原价',t:'num',note:'元'},{n:'适用时段',t:'text'},{n:'有效期',t:'date'}]},
+ {k:'dynamic',t:'营业动态',desc:'按时段采样',f:[
+  {n:'记录ID',t:'auto'},{n:'日期',t:'date',req:1},{n:'星期',t:'enum',opts:['周一','周二','周三','周四','周五','周六','周日']},
+  {n:'餐次',t:'enum',opts:['早餐','午餐','晚餐','夜宵']},{n:'计划营业时间',t:'text'},
+  {n:'实际排队时长',t:'num',req:1,note:'分钟'},{n:'人流高峰时段',t:'text'},{n:'剩余菜品情况',t:'text'},
+  {n:'服务状态',t:'enum',opts:['正常','排队','售罄','暂停']}]},
+ {k:'review',t:'评价口碑',desc:'',f:[
+  {n:'评价ID',t:'auto'},{n:'来源平台',t:'enum',opts:['大众点评','美团','校园墙','访谈','其他']},
+  {n:'评价人身份',t:'enum',opts:['学生','教职工','访客','商户']},{n:'评分',t:'enum',req:1,opts:['1','2','3','4','5'],note:'1-5'},
+  {n:'原文',t:'textarea'},{n:'标签',t:'text',note:'好吃/便宜/量大/等待久，可多选'},{n:'图片',t:'img'},
+  {n:'发布时间',t:'datetime'},{n:'情感倾向',t:'enum',opts:['正面','中性','负面']}]},
+ {k:'interview',t:'访谈记录',desc:'一线调研',f:[
+  {n:'受访者ID',t:'auto'},{n:'身份',t:'enum',opts:['学生','教职工','商户','其他']},{n:'访谈时间',t:'datetime'},
+  {n:'访谈地点',t:'text'},{n:'问题',t:'textarea'},{n:'回答摘要',t:'textarea'},
+  {n:'痛点 / 需求',t:'textarea'},{n:'是否同意公开',t:'enum',opts:['是','否']}]},
+ {k:'facility',t:'设施服务',desc:'',f:[
+  {n:'设施ID',t:'auto'},{n:'类型',t:'enum',opts:['座位','取餐口','餐具回收','饮水','充电','无障碍','其他']},
+  {n:'位置',t:'text'},{n:'数量',t:'num'},{n:'状态',t:'enum',opts:['良好','待修','不可用']},{n:'照片',t:'img'}]},
+ {k:'meta',t:'采集元数据',desc:'决定数据可信度',f:[
+  {n:'记录ID',t:'auto'},{n:'采集人',t:'text',req:1},{n:'采集时间',t:'datetime',req:1},
+  {n:'采集方式',t:'enum',req:1,opts:['实地','访谈','拍照','网络']},{n:'数据来源',t:'text'},
+  {n:'关联照片编号',t:'text',req:1},{n:'GPS 坐标',t:'gps',req:1},{n:'置信度',t:'num',note:'百分比'},
+  {n:'审核状态',t:'enum',opts:['待审核','已审核','需复核']},{n:'版本号',t:'num'}]},
+];
+
+/* ---------- 工具 ---------- */
+const KEY='dongyuan_canteen_data_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2200);}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){toast('存储空间不足，请删些图片或导出后清理');return false}}
+function recCount(){const d=load();return Object.values(d).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0)}
+function updateStats(){$('#hs-table').textContent=SCHEMA.length;$('#hs-field').textContent=SCHEMA.reduce((a,s)=>a+s.f.length,0);$('#hs-rec').textContent=recCount()}
+
+/* ---------- Tab ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');$('#v-'+t.dataset.v).classList.add('on');
+  if(t.dataset.v==='data')renderData();
+  if(t.dataset.v==='fields')renderFields();
+  if(t.dataset.v==='io')buildCsvSelect();
+}));
+
+/* ---------- 录入 ---------- */
+let curTable=0, editing=null;
+function buildPickers(){
+  $('#tablePicker').innerHTML=SCHEMA.map((s,i)=>`<div class="st ${i===0?'on':''}" data-i="${i}">${s.t}</div>`).join('');
+  $('#dataPicker').innerHTML='<div class="st on" data-d="all">全部</div>'+SCHEMA.map((s,i)=>`<div class="st" data-d="${s.k}">${s.t}</div>`).join('');
+  $('#tablePicker').querySelectorAll('.st').forEach(el=>el.onclick=()=>{
+    $('#tablePicker').querySelectorAll('.st').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+    curTable=+el.dataset.i;editing=null;buildForm();
+  });
+  $('#dataPicker').querySelectorAll('.st').forEach(el=>el.onclick=()=>{
+    $('#dataPicker').querySelectorAll('.st').forEach(x=>x.classList.remove('on'));el.classList.add('on');dataFilter=el.dataset.d;renderData();
+  });
+}
+function control(f){
+  const id='f_'+f.n.replace(/[^\w\u4e00-\u9fa5]/g,'_');
+  if(f.t==='auto')return `<div class="muted" style="padding:6px 0">自动生成，无需填写</div>`;
+  if(f.t==='textarea')return `<textarea id="${id}" data-n="${esc(f.n)}"></textarea>`;
+  if(f.t==='enum')return `<select id="${id}" data-n="${esc(f.n)}"><option value="">请选择</option>${f.opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
+  if(f.t==='img')return `<input type="file" id="${id}" data-n="${esc(f.n)}" accept="image/*" capture="environment"><img class="imgprev" id="${id}_p"><div class="hint">可拍照上传，图片会被压缩后存在本机</div>`;
+  if(f.t==='gps')return `<div style="display:flex;gap:8px"><input type="text" id="${id}" data-n="${esc(f.n)}" placeholder="纬度,经度"><button type="button" class="btn btn-g btn-sm" onclick="getGps('${id}')">定位</button></div>`;
+  const type=f.t==='num'?'number':(f.t==='date'?'date':(f.t==='datetime'?'datetime-local':'text'));
+  const step=f.t==='num'?'step="any"':'';
+  return `<input type="${type}" ${step} id="${id}" data-n="${esc(f.n)}">`;
+}
+function buildForm(rec){
+  const s=SCHEMA[curTable];$('#formTitle').textContent=s.t;$('#formDesc').textContent=s.desc||'按实际情况填写';
+  $('#entryForm').innerHTML=s.f.map(f=>{
+    const lab=f.t==='auto'?'':(f.req?'<span class="req">*</span>':'');
+    let tags='';if(f.t==='num')tags+='<span class="tag t-num">数字</span>';
+    if(f.t==='auto')tags+='<span class="tag t-auto">自动</span>';
+    const note=f.note?`<span class="t-note">${esc(f.note)}</span>`:'';
+    return `<label class="fld"><span class="lb">${esc(f.n)}${lab}${tags}${note}</span>${control(f)}</label>`;
+  }).join('');
+  s.f.forEach(f=>{if(f.t==='auto'||f.t==='img'||!f.def)return;const id='f_'+f.n.replace(/[^\w\u4e00-\u9fa5]/g,'_');const el=document.getElementById(id);if(el&&(!rec||rec[f.n]==null))el.value=f.def;});
+  if(rec){s.f.forEach(f=>{if(f.t==='auto'||f.t==='img')return;const id='f_'+f.n.replace(/[^\w\u4e00-\u9fa5]/g,'_');const el=document.getElementById(id);if(el&&rec[f.n]!=null)el.value=rec[f.n];});}
+  $('#editFlag').textContent=editing?'（编辑模式）':'';
+}
+function getGps(id){if(!navigator.geolocation){toast('设备不支持定位');return}toast('正在获取位置…');navigator.geolocation.getCurrentPosition(p=>{document.getElementById(id).value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);toast('已填入坐标')},()=>toast('定位失败，请手动填写'),{enableHighAccuracy:true,timeout:10000});}
+function readForm(){
+  const s=SCHEMA[curTable],obj={};
+  s.f.forEach(f=>{
+    if(f.t==='auto')return;
+    const id='f_'+f.n.replace(/[^\w\u4e00-\u9fa5]/g,'_'),el=document.getElementById(id);
+    if(!el)return;
+    if(f.t==='img'){obj[f.n]=el.dataset.base64||'';return}
+    obj[f.n]=el.value.trim();
+  });
+  return obj;
+}
+function bindImg(){
+  $('#entryForm').querySelectorAll('input[type=file]').forEach(inp=>{
+    inp.onchange=()=>{
+      const file=inp.files[0];if(!file)return;
+      const prev=document.getElementById(inp.id+'_p');
+      const reader=new FileReader();
+      reader.onload=e=>{
+        const img=new Image();img.onload=()=>{
+          const max=640,scale=Math.min(1,max/Math.max(img.width,img.height));
+          const c=document.createElement('canvas');c.width=img.width*scale;c.height=img.height*scale;
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          const data=c.toDataURL('image/jpeg',0.55);inp.dataset.base64=data;prev.src=data;prev.style.display='block';toast('照片已就绪');
+        };img.src=e.target.result;
+      };reader.readAsDataURL(file);
+    };
+  });
+}
+$('#saveBtn').onclick=()=>{
+  const s=SCHEMA[curTable],obj=readForm();
+  const miss=s.f.filter(f=>f.req&&!String(obj[f.n]||'').trim()).map(f=>f.n);
+  if(miss.length){toast('请填写必采项：'+miss.slice(0,3).join('、'));return}
+  const d=load();const arr=d[s.k]||(d[s.k]=[]);
+  obj._id=editing||Date.now();obj._time=new Date().toLocaleString('zh-CN');
+  if(editing){const idx=arr.findIndex(r=>r._id===editing);if(idx>=0)arr[idx]=obj;}else arr.push(obj);
+  if(!save(d))return;
+  toast(editing?'已更新记录':'已保存记录');editing=null;$('#editFlag').textContent='';buildForm();updateStats();
+};
+$('#clearBtn').onclick=()=>{editing=null;$('#editFlag').textContent='';buildForm()};
+
+/* ---------- 数据管理 ---------- */
+let dataFilter='all';
+function renderData(){
+  const d=load();const q=$('#recSearch').value.trim().toLowerCase();
+  let keys=dataFilter==='all'?SCHEMA.map(s=>s.k):[dataFilter];
+  let items=[];keys.forEach(k=>(d[k]||[]).forEach(r=>items.push({k,r})));
+  if(q)items=items.filter(({r})=>JSON.stringify(r).toLowerCase().includes(q));
+  if(!items.length){$('#recList').innerHTML='<div class="card"><div class="empty">'+(q?'没有匹配的记录':'还没有采集记录，去「录入采集」添加吧')+'</div></div>';return}
+  $('#recList').innerHTML=items.map(({k,r})=>{
+    const s=SCHEMA.find(x=>x.k===k);const name=s.f.find(f=>f.req&&r[f.n])||s.f[1];
+    const title=name?esc(r[name.n]):'记录';
+    const kv=s.f.filter(f=>f.t!=='img'&&f.t!=='auto'&&r[f.n]).slice(0,8).map(f=>`<div class="kv"><span>${esc(f.n)}：</span>${esc(String(r[f.n]).slice(0,40))}</div>`).join('');
+    return `<div class="rec"><div class="rec-h"><b>${s.t} · ${title}</b><span class="meta">${esc(r._time||'')}</span></div><div class="rec-body">${kv}</div><div class="rec-actions"><button class="btn btn-g btn-sm" onclick="editRec('${k}',${r._id})">编辑</button><button class="btn btn-d btn-sm" onclick="delRec('${k}',${r._id})">删除</button></div></div>`;
+  }).join('');
+}
+function editRec(k,id){const d=load();const r=(d[k]||[]).find(x=>x._id===id);if(!r)return;curTable=SCHEMA.findIndex(s=>s.k===k);editing=id;$('#tablePicker').querySelectorAll('.st').forEach((x,i)=>x.classList.toggle('on',i===curTable));buildForm(r);document.querySelector('.tab[data-v=entry]').click();window.scrollTo({top:0,behavior:'smooth'});}
+function delRec(k,id){if(!confirm('确定删除这条记录？'))return;const d=load();d[k]=(d[k]||[]).filter(x=>x._id!==id);save(d);renderData();updateStats();toast('已删除');}
+$('#recSearch').oninput=renderData;
+
+/* ---------- 字段清单 ---------- */
+function renderFields(){
+  const q=$('#fieldSearch').value.trim().toLowerCase();
+  $('#fieldCards').innerHTML=SCHEMA.map(s=>{
+    const rows=s.f.filter(f=>!q||f.n.toLowerCase().includes(q)).map(f=>{
+      let tags=f.t==='num'?'<span class="tag t-num">数字</span>':'';
+      if(f.req)tags+='<span class="tag t-req" style="background:var(--req-soft);color:var(--req)">必采</span>';
+      if(f.t==='auto')tags+='<span class="tag t-auto">自动</span>';
+      const note=f.note?`<span class="t-note">${esc(f.note)}</span>`:'';
+      return `<div class="frow"><span class="nm">${esc(f.n)}</span>${tags}<span class="sp"></span>${note}</div>`;
+    }).join('');
+    return rows?`<div class="fcard"><h3>${s.t}<small>${s.f.length} 字段</small></h3>${rows}</div>`:'';
+  }).join('');
+}
+$('#fieldSearch').oninput=renderFields;
+
+/* ---------- 导出导入 ---------- */
+function buildCsvSelect(){$('#csvTable').innerHTML=SCHEMA.map(s=>`<option value="${s.k}">${s.t}</option>`).join('');}
+function download(name,content,type){const blob=new Blob([content],{type:type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('#expJson').onclick=()=>{const pkg={app:'数据采集工具',school:'海口经济学院',canteen:'东苑食堂',version:1,exportedAt:new Date().toISOString(),schema:SCHEMA.map(s=>({key:s.k,table:s.t,fields:s.f.map(f=>f.n)})),data:load()};download('海口经济学院东苑食堂数据资产包_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(pkg,null,2),'application/json');toast('已导出 JSON 资产包')};
+$('#copyJson').onclick=async()=>{const txt=JSON.stringify(load(),null,2);try{await navigator.clipboard.writeText(txt);toast('已复制到剪贴板')}catch(e){toast('复制失败，请用导出文件')}};
+$('#expCsv').onclick=()=>{
+  const k=$('#csvTable').value,s=SCHEMA.find(x=>x.k===k),rows=(load()[k]||[]);
+  if(!rows.length){toast('该表暂无数据');return}
+  const cols=s.f.filter(f=>f.t!=='auto'&&f.t!=='img').map(f=>f.n);
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='\ufeff'+[cols.map(q).join(','),...rows.map(r=>cols.map(c=>q(r[c])).join(','))].join('\r\n');
+  download(s.t+'.csv',csv,'text/csv;charset=utf-8');toast('已导出 CSV');
+};
+$('#impBtn').onclick=()=>$('#impFile').click();
+$('#impFile').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+  reader.onload=ev=>{
+    try{const obj=JSON.parse(ev.target.result);const incoming=obj.data||obj;
+      const d=load();let n=0;
+      Object.keys(incoming).forEach(k=>{if(!Array.isArray(incoming[k]))return;const arr=d[k]||(d[k]=[]);incoming[k].forEach(r=>{if(!arr.some(x=>x._id===r._id)){arr.push(r);n++}})});
+      if(!save(d))return;updateStats();toast('导入成功，新增 '+n+' 条记录');
+    }catch(err){toast('文件格式不对，请选择导出的 JSON')}
+    e.target.value='';
+  };reader.readAsText(file);
+};
+$('#resetBtn').onclick=()=>{if(!confirm('确定清空本设备全部采集数据？不可恢复！建议先导出备份。'))return;localStorage.removeItem(KEY);updateStats();toast('已清空');};
+
+/* ---------- 初始化 ---------- */
+buildPickers();buildForm();renderFields();buildCsvSelect();updateStats();
+</script>
+</body>
+</html>
