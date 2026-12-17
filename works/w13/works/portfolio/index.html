@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html data-page-node-id="WH60J1UU8x92Dakum6Cm7D" lang="zh-CN">
+<head data-page-node-id="SSIsKwuteAVUWo5HbDgxvX">
+<meta data-page-node-id="bztDBeHM7mdnoL52i7SCs7" charset="UTF-8">
+<meta data-page-node-id="oLBCGEjHjvPOgZCuXyGAyq" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="AM53gjCZtrJOMUO8hChxyn" data-pnid-children="1gACr7KMRFoIkGtx54dHwk">胡云亮 · 个人作品集 | HU YUNLIANG PORTFOLIO</title>
+<style data-page-node-id="GVG4qeIM5yaR97jHPJ9f8f" data-pnid-children="Tu31T36euTg3P9YV2iV8Yq">
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F3EDE1;
+  --ink:#22303C;
+  --ink2:#5A6672;
+  --brick:#D95B32;
+  --teal:#1F7A72;
+  --sun:#F2B441;
+  --line:#D8CFC0;
+  --frame:rgba(34,48,60,.85);
+  --shadow:0 10px 30px rgba(34,48,60,.10);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:"Consolas","SF Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.7;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(31,122,114,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(31,122,114,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+::selection{background:var(--sun);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brick),var(--sun));z-index:1001;transition:width .1s linear}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(20px,5vw,64px);
+  background:rgba(250,246,239,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px dashed var(--line);
+}
+.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--serif)}
+.logo b{font-size:22px;letter-spacing:4px}
+.logo span{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:2px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  font-size:13.5px;padding:7px 14px;border-radius:999px;color:var(--ink2);
+  transition:all .25s;
+}
+.nav-links a:hover{color:var(--brick);background:rgba(217,91,50,.08)}
+.nav-badge{
+  font-family:var(--mono);font-size:11px;color:var(--paper);
+  background:var(--ink);padding:5px 12px;border-radius:4px;letter-spacing:1px;
+}
+@media(max-width:760px){.nav-links a{display:none}.nav-badge{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1.05fr 1fr;
+  gap:clamp(24px,4vw,64px);align-items:center;
+  padding:110px clamp(20px,5vw,64px) 40px;
+  position:relative;
+}
+.hero::after{
+  content:"";position:absolute;right:24px;bottom:24px;width:120px;height:120px;opacity:.5;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20px 20px;
+}
+.hero-left{position:relative;z-index:2}
+.sheet-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:3px;color:var(--teal);
+  border:1px dashed var(--teal);padding:6px 14px;border-radius:3px;margin-bottom:26px;
+}
+.sheet-tag::before{content:"";width:8px;height:8px;background:var(--teal);border-radius:50%}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(56px,8.5vw,118px);line-height:1.05;letter-spacing:6px;
+}
+.hero .en{
+  font-family:var(--mono);font-size:clamp(13px,1.4vw,17px);letter-spacing:6px;
+  color:var(--brick);margin:10px 0 22px;text-transform:uppercase;
+}
+.hero p.lead{max-width:520px;color:var(--ink2);font-size:16.5px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chip{
+  font-size:13px;padding:7px 16px;border:1.5px solid var(--ink);border-radius:999px;
+  background:var(--paper);transition:all .25s;cursor:default;
+}
+.chip:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.stats{display:flex;gap:clamp(20px,3.5vw,52px)}
+.stat b{font-family:var(--serif);font-size:clamp(30px,3.2vw,44px);color:var(--brick);display:block;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--ink2);letter-spacing:2px}
+.hero-right{position:relative;z-index:2}
+.drawing-frame{
+  position:relative;border:1.5px solid var(--frame);padding:12px;background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.drawing-frame::before,.drawing-frame::after,
+.drawing-frame .cm::before,.drawing-frame .cm::after{
+  content:"+";position:absolute;font-family:var(--mono);font-size:16px;color:var(--teal);
+}
+.drawing-frame::before{top:-9px;left:-6px}
+.drawing-frame::after{top:-9px;right:-6px}
+.drawing-frame .cm::before{bottom:-9px;left:-6px}
+.drawing-frame .cm::after{bottom:-9px;right:-6px}
+.drawing-frame img{width:100%;border:1px solid var(--line)}
+.frame-caption{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10.5px;color:var(--ink2);
+  padding-top:10px;letter-spacing:1px;
+}
+.stamp{
+  position:absolute;top:-26px;right:-18px;z-index:3;
+  width:92px;height:92px;border:2.5px solid var(--brick);border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  color:var(--brick);font-family:var(--serif);font-weight:900;font-size:15px;
+  letter-spacing:2px;transform:rotate(12deg);line-height:1.3;
+  background:rgba(250,246,239,.9);box-shadow:var(--shadow);
+  animation:stampIn .6s cubic-bezier(.34,1.56,.64,1) .8s both;
+}
+@keyframes stampIn{from{transform:rotate(12deg) scale(2.2);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:96px}
+  .hero-right{max-width:560px}
+  .stamp{right:6px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+  background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;
+}
+.marquee-track{display:inline-block;padding:11px 0;animation:mq 30s linear infinite}
+.marquee-track span{
+  font-family:var(--serif);font-size:15px;letter-spacing:4px;margin:0 26px;opacity:.92;
+}
+.marquee-track em{color:var(--sun);font-style:normal;margin:0 4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(70px,9vw,120px) clamp(20px,5vw,64px)}
+.sec-head{max-width:1200px;margin:0 auto 48px}
+.sec-no{
+  font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--teal);
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.sec-no::after{content:"";flex:0 0 90px;height:1px;background:var(--teal)}
+.sec-head h2{
+  font-family:var(--serif);font-size:clamp(30px,4.2vw,50px);letter-spacing:5px;font-weight:900;
+}
+.sec-head .sub{color:var(--ink2);margin-top:10px;font-size:15px;max-width:640px}
+
+/* ---------- about ---------- */
+.about-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,64px)}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-text p{color:var(--ink2);margin-bottom:18px;font-size:15.5px}
+.about-text p b{color:var(--ink)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.skill-tags span{
+  font-size:13px;padding:7px 15px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:4px;transition:all .25s;cursor:default;
+}
+.skill-tags span:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.skill-card{
+  border:1.5px solid var(--frame);background:var(--paper);padding:30px;box-shadow:var(--shadow);
+  position:relative;
+}
+.skill-card::before{
+  content:"能力评估 CAPABILITY";position:absolute;top:-11px;left:20px;
+  background:var(--paper);padding:0 10px;font-family:var(--mono);font-size:11px;
+  letter-spacing:2px;color:var(--teal);
+}
+.skill{margin-bottom:18px}
+.skill:last-child{margin-bottom:0}
+.skill .row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px}
+.skill .row em{font-style:normal;font-family:var(--mono);color:var(--brick)}
+.bar{height:9px;background:var(--paper2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:repeating-linear-gradient(-45deg,var(--teal),var(--teal) 6px,transparent 6px,transparent 10px),var(--teal);
+  transition:width 1.2s cubic-bezier(.22,1,.36,1);
+}
+.info-block{
+  margin-top:26px;border:1px dashed var(--line);padding:18px 20px;
+  font-family:var(--mono);font-size:12.5px;color:var(--ink2);line-height:2;
+}
+.info-block b{color:var(--ink)}
+
+/* ---------- featured ---------- */
+#featured{background:var(--paper2)}
+.feat-card{
+  max-width:1200px;margin:0 auto clamp(56px,6vw,84px);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,3.5vw,56px);align-items:center;
+}
+.feat-card:last-child{margin-bottom:0}
+.feat-card.flip .feat-img{order:2}
+.feat-card.flip .feat-info{order:1}
+@media(max-width:900px){.feat-card{grid-template-columns:1fr}.feat-card.flip .feat-img{order:1}.feat-card.flip .feat-info{order:2}}
+.feat-img{position:relative;cursor:zoom-in}
+.feat-img .drawing-frame{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.feat-img:hover .drawing-frame{transform:translateY(-6px) rotate(-.4deg)}
+.feat-no{
+  font-family:var(--serif);font-size:clamp(64px,7vw,110px);font-weight:900;
+  color:transparent;-webkit-text-stroke:1.5px var(--brick);opacity:.55;line-height:1;
+  position:absolute;top:-38px;left:-10px;z-index:0;pointer-events:none;
+}
+.feat-info .cat{
+  display:inline-block;font-size:12px;letter-spacing:2px;color:var(--paper);
+  background:var(--teal);padding:4px 12px;border-radius:3px;margin-bottom:16px;
+}
+.feat-info:nth-child(odd) .cat{background:var(--brick)}
+.feat-info h3{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);letter-spacing:2px;margin-bottom:6px;font-weight:900}
+.feat-info .en-sub{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--ink2);margin-bottom:18px}
+.feat-info p{color:var(--ink2);font-size:15px;margin-bottom:20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.meta-row span{
+  font-size:12px;font-family:var(--mono);border:1px solid var(--line);
+  padding:4px 11px;border-radius:3px;color:var(--ink2);background:var(--paper);
+}
+.view-btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--brick);
+  border-bottom:2px solid var(--brick);padding-bottom:3px;cursor:pointer;transition:all .25s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.view-btn:hover{gap:14px}
+
+/* game banner */
+.game-banner{
+  max-width:1200px;margin:clamp(56px,6vw,84px) auto 0;
+  border:1.5px solid var(--frame);overflow:hidden;position:relative;box-shadow:var(--shadow);
+  background:#0B1026;
+  display:grid;grid-template-columns:1fr 1fr;min-height:340px;
+}
+@media(max-width:820px){.game-banner{grid-template-columns:1fr}}
+.game-banner .gb-img{
+  background:url("assets/img/game-space.jpg") center/cover;min-height:240px;position:relative;
+}
+.game-banner .gb-img::after{
+  content:"RPG MAKER MV";position:absolute;left:18px;bottom:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.75);
+  border:1px solid rgba(255,255,255,.4);padding:4px 10px;
+}
+.gb-info{padding:clamp(26px,4vw,52px);color:#E8ECF5;display:flex;flex-direction:column;justify-content:center}
+.gb-info .cat{color:var(--sun);font-family:var(--mono);font-size:12px;letter-spacing:3px;margin-bottom:14px}
+.gb-info h3{font-family:var(--serif);font-size:clamp(24px,3vw,36px);letter-spacing:3px;margin-bottom:14px}
+.gb-info p{opacity:.82;font-size:14.5px;margin-bottom:18px}
+.gb-tags{display:flex;gap:8px;flex-wrap:wrap}
+.gb-tags span{font-size:11.5px;border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:99px;opacity:.9}
+
+/* ---------- gallery / works ---------- */
+.filters{max-width:1200px;margin:0 auto 40px;display:flex;flex-wrap:wrap;gap:10px}
+.filters button{
+  font-size:13.5px;padding:9px 20px;border:1.5px solid var(--line);background:var(--paper);
+  border-radius:999px;cursor:pointer;color:var(--ink2);transition:all .25s;font-family:var(--sans);
+}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.masonry{max-width:1200px;margin:0 auto;columns:3;column-gap:22px}
+@media(max-width:1000px){.masonry{columns:2}}
+@media(max-width:620px){.masonry{columns:1}}
+.witem{
+  break-inside:avoid;margin-bottom:22px;border:1.5px solid var(--line);background:var(--paper);
+  cursor:zoom-in;transition:all .35s;position:relative;overflow:hidden;
+}
+.witem:hover{border-color:var(--frame);box-shadow:var(--shadow);transform:translateY(-4px)}
+.witem img{width:100%;transition:transform .5s}
+.witem:hover img{transform:scale(1.025)}
+.witem .cap{padding:13px 16px;border-top:1px dashed var(--line)}
+.witem .cap b{font-size:14px;display:block;letter-spacing:1px}
+.witem .cap span{font-size:12px;color:var(--ink2);font-family:var(--mono)}
+.witem .cat-corner{
+  position:absolute;top:10px;left:10px;font-size:10.5px;font-family:var(--mono);
+  background:rgba(34,48,60,.82);color:var(--paper);padding:3px 9px;letter-spacing:1px;border-radius:2px;
+  opacity:0;transition:opacity .3s;
+}
+.witem:hover .cat-corner{opacity:1}
+.witem.hide{display:none}
+
+/* CAD text cards */
+.cad-card{cursor:default;border-style:dashed;background:var(--paper2)}
+.cad-card:hover{transform:translateY(-4px);border-style:dashed}
+.cad-top{
+  height:120px;display:grid;place-items:center;position:relative;
+  background-image:
+    linear-gradient(rgba(31,122,114,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(31,122,114,.10) 1px,transparent 1px);
+  background-size:16px 16px;
+}
+.cad-top .icon{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--teal);letter-spacing:1px}
+.cad-top .ext{
+  position:absolute;top:10px;right:10px;font-size:10px;font-family:var(--mono);
+  background:var(--teal);color:#fff;padding:2px 8px;border-radius:2px;letter-spacing:1px;
+}
+
+/* ---------- timeline ---------- */
+#timeline{background:var(--paper2)}
+.tl-wrap{max-width:920px;margin:0 auto;position:relative;padding-left:34px}
+.tl-wrap::before{
+  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:repeating-linear-gradient(var(--ink2) 0 6px,transparent 6px 12px);opacity:.4;
+}
+.tl-item{position:relative;margin-bottom:34px}
+.tl-item::before{
+  content:"";position:absolute;left:-33px;top:7px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--brick);
+}
+.tl-item:nth-child(even)::before{border-color:var(--teal)}
+.tl-item .t{font-family:var(--mono);font-size:12px;color:var(--brick);letter-spacing:2px}
+.tl-item:nth-child(even) .t{color:var(--teal)}
+.tl-item b{font-size:16.5px;display:block;margin:2px 0 4px;letter-spacing:1px}
+.tl-item p{font-size:13.5px;color:var(--ink2);max-width:640px}
+
+/* ---------- certificates ---------- */
+.cert-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.cert-grid{grid-template-columns:1fr}}
+.cert{
+  border:1.5px solid var(--frame);padding:30px 26px;background:var(--paper);position:relative;box-shadow:var(--shadow);
+}
+.cert::before{
+  content:"";position:absolute;inset:8px;border:1px dashed var(--line);pointer-events:none;
+}
+.cert .seal{
+  width:54px;height:54px;border:2px solid var(--brick);border-radius:50%;
+  display:grid;place-items:center;color:var(--brick);font-family:var(--serif);
+  font-weight:900;font-size:20px;margin-bottom:18px;transform:rotate(-8deg);
+}
+.cert:nth-child(2) .seal{border-color:var(--teal);color:var(--teal)}
+.cert:nth-child(3) .seal{border-color:var(--sun);color:var(--sun)}
+.cert b{font-size:16.5px;display:block;margin-bottom:8px;letter-spacing:1px;line-height:1.5}
+.cert p{font-size:13px;color:var(--ink2)}
+.cert .yr{font-family:var(--mono);font-size:11.5px;color:var(--teal);margin-top:14px;letter-spacing:2px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding:0}
+.tb{
+  max-width:1200px;margin:0 auto;padding:60px 20px 30px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  border-bottom:1px dashed rgba(250,246,239,.3);
+}
+@media(max-width:760px){.tb{grid-template-columns:repeat(2,1fr)}}
+.tb div{border-left:1px solid rgba(250,246,239,.25);padding-left:16px}
+.tb .k{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;opacity:.55;margin-bottom:8px}
+.tb .v{font-family:var(--serif);font-size:16px;letter-spacing:2px}
+.tb .v small{display:block;font-family:var(--mono);font-size:11px;opacity:.6;margin-top:4px;letter-spacing:1px}
+.foot-end{
+  max-width:1200px;margin:0 auto;padding:22px 20px 34px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-family:var(--mono);font-size:11.5px;opacity:.65;letter-spacing:1px;
+}
+
+/* ---------- lightbox ---------- */
+#lightbox{
+  position:fixed;inset:0;z-index:2000;background:rgba(15,20,28,.93);
+  display:none;align-items:center;justify-content:center;flex-direction:column;
+  padding:30px;
+}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(92vw,1100px);max-height:78vh;border:6px solid var(--paper);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lb-cap{color:var(--paper);font-family:var(--mono);font-size:13px;letter-spacing:1px;margin-top:16px;opacity:.85}
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+  border:1.5px solid rgba(250,246,239,.5);background:rgba(250,246,239,.08);color:var(--paper);
+  font-size:22px;cursor:pointer;transition:all .25s;display:grid;place-items:center;
+}
+.lb-btn:hover{background:var(--paper);color:var(--ink)}
+#lb-prev{left:22px}#lb-next{right:22px}
+#lb-close{position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(250,246,239,.5);background:transparent;color:var(--paper);font-size:20px;cursor:pointer}
+#lb-close:hover{background:var(--brick);border-color:var(--brick)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- back to top ---------- */
+#toTop{
+  position:fixed;right:26px;bottom:26px;width:48px;height:48px;border-radius:50%;
+  border:1.5px solid var(--frame);background:var(--paper);color:var(--ink);font-size:19px;
+  cursor:pointer;opacity:0;pointer-events:none;transition:all .3s;z-index:900;box-shadow:var(--shadow);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--ink);color:var(--paper)}
+</style>
+</head>
+<body data-page-node-id="YffCzOGXfYzfMtSNjBm7ZR">
+
+<div data-page-node-id="DORsmb6xaTl01csyBQxlLl" id="progress"></div>
+
+<nav data-page-node-id="72eA3ZFHdKHi3qQI3fYiQq">
+  <a data-page-node-id="9KMH4lgeGEJ64uF89vMiEz" class="logo" href="#top"><b data-page-node-id="AoZQFz4DgfxInn83rYDq02"><!--pnid:SngCpz77qyWE6UJE6HlnTQ-->胡云亮</b><span data-page-node-id="KgeDDfBMF8PPqN9ydF9pje"><!--pnid:S2wIduWQKyBT06Ek98gu4y-->PORTFOLIO</span></a>
+  <div data-page-node-id="DIPa0XvVdtdiVS9z32SjBi" class="nav-links">
+    <a data-page-node-id="CRWuAP3HjPspepd9iknk3J" href="#about"><!--pnid:HSsgMXoB2iKmGWmI6z2Mib-->关于</a>
+    <a data-page-node-id="udco4Sqz1wNI9FAZ54Hr5L" href="#featured"><!--pnid:X4zB8JPoSliq9F7AlmRPwV-->精选作品</a>
+    <a data-page-node-id="u77sxy5C7KWoW3uoqFcfDY" href="#works"><!--pnid:SGK95msZdGcTd0BUi5l4LV-->作品库</a>
+    <a data-page-node-id="ldKShWvWlusVa95ne9XYVD" href="demo.html" style="color:var(--brick); font-weight:600"><!--pnid:RVo6NIxeUGRQIEIxtGS0P4-->▶ 演示</a>
+    <a data-page-node-id="HOBMfvcT4jkDrBgbzbiXix" href="#timeline"><!--pnid:FByI69cSDJqkiKNQCNk463-->轨迹</a>
+    <a data-page-node-id="vMLytOG7k8qHbQsXYce8JT" href="#certs"><!--pnid:NlpHKuAor49RP3Auifx05Q-->证书</a>
+    <span data-page-node-id="uJaRzbamJnJV65LgEpJxT8" class="nav-badge"><!--pnid:vus9kjlRA1PGWMjsPt7LDM-->NO. 202415012235</span>
+  </div>
+</nav>
+
+<!--pnid:uqpZE0SogTL61hFQt7slVc--><!-- ================= HERO ================= -->
+<header data-page-node-id="QkbR11byTjJaTCzuUrh0ld" class="hero" id="top">
+  <div data-page-node-id="YprtjlIGqwi5PFFdmkBbQF" class="hero-left">
+    <div data-page-node-id="7nedEQLhSMNrKmaOoUS8Ox" class="sheet-tag"><!--pnid:xhgDKy5mIDCWx7M1CUTV5A-->SHEET 00 · 封面 COVER</div>
+    <h1 data-page-node-id="sgqNQKj1RTitpBv6yQMKYd"><!--pnid:C83h3B5fIa37URHTj9F1rh-->胡云亮</h1>
+    <div data-page-node-id="a1xw4FYKn25JRs0PBoilsX" class="en"><!--pnid:UCz43uzmu0yTia7X8EfAUM-->HU YUNLIANG — URBAN &amp; RURAL PLANNING</div>
+    <p data-page-node-id="lmYmeo8eKggDOC1xEbbSau" class="lead"><!--pnid:hDWV3xtPeDBR2zLmj1EIWI-->城乡规划专业学生。以图纸丈量街巷，用设计回应热带——从骑楼老街的更新研究，到居住区的日照与通风，再到像素世界的叙事构建。</p>
+    <div data-page-node-id="eYQnSIgSpCORSvdQpIKtBj" class="chips">
+      <span data-page-node-id="8rI7NqmSgq06rxJ0l8vgi9" class="chip"><!--pnid:of1yRJozTstbH4GBB597N2-->海口经济学院</span>
+      <span data-page-node-id="A6jqkJ8xBVDSVGYGSVCgIN" class="chip"><!--pnid:h2zoPZNIovJDBjmlFTGIUa-->城乡规划</span>
+      <span data-page-node-id="ybVa08IcmRHAuypMHC9tVS" class="chip"><!--pnid:suuWL9lki0twkppBgQ3Vrb-->2024 级</span>
+      <span data-page-node-id="gYGtMMgkMjSp66DXoVpNK2" class="chip"><!--pnid:AV2dtmXh7d9zuhf9rjUUZd-->海南 · 海口</span>
+    </div>
+    <div data-page-node-id="4weHPIgUjZGo6z6flUy5wM" class="stats">
+      <div data-page-node-id="U088ZaQAdY4lCdGIyGtpZH" class="stat"><b data-page-node-id="jqgJdJXoQQceioNYXZZhsa"><!--pnid:ggvZTcsVFlF9Gr7i7xgLID-->10+</b><span data-page-node-id="VxqyPuQQWQjINr3SKKCyXX"><!--pnid:WHULVHKdWKRemruR0wZUO6-->完成作品</span></div>
+      <div data-page-node-id="zWfHMX6ijFzMKQ1LBG3OMO" class="stat"><b data-page-node-id="Q9xfxbdObHll5GsXLPvaeK"><!--pnid:HV0kknnV6UzhahaIpdDrpR-->4</b><span data-page-node-id="Vga86wzj0BTRAOSQvkzcWK"><!--pnid:6i8ktDyWE4bQ3BOoxQHeTg-->技能方向</span></div>
+      <div data-page-node-id="QMYTaUxyZ1ySWSrKSmYDCy" class="stat"><b data-page-node-id="PvJSA3tbPdY0sb3Wafx2h1"><!--pnid:mW1ZfYqHEgSgfnGgw8Qgkg-->2024—26</b><span data-page-node-id="Wz5RlI002n1AkvIObms8mB"><!--pnid:CwMgUuPMzEz2LhXzo0XyV4-->持续深耕</span></div>
+    </div>
+  </div>
+  <div data-page-node-id="Gx1x7clNFrifhlXktfa3OK" class="hero-right">
+    <div data-page-node-id="LA7l32HWNtGtKysRpJpbIx" class="drawing-frame"><i data-page-node-id="IKre38Ti6RuNDD6BkxUFnC" class="cm"></i>
+      <img data-page-node-id="2OQKoYH2SUA5CqjxSgupuK" alt="清凉城市主题居住区鸟瞰效果图" src="assets/img/hero.jpg">
+      <div data-page-node-id="NHI5i95ghfL71bDx3sLBOE" class="frame-caption"><span data-page-node-id="CnFJNRFz2O4CyVW7mXt34o"><!--pnid:CkFsECLClXoBi7C8mmN3hE-->FIG.00 居住区鸟瞰 · 清凉城市</span><span data-page-node-id="ab2RooEHlTyQn5WCtG8Shh"><!--pnid:6AzNlOMqYdfwxtEvo1G5BP-->SCALE N/A</span></div>
+      <div data-page-node-id="SKC8SjDFRErBqNtz3DsJNz" class="stamp"><!--pnid:BJjPv4NRxCkC3t44zUuFVq-->已归档<br data-page-node-id="LYtVEcdBWjNYh6yN7uKa3S"><!--pnid:UwJqqns3xkLVAG4rKgRoT9-->ARCHIVED</div>
+    </div>
+  </div>
+</header>
+
+<!--pnid:f0KCyYXbVuDGOC8Pv5n33x--><!-- ================= MARQUEE ================= -->
+<div data-page-node-id="SB670G96VJFZeFOsyX63q0" class="marquee">
+  <div data-page-node-id="xaFYOzM3ajpS5czdiwVzYM" class="marquee-track" id="mq">
+    <span data-page-node-id="aymcdeH7YQhg0jGNoC4tkq"><!--pnid:e95w6vlQ1mveyejNLQEFuK-->城乡规划<em data-page-node-id="Yl22tEFccNy9ZlK4eMu8rC"><!--pnid:q10GEjL45Kez0dTGWPNxSj-->◆</em></span><span data-page-node-id="QVY6jMMijyhTaHdNJlAT5F"><!--pnid:bjRa47vcSKuZ0Oei4SenYI-->SketchUp 建模<em data-page-node-id="kZG2qjLeVUSs01yoJLY45m"><!--pnid:r8sP6UoYhzWzpJRgVTJOiP-->◆</em></span><span data-page-node-id="nZr8EGlYqXnFZLzVQ4FUYu"><!--pnid:3vNXSAcuQnVsFLIocNjbVc-->AutoCAD 制图<em data-page-node-id="841eZBd9XklvXp5Rzup2i6"><!--pnid:PNlQethXMVLiNseRu6HdRo-->◆</em></span><span data-page-node-id="cmAyB9tZfF8hpnhYobSMt0"><!--pnid:4HLqwFH6fqqKlMNhUUeaUO-->调研分析<em data-page-node-id="AiLgKHhFxavzClhSlpKzwQ"><!--pnid:JT01UUvvxLdbPmIUBj1C8x-->◆</em></span><span data-page-node-id="5rrshm8JZCC7kad3DTqHSf"><!--pnid:sebND4i4uDyS1EhWpqHuaQ-->方案排版<em data-page-node-id="AMekS3Z6ZjrXxjC1TtbpFR"><!--pnid:7fJA0Mn4CELK612r7H3q79-->◆</em></span><span data-page-node-id="U1gwWRDlmiq7hV1xSKmfqd"><!--pnid:gu4WC4EITaDhS8TNrs92vf-->像素游戏<em data-page-node-id="lwK9BF7CqHC2lgxkziXmKS"><!--pnid:n36hat06Gy7e9i5hjQQZyP-->◆</em></span><span data-page-node-id="3LCmZt4JEcQPVPwzt73Jjs"><!--pnid:yI894XbMcm8pEf0gKwwA66-->骑楼老街<em data-page-node-id="PJrdgCNkVfsy1z499C1U0b"><!--pnid:A8ISSRS2D0c3KJkDEhQNCP-->◆</em></span><span data-page-node-id="iqKl3H6koxegsGPcGvQ4kI"><!--pnid:6DG5LVLWeL3J1e2R2MbsMb-->清凉城市<em data-page-node-id="TVaO9PJx25LgpW7xZC6tpe"><!--pnid:lhlgGiXik30j0VuHXIdOTv-->◆</em></span>
+  </div>
+</div>
+
+<!--pnid:D0zCta5J8VaUdltlPaiSy6--><!-- ================= ABOUT ================= -->
+<section data-page-node-id="vVuY7HqEd3ik6wwIUsSv6A" id="about">
+  <div data-page-node-id="B0ckKnJ0kQH2YXWoe5IPjV" class="sec-head rv">
+    <div data-page-node-id="D045Hm6W46VS8IHyqvP1CX" class="sec-no"><!--pnid:2Wb6HvECvuJpvx7kJMghDi-->SHEET 01 — 关于 ABOUT</div>
+    <h2 data-page-node-id="eL3lEbezjdUdpb5G1OehQ7"><!--pnid:I5L6lnWIkpg16BhfMSkB6s-->在街巷与图纸之间</h2>
+    <p data-page-node-id="YUdr4l96JXnm0ThlbVShXV" class="sub"><!--pnid:i6ClCGWuNLLBQc4vUgdlLz-->一名把课堂作业当作品打磨的规划学生：设计之外，也做调研、画图纸、建模型，甚至写游戏。</p>
+  </div>
+  <div data-page-node-id="RUIj5WwyiL2Ssln2XGca8b" class="about-grid">
+    <div data-page-node-id="jgF6kpGsyekIitOt2eqcqf" class="about-text rv">
+      <p data-page-node-id="m9aQoSIDsA1V8DF6Ffae30"><!--pnid:Zq0edcjHRNikdeMxgGtmw0-->我是<b data-page-node-id="5umwvEgO7dIUTejmUZ4hK5"><!--pnid:zgPcn1SHfVJsPCfgjgoTVc-->胡云亮</b><!--pnid:XopfG13t4eTYwdnh9bgGwe-->，海口经济学院城乡规划专业 2024 级学生。两年来，我把海南本地的真实场所当作课堂——<b data-page-node-id="0GIgqn4ClZFtQjd2euMKMP"><!--pnid:Zn6c3G51d9h4RXgADfphhU-->骑楼老街</b><!--pnid:knJJTh2eNWwCzCgOBcyqmO-->的历史街区调研、<b data-page-node-id="tGsXJv1D2fzERDV1tWYDIU"><!--pnid:3YShcfWIsgD8Mmx1CAqXyX-->校园内涝点</b><!--pnid:WN0XYylQFUFdyqhl3HMrg9-->的实地走访、市政<b data-page-node-id="SuJXzWG2bMEBCLcR9OVmct"><!--pnid:nVULrjdCkphTU6ryqX5EMe-->管线</b><!--pnid:gOjT0EA9ecWAKgyXPXKDJD-->的体检报告，都从一线观察开始。</p>
+      <p data-page-node-id="Kr9w1IWKMVW6nXaFjYzsfu"><!--pnid:lo3B276uU2sPdFIrStWfkn-->在方案层面，我关注<b data-page-node-id="WRc5dlFLZMdwRg1ibYUOde"><!--pnid:5zQOTud8BlZevCqJYfPPLB-->热带气候下的空间设计</b><!--pnid:uJ1BUiwBD6ix8fHsRjXe3k-->：「清凉城市」主题居住区设计里，我用手绘与 SketchUp 模型反复推敲日照、通风与功能分区；在骑楼更新研究中，我尝试把「骑楼内部化」「口袋公园」这类小尺度改造画成可落地的节点详图。</p>
+      <p data-page-node-id="pgPxm8wCljwMBPRVDRpaEw"><!--pnid:zpay0yQPPIwAJInjI0eVIp-->设计之外，我用 <b data-page-node-id="AWYzVGQeaOflN5qi2UbWcB"><!--pnid:NGmRlInTSVFWBfnBcbIWTn-->RPG Maker MV</b><!--pnid:iW3CZQah6j1lxw5cZqiRMP--> 做了像素游戏《太空冒险》——我相信规划师的叙事能力，也能在游戏世界里练出来。</p>
+      <div data-page-node-id="H2lJH6co3ZxXvC59rYJbCN" class="skill-tags">
+        <span data-page-node-id="r3L4umUb0Br9ezfV0txw9a"><!--pnid:PTPUKrGnJI1BC2cI7AG25n-->AutoCAD</span><span data-page-node-id="wBv1UH6YZVjgl7ANjxSoxD"><!--pnid:wBUUhCgr8ovhZGjZCq1zxp-->SketchUp</span><span data-page-node-id="AfjFx4JaFZD4KfIRvW5PlC"><!--pnid:vGi7Dq61XczYWOqWFvfcAY-->Photoshop</span><span data-page-node-id="1olFIWNdlyDXHIii3NhIfB"><!--pnid:negT4TIaDhPII68U6dohuI-->PPT 排版</span>
+        <span data-page-node-id="M6nm787VHurVhJxSeI4Png"><!--pnid:eAcdTRnSeGk5Vr13M4kXcN-->RPG Maker MV</span><span data-page-node-id="PThAOys5b1czERMIE7sjUF"><!--pnid:okKYeg0rVbG8MuLlD4uafv-->XMind</span><span data-page-node-id="DEnH9lsvHnyCtBaVLQpm8d"><!--pnid:kvDVtl8OrhPCqMilQqs8b6-->Project</span><span data-page-node-id="jqZyfzLgT1X8TZlYkbNMb6"><!--pnid:1y6IklJ6Uh11UbySvKQ7la-->实地调研</span><span data-page-node-id="6jwpD077hK1vu32pbeuHoI"><!--pnid:j7PI0trn9YiHsdMSoTLmfl-->手绘分析图</span>
+      </div>
+    </div>
+    <div data-page-node-id="YmWBfOixuaRkasPvrqLaBL" class="rv">
+      <div data-page-node-id="k6u3Zf7RIWgQaxZq21pt3d" class="skill-card">
+        <div data-page-node-id="VOtpTQDZvTn00d4VCqm1xM" class="skill"><div data-page-node-id="YXI1U4DJEH6QJNiQmhMb84" class="row"><span data-page-node-id="y9kwBmpq6lYwisQaqb2GHh"><!--pnid:vVwQnjzt9guN6088VLtGUB-->图纸表达 / 排版</span><em data-page-node-id="AepT3J1A8xEaYms4fXR4iM"><!--pnid:8x14IjVfsJilwjnZ6I2n1R-->92%</em></div><div data-page-node-id="ceCT3YvaYFvxb3MDjpZDb9" class="bar"><i data-page-node-id="h7Dp8vVGwxF8Hprt8FO0hh" data-w="92"></i></div></div>
+        <div data-page-node-id="JjZ4QXDUwZdSxWAu8YZNdJ" class="skill"><div data-page-node-id="vXnqqEn2AkL9oLgeuvZwk8" class="row"><span data-page-node-id="MnOLM8HGjRSiWihTtL3jiV"><!--pnid:FQISxckmiSRClF2X2TXme3-->调研与分析</span><em data-page-node-id="Z6nAfro7faC9hOGwZrixJl"><!--pnid:dtRAws6z88fOAjsyFOiVTn-->88%</em></div><div data-page-node-id="YlFFZb5RbJqGhdrBCUcb9h" class="bar"><i data-page-node-id="ueo9L3C99WF0yGzZrdVqDr" data-w="88"></i></div></div>
+        <div data-page-node-id="w91yHQuINXDqKfY4GvVruv" class="skill"><div data-page-node-id="HjvPeNyZgN4V0h6h67DfUa" class="row"><span data-page-node-id="XrJ8Ycq6Yz02YinNKGKhEO"><!--pnid:LHfSsmL68MNUxaOjb38e96-->空间建模 SketchUp</span><em data-page-node-id="6gS4oSyvx1HjgK4pRNR12H"><!--pnid:zNRbfw0rlnQADaNZni74DH-->85%</em></div><div data-page-node-id="xAtYlAAy6tckqJEfNRnZMr" class="bar"><i data-page-node-id="GFdu7CzkF6HiiJQmhrJJVb" data-w="85"></i></div></div>
+        <div data-page-node-id="FM4DeqD5MBccMepHbaI9cR" class="skill"><div data-page-node-id="OuFUGC9kUduHASGSUzGf4Z" class="row"><span data-page-node-id="ZTCKvcX9Pzxsgw9rzDpUK6"><!--pnid:VngJ8qzhpEc2mpBE1FWM6k-->CAD 工程制图</span><em data-page-node-id="LNdRQJOePIq5347ISAS9Q3"><!--pnid:sbb04SKGqcnsrotYc3ij6p-->82%</em></div><div data-page-node-id="zc2fuX0hJx2pS55NFQ1I5B" class="bar"><i data-page-node-id="qeCGetfleliDyXvAIO5xgA" data-w="82"></i></div></div>
+        <div data-page-node-id="HMoWbma0vC6hi9EDASN1gJ" class="skill"><div data-page-node-id="anYOYDzYNSys1LFD2ezjX2" class="row"><span data-page-node-id="ZEEFhcUUuaEPhU3Bw9cqEW"><!--pnid:lvoGhoV0pKzPIFHdcO23Rs-->游戏 / 像素设计</span><em data-page-node-id="9cuHWqAPttpkomOiixWiZP"><!--pnid:Es6TBQIrOAgE4uM1CJ3CUg-->75%</em></div><div data-page-node-id="tmzQ0d9vl3XyTHJqgP9YFs" class="bar"><i data-page-node-id="X6YBfboU2xuLOgHk4ZcfBY" data-w="75"></i></div></div>
+      </div>
+      <div data-page-node-id="rdFn6viXgVoFxwPpGRpiaT" class="info-block">
+        <b data-page-node-id="AAEj7M7VRMW4dufQMf4Q7v"><!--pnid:bMz3DN2fRQf2ZFFlGwQztf-->学校</b><!--pnid:xGKDD3HOj3pXjK3UrNrYXy--> 海口经济学院<br data-page-node-id="gBo4m1o4dFqKJDYvFL2egQ">
+        <b data-page-node-id="SFOka9ejxZBPTIF2yEoGpq"><!--pnid:4XswKFzCKu9V8qEs840ztw-->专业</b><!--pnid:C0uMdWF8Ge3WkmJKaTBGqb--> 城乡规划（2024 级）<br data-page-node-id="9799H6OBxmKPnHf78ZQ6VP">
+        <b data-page-node-id="WEod5NZB1zIo59SNo2AkY4"><!--pnid:L8ta5XI9tGJpllfNV2s8qw-->坐标</b><!--pnid:0rvyKpqITUYylADwWrfFvp--> 海南 · 海口<br data-page-node-id="4hGcwjp5vReOhylFTc9K7H">
+        <b data-page-node-id="LuQmKOhSBvgH1Mgd6Sj1Jl"><!--pnid:wcUM6456kHt8gmDSk6nqGV-->方向</b><!--pnid:l8PXdNZZvgZZee7ZDemX2X--> 热带城市设计 / 历史街区更新 / 数字叙事
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--pnid:i9Y7zIjF5dBUhPBgklL6LZ--><!-- ================= FEATURED ================= -->
+<section data-page-node-id="S67T7Yla3ftLxvkigZr8y7" id="featured">
+  <div data-page-node-id="AhI8Z1RWPT49IdxMtvneob" class="sec-head rv">
+    <div data-page-node-id="OHpXs7i1VWC1x98xRQ6iC8" class="sec-no"><!--pnid:FUjQkHYpqbxZFCu9S5QsD5-->SHEET 02 — 精选作品 FEATURED</div>
+    <h2 data-page-node-id="xjgTdiIyaSHr5o1xs9uabD"><!--pnid:kbD0sznYEOZ7TDmIqVo8Ae-->三张图纸，三条线索</h2>
+    <p data-page-node-id="2viUKqCu0VcCbwLkB3Jtx1" class="sub"><!--pnid:RxcbT1mTr8SoAaGKOvbk2l-->居住区设计、历史街区更新与现状调研——每张图背后都是一次完整的推敲过程。</p>
+  </div>
+
+  <div data-page-node-id="LIWrhJBRdpfHIxrGAoMvdY" class="feat-card rv">
+    <div data-page-node-id="lILfxcCEIbT9ila0kQUqrG" class="feat-img" data-cap="清凉城市主题居住区综合设计 · A1 排版" data-img="assets/img/work-qingliang-a1.jpg">
+      <span data-page-node-id="3Eyjjkb4hP58n300DNY75Z" class="feat-no"><!--pnid:jMe6Bye4KermV7HTANQ59k-->01</span>
+      <div data-page-node-id="90OZSQfrqe80ao3Ozxmkhy" class="drawing-frame"><i data-page-node-id="i9GMfwbArB6N1rVW4n5fzJ" class="cm"></i>
+        <img data-page-node-id="QqSKsFR7QMnUzwobz88NYk" alt="清凉城市主题居住区 A1 排版" src="assets/img/work-qingliang-a1.jpg">
+        <div data-page-node-id="sQ4eBp4rb7Fo3wbSCeIiXq" class="frame-caption"><span data-page-node-id="mmKQJXRQakaVCuqOyFdogx"><!--pnid:ZqBkyaQt6FRs52j6jdmMsq-->FIG.01 A1 DESIGN SHEET</span><span data-page-node-id="8A3s3VaAu8QHyoa3gKLcGe"><!--pnid:Zi7gVtDc0k79IpIEtb4Dn9-->2025.12—2026.03</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="yVfuwnLEYbeVTRds3dqZI3" class="feat-info">
+      <span data-page-node-id="wkKkpNsbbDd2UPGSzEbvJN" class="cat"><!--pnid:wc4MgooCmVqpjQ6LyjRYq0-->规划设计</span>
+      <h3 data-page-node-id="Tspb1BAQw35RZHvkWsxIWf"><!--pnid:nGYFXv3uFlfoWYyqcB5O1y-->清凉城市主题居住区综合设计</h3>
+      <div data-page-node-id="40gNxMpKzAtxQ2rQuqmru9" class="en-sub"><!--pnid:uAexA7HTBkez1iwYtRCNJX-->COOL-CITY RESIDENTIAL DISTRICT DESIGN</div>
+      <p data-page-node-id="9qyVLBURdbYwD5cG8hUSWW"><!--pnid:WxOr38LVZOgb5N98KGZRl8-->以「清凉城市」为主题的居住区综合设计。从区位交通、人群需求与海口气候分析切入，完成规划总平面、功能分区与日照分析，并用 SketchUp 反复推敲建筑体量与宅间庭院，最终完成 A1/A3 成图排版。</p>
+      <div data-page-node-id="p0Ip5Tu3Xj949VQ9kHKLPd" class="meta-row"><span data-page-node-id="9jD32G8Ff4WSDpJnyHOSIQ"><!--pnid:Bzq6mGBnkHCguWYCUyc970-->SketchUp</span><span data-page-node-id="Ajy7MKiPtQkP5y6gKlgUKj"><!--pnid:IBGB0UCJhlhhLAxaH6Mo75-->日照分析</span><span data-page-node-id="pkkeRQzIm0VXMXmM7JZ14S"><!--pnid:B0hjnMZlM90FieFFr17jnj-->功能分区</span><span data-page-node-id="XBqNIlEPAzBzoS2UASIBwl"><!--pnid:jsg4PbV4bRuCyky6X67DKU-->A1 排版</span></div>
+      <button data-page-node-id="6bDiLwTtqzhaZYqmNiXgWX" class="view-btn" data-cap="清凉城市主题居住区综合设计 · A1 排版" data-img="assets/img/work-qingliang-a1.jpg"><!--pnid:xbS24X0Rz4z1j9vNHhkgLk-->查看整版图纸 →</button>
+    </div>
+  </div>
+
+  <div data-page-node-id="JoMNqCXtqDAMGYVnouSdK4" class="feat-card flip rv">
+    <div data-page-node-id="Qi2CTJoRDmVgsbayVha3eL" class="feat-img" data-cap="兴新铺褛规划说明 · 骑楼街区更新设计" data-img="assets/img/work-xingxin.jpg">
+      <span data-page-node-id="oyR6EevemcFY5hsMRXlJgV" class="feat-no"><!--pnid:AFG0kJWrcPbDsyLiwr1X03-->02</span>
+      <div data-page-node-id="6DKKDMttgAXI2S0sJJcGIk" class="drawing-frame"><i data-page-node-id="guPV5DtjIxDLeRVfR93iZG" class="cm"></i>
+        <img data-page-node-id="QjHPxXhX3B3By82EdMwEPX" alt="兴新铺褛规划说明图" src="assets/img/work-xingxin.jpg">
+        <div data-page-node-id="jnpI0KgoFrWKXMAC465i5G" class="frame-caption"><span data-page-node-id="9xtAdOilwv6XLvNoFTx1rB"><!--pnid:0Gk0QMuhOGVl0nniO4o5FU-->FIG.02 骑楼街区更新 · 规划说明</span><span data-page-node-id="nFcH8MhiA5vOAd5HUwIl4R"><!--pnid:oNHjt7YiqBYtJpkVYrO6rf-->SHEET 1684×2384</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="p3XO3twvhjiOe8vdSVrEpm" class="feat-info">
+      <span data-page-node-id="YG0op9K614qfnHtl9H3OIm" class="cat"><!--pnid:U48mHk7Kwa0n3ur219Z4zI-->更新规划</span>
+      <h3 data-page-node-id="vTTcmaSzAKyifpgTGXJCCs"><!--pnid:QsUhsqJF9viaAbmUklmf0m-->兴新铺褛 · 骑楼老街更新设计</h3>
+      <div data-page-node-id="VJ5qSdeXf97slXmTGsvSsL" class="en-sub"><!--pnid:Y6YFKE2Nehsch0Sspv9AmO-->QILOU BLOCK RENEWAL PROPOSAL</div>
+      <p data-page-node-id="sqNYgfI7Z5kilfkNuhGgJs"><!--pnid:OFFegZSahM5Gd9z1cjjEhn-->针对海口骑楼街区的更新设计：从「骑楼内部化改造」与「街边绿化提升」两大策略入手，完成巷口休息区、口袋公园、地下分层停车场等节点设计，并以分层分析图表达每一处改造的功能逻辑。</p>
+      <div data-page-node-id="3d4E4DiCujYLT9R4TsZSTs" class="meta-row"><span data-page-node-id="xSoCTtxpxoQPoCHLmiYr0A"><!--pnid:jI57XiaLwkeMFI9MqKk6fF-->节点设计</span><span data-page-node-id="IPZRv6rSODJF9F7gQfdFHP"><!--pnid:7mUmcmFMmwTszZa0YloF4X-->分层分析</span><span data-page-node-id="VSsLObKhoewiT5Z7jjbYhK"><!--pnid:O68kw13JzYpxaBol8gy2nR-->PS 整版</span><span data-page-node-id="huaViRN03FZ1BJJ8tQEsOt"><!--pnid:PE5Y5z4ai2j40ggRH3CovU-->口袋公园</span></div>
+      <button data-page-node-id="gmOQ3Gmjf9SlbIF8nSaNJL" class="view-btn" data-cap="兴新铺褛规划说明 · 骑楼街区更新设计" data-img="assets/img/work-xingxin.jpg"><!--pnid:5S6i7qE9vEg3lE12zfoX6S-->查看整版图纸 →</button>
+    </div>
+  </div>
+
+  <div data-page-node-id="BekGcc3Nl14BhhkOpwcLPh" class="feat-card rv">
+    <div data-page-node-id="BdoeC5JQ9ES3z2y8E5pEDQ" class="feat-img" data-cap="骑楼老街现状调研分析 · 整版分析图" data-img="assets/img/work-qilou-poster.jpg">
+      <span data-page-node-id="L4SOGen0TxbliwfpyiBwp4" class="feat-no"><!--pnid:YRzZZcWc6S8ulaZ6SLyS02-->03</span>
+      <div data-page-node-id="Cln9Sy4SQWInQDPLDvJ3vE" class="drawing-frame"><i data-page-node-id="8bqQbnf2Tt8xiOqHBHrHA7" class="cm"></i>
+        <img data-page-node-id="hgFITk6hhB8bLqWgVII3pi" alt="骑楼老街调研分析图" src="assets/img/work-qilou-poster.jpg">
+        <div data-page-node-id="fTO7dTXyPVdOnBOfSZu2fm" class="frame-caption"><span data-page-node-id="9oyQELYB0TnGGwZnQDP2ga"><!--pnid:c1Jc3tQvbQEv4WpJx1cdPg-->FIG.03 现状调研 · 分析图版</span><span data-page-node-id="vK28f1HMhBRjnh0FeYSj9f"><!--pnid:3UhQ1wPFUThu0uiO8NQgH8-->ANALYSIS BOARD</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="qVy8x6adzFCGr2RJLeYwcN" class="feat-info">
+      <span data-page-node-id="giC2F5LvLzjDAawPBe6o8y" class="cat"><!--pnid:rldR4FnqaXyy6dzQlJ1BcT-->城市调研</span>
+      <h3 data-page-node-id="keLdPmWDjOWy5tsxdS33Mn"><!--pnid:Obl7LdffFcglLUR1ClOz5H-->骑楼老街现状调研分析</h3>
+      <div data-page-node-id="VbetvGSfZjrghyD95En8r1" class="en-sub"><!--pnid:zfA69FLkzDV3dj822raJ9X-->QILOU OLD STREET FIELD RESEARCH</div>
+      <p data-page-node-id="L2huJAYrunSk5AdmpqdaDT"><!--pnid:MyJpYt0Z9E7n6vbcgjdfMp-->对骑楼老街片区的系统性现状调研：周边资源、人群构成、历史文化、功能分区、景观结构与道路交通六个维度，用饼图、轴测与街景照片拼贴出一份「会说话」的现状档案，并指出业态单一、交通混杂等核心问题。</p>
+      <div data-page-node-id="0DfrmDGd3ngYvALi4I9P4H" class="meta-row"><span data-page-node-id="jCMScG4d5YCxDLGm1ytNqe"><!--pnid:TrAhQQm5y7eFvBuMYauddz-->实地走访</span><span data-page-node-id="fmK7qrONPAZ0pnHh5gwx1c"><!--pnid:wjXahAWC8sUzEAYJolxG0U-->业态分析</span><span data-page-node-id="CShTtAZiqh1jAvzkWFeQ4w"><!--pnid:dMtJcjfp9DmhCfSzbQu9c0-->人群画像</span><span data-page-node-id="6HJoOyT1X8DDue6y7gx2Tb"><!--pnid:STOB0gUK8VdpelDyZpVQMT-->问题诊断</span></div>
+      <button data-page-node-id="Mvwcx6fz3Ej9qZk5oaAv1w" class="view-btn" data-cap="骑楼老街现状调研分析 · 整版分析图" data-img="assets/img/work-qilou-poster.jpg"><!--pnid:YEw9e8JFVXkpXVZlx8zkzK-->查看整版图纸 →</button>
+    </div>
+  </div>
+
+  <div data-page-node-id="BoXgiZgIiaO048dlgJvrGm" class="game-banner rv">
+    <div data-page-node-id="SG63PQwSQbBFy7KjZ2NJSE" class="gb-img"></div>
+    <div data-page-node-id="amm4AkBVEBfphJnQaC6EQN" class="gb-info">
+      <div data-page-node-id="qN5OiofHFN9dJlCeWxMIR4" class="cat"><!--pnid:ADYT3CydaHhemmtpIYyhId-->SIDE PROJECT · 另一支笔</div>
+      <h3 data-page-node-id="h9adu8S9CDTIYMOnYPXH3X"><!--pnid:8hHLB9lo8DhyJEezITbvlL-->《太空冒险》像素 RPG</h3>
+      <p data-page-node-id="IwfSFOv4NytbW9XBPELsoP"><!--pnid:iniV1tYlJSXp4P60PJQYl7-->用 RPG Maker MV 从零搭建的太空题材角色扮演游戏：自定义剧情、地图事件与战斗系统，从世界观到关卡全部亲手完成——规划之外，用像素探索叙事的另一种可能。</p>
+      <div data-page-node-id="NgnyrhDMccuIH0BQyRl52u" class="gb-tags"><span data-page-node-id="5JKAtZxQeuu1uEBKmoSGYQ"><!--pnid:B8ilzwXF2BjrnRpinWx4E4-->RPG Maker MV</span><span data-page-node-id="RtPv2sOnbhSrPMwRZfhjZG"><!--pnid:damrGaxVuwXEb7WwXlR528-->关卡设计</span><span data-page-node-id="0FiUg0vE6YZ0hVC31NBWyw"><!--pnid:vwDR7ldpF6HqAStmQswF5M-->剧情叙事</span><span data-page-node-id="i3CfhQBfAdOsfrNRNHlbo9"><!--pnid:N8j6NGVpxuOENmcpBQSoFd-->像素美术</span></div>
+    </div>
+  </div>
+</section>
+
+<!--pnid:0Kwam8NxUopNyFN9BVwW9L--><!-- ================= WORKS ================= -->
+<section data-page-node-id="SibnfRgWyWwx2kWyqrePKt" id="works">
+  <div data-page-node-id="l65BiZPRB9Dt0ili2vOGiM" class="sec-head rv">
+    <div data-page-node-id="fa2FK2LgKriPkJ6wwYYAAM" class="sec-no"><!--pnid:yFzI27ZK8dW94fPOtSl2ty-->SHEET 03 — 作品库 ARCHIVE</div>
+    <h2 data-page-node-id="idHthHlrrazmdZ2PLgXuuP"><!--pnid:ZyE4WLAJSeYKo4stJHmGPt-->全部作品档案</h2>
+    <p data-page-node-id="M7itS56FFjdJJLPd7cXpEM" class="sub"><!--pnid:cwZOJnCk2Kira3zZdH2pkk-->按类别归档的完整作品集：点击任意图纸可放大查看。工程文件以「图签卡」形式收录。</p>
+  </div>
+
+  <div data-page-node-id="3pYBirgt4OXuKGuQxzv1tP" class="filters rv" id="filters">
+    <button data-page-node-id="4IdwSApJkfR39cSAFmK4A2" class="on" data-f="all"><!--pnid:psrd1uuDA4EKs0SCS7tZwy-->全部</button>
+    <button data-page-node-id="XBKgbfvZ6NSoWqsIP6ObdH" data-f="plan"><!--pnid:dm3PY1bKHtaVOQX7fSlFHL-->规划设计</button>
+    <button data-page-node-id="vmFDmnNp7Gj7Nnz3Sm1Eq2" data-f="survey"><!--pnid:Xg6IWBmBev1ALJ4kQHi9QZ-->调研分析</button>
+    <button data-page-node-id="UMiT7KfQRtAxO98d7x5Wg2" data-f="renew"><!--pnid:GZSnjShx8rSVK98tIVIqSI-->改造方案</button>
+    <button data-page-node-id="4JJzdjg1KZ7rbrBLRnBSeL" data-f="cad"><!--pnid:H5ByOjx47GNyiU0Jn8TkJy-->CAD 与工程</button>
+  </div>
+
+  <div data-page-node-id="VT0M4w2zycum4HFO9zVN0C" class="masonry" id="masonry">
+    <!--pnid:xWRhamYvqyXtzuPLBc4Nvq--><!-- 规划设计 -->
+    <figure data-page-node-id="Vy3t0EOvXGnymR4tDBR96G" class="witem rv" data-cap="黄昏鸟瞰效果图 · 清凉城市居住区" data-cat="plan" data-img="assets/img/jl-01.jpg"><span data-page-node-id="h6GcfVMcpB8XP03qrk6oCP" class="cat-corner"><!--pnid:QIFRG1OaYQojHIsbLDCv5j-->规划设计</span><img data-page-node-id="mlEkX0NPv4XDpEGJKTBXF4" alt="黄昏鸟瞰效果图" loading="lazy" src="assets/img/jl-01.jpg"><figcaption data-page-node-id="Su76ZAB9R55RrZT8hmKXke" class="cap"><b data-page-node-id="YfHyiVSWRDyChWp9ydZglM"><!--pnid:NsdSiUXmM9ZG8elyhUtLUd-->黄昏鸟瞰效果图</b><span data-page-node-id="zgZtxfnkQyQ56eveea6N4x"><!--pnid:nTyCDq3ErCU0ZuAcrwHTNI-->FIG.JL-01 · 清凉城市居住区</span></figcaption></figure>
+    <figure data-page-node-id="ADldasUdBfmGOUzy55jPwS" class="witem rv" data-cap="规划总平面图 · 清凉城市居住区" data-cat="plan" data-img="assets/img/jl-04.jpg"><span data-page-node-id="IZ1gheAfJM1bXgRPX1SabK" class="cat-corner"><!--pnid:hdD4Jaot7sMbP8RmgSSKeC-->规划设计</span><img data-page-node-id="3rOpvtB9OyyKvpy0VSwd8Y" alt="规划总平面图" loading="lazy" src="assets/img/jl-04.jpg"><figcaption data-page-node-id="Rhr3LHS6EoD9o1nAGEYGyR" class="cap"><b data-page-node-id="r2uCbCqrpOioUqVrh3Al97"><!--pnid:QGeC5bWBpr4y2MFBS51SUh-->规划总平面图</b><span data-page-node-id="o1OH35QEveKNt9ATyGg6HL"><!--pnid:J6ifxrBA7hl0dSBZebyInV-->FIG.JL-04 · MASTER PLAN</span></figcaption></figure>
+    <figure data-page-node-id="8akZhIFQxrbulodeL8EkoZ" class="witem rv" data-cap="功能分区规划图" data-cat="plan" data-img="assets/img/jl-03.jpg"><span data-page-node-id="1PJsR1o26E5PE85cn6HwCD" class="cat-corner"><!--pnid:Mp9eTmT8wqaKl43ByWXsir-->规划设计</span><img data-page-node-id="ysAKdBP9My8bJ0ih2okqxp" alt="功能分区规划图" loading="lazy" src="assets/img/jl-03.jpg"><figcaption data-page-node-id="WaTgoAk0MU9fX8tpl4lI1X" class="cap"><b data-page-node-id="fQvWlBpNeYNj68uPJwdG6f"><!--pnid:RRKYbex5FuYWjsyL3cwc8m-->功能分区规划图</b><span data-page-node-id="h0MQZzpKdUstU3YvAuDU4T"><!--pnid:kPUpVIV9NRdSgDj9xpHjhT-->FIG.JL-03 · ZONING</span></figcaption></figure>
+    <figure data-page-node-id="iRXMNFWTlEPbQ4YCOkABZw" class="witem rv" data-cap="建筑体量白模 · SketchUp" data-cat="plan" data-img="assets/img/jl-02.jpg"><span data-page-node-id="EiYootAL2PtRQAOc2vCFJl" class="cat-corner"><!--pnid:131Vhv6xEOvfrSGu8g3sHd-->规划设计</span><img data-page-node-id="cFhspIWpg7jIYyKYjHEUts" alt="建筑体量白模" loading="lazy" src="assets/img/jl-02.jpg"><figcaption data-page-node-id="PwtOLrEUNriLNQhQ09HOCu" class="cap"><b data-page-node-id="AHPRy0Kqh0XomROrpUHZyY"><!--pnid:ydIBp1zZi0bz5A16RVMvZ8-->建筑体量白模</b><span data-page-node-id="BrLcj1BClM9YS28LsFDfrz"><!--pnid:j1plRwCJkUxEsRwpjjf9xy-->FIG.JL-02 · SKETCHUP</span></figcaption></figure>
+    <figure data-page-node-id="p6ZILHLkwEYY9wG4FLeurF" class="witem rv" data-cap="高层区设计分析" data-cat="plan" data-img="assets/img/jl-05.jpg"><span data-page-node-id="UhbYfZQgHyxBlVfz6qIJoG" class="cat-corner"><!--pnid:SUhqG24uUHYJZCE2V2bUBK-->规划设计</span><img data-page-node-id="AIizzk5qGC7WGVxXgQajRA" alt="高层区设计分析" loading="lazy" src="assets/img/jl-05.jpg"><figcaption data-page-node-id="N9USz7bFT2EW6vvPBQdlOq" class="cap"><b data-page-node-id="BqHefb50QH9gbFtlA88rOD"><!--pnid:Ucc3s4uNq3byQ1uXo51eJA-->高层区设计分析</b><span data-page-node-id="2pcvqrxNqk4XmxF5fRrhrn"><!--pnid:nsZ9LisADKEOpRoUJgK80x-->FIG.JL-05 · ANALYSIS</span></figcaption></figure>
+    <figure data-page-node-id="TRHbYt8PW9H3B8KDHzWId2" class="witem rv" data-cap="宅间庭院 · 节点效果" data-cat="plan" data-img="assets/img/jl-06.jpg"><span data-page-node-id="9pDJWVklNWVA6SFVTIy2Bj" class="cat-corner"><!--pnid:5nPdaXZJyFxVONwPssloU5-->规划设计</span><img data-page-node-id="UHPQ5Sr1FpSNyis0grtpfo" alt="宅间庭院节点" loading="lazy" src="assets/img/jl-06.jpg"><figcaption data-page-node-id="VArmy1ID7Ds3UUDJVq2CCe" class="cap"><b data-page-node-id="TrWrRPIoEn3EHad4F8KIfL"><!--pnid:XTIsVGTGqEl7yHbvtJmUco-->宅间庭院节点</b><span data-page-node-id="EVcHqc7mdUw7aOAbG12t89"><!--pnid:nR9PrWDzHNwmHG1sMdFHNn-->FIG.JL-06 · COURTYARD</span></figcaption></figure>
+    <figure data-page-node-id="6y16sfJR4urc1nwfsnpJAA" class="witem rv" data-cap="核心景观环形步道" data-cat="plan" data-img="assets/img/jl-07.jpg"><span data-page-node-id="nr1WX812e5KFdlV73VHsFO" class="cat-corner"><!--pnid:caRBPnN5IodzXtQENOcgZF-->规划设计</span><img data-page-node-id="QBATDYeToeAMas9rcCBXWZ" alt="核心景观" loading="lazy" src="assets/img/jl-07.jpg"><figcaption data-page-node-id="YIJfY9yURZaq5WlewWptpr" class="cap"><b data-page-node-id="2lfrSeSwW7pgYkxOjefMqc"><!--pnid:bYhYrG10ihRVpBohqCJfgQ-->核心景观环形步道</b><span data-page-node-id="RZuf6sdCKKGkjIZTnvNU62"><!--pnid:oRu3KeFRISkySEoOL1Q3Ib-->FIG.JL-07 · LANDSCAPE</span></figcaption></figure>
+    <figure data-page-node-id="U1ZcxKz3HeYCLyfEqjgPkI" class="witem rv" data-cap="美兰区位分析图" data-cat="plan" data-img="assets/img/jl-08.jpg"><span data-page-node-id="IQ5A1qRCq82oAJCvHzS0co" class="cat-corner"><!--pnid:LBiQNZZj846cKREjIz5RbB-->规划设计</span><img data-page-node-id="XiUr9fI8CKWUr3jd4BbZTx" alt="美兰区位分析" loading="lazy" src="assets/img/jl-08.jpg"><figcaption data-page-node-id="ln314AmQT5K4JXPQCwDs2e" class="cap"><b data-page-node-id="p6zafHo8z9b8AsQGXUnjZs"><!--pnid:I3UbBqWZxZkM7TeB7pnYwO-->美兰区位分析图</b><span data-page-node-id="4bRdZddozhkaW0r46AAepF"><!--pnid:dV3QRLb7lhxvoIHyg23aSv-->FIG.JL-08 · LOCATION</span></figcaption></figure>
+    <figure data-page-node-id="hRf0ddG15SnRyGVSD3J4c0" class="witem rv" data-cap="清凉城市居住区 · A3 排版" data-cat="plan" data-img="assets/img/work-qingliang-a3.jpg"><span data-page-node-id="MmnlDVqnEsjY4rgMJ4gqqm" class="cat-corner"><!--pnid:GMNXkCLjyXuODmRaJMT8X0-->规划设计</span><img data-page-node-id="p8eLq2oBmjk6ByMhjzZnhv" alt="A3排版" loading="lazy" src="assets/img/work-qingliang-a3.jpg"><figcaption data-page-node-id="XDtuOkjSM1EZS6xSazzWET" class="cap"><b data-page-node-id="0ZO7QQ156OV1KNywb8MbKN"><!--pnid:cFqA5bE48KCIxbRXKer3jZ-->A3 成图排版</b><span data-page-node-id="1UlqziNMjO0ricafnVhUwp"><!--pnid:65z7lGRTwfT93sGvOAxqiE-->FIG.JL-09 · A3 SHEET</span></figcaption></figure>
+
+    <!--pnid:Hp7omEHtZRFxdSJZzaWHuv--><!-- 调研分析 -->
+    <figure data-page-node-id="K8WNe8SivvuUro6FLEfZej" class="witem rv" data-cap="骑楼街巷现状 · 实地照片" data-cat="survey" data-img="assets/img/ql-01.jpg"><span data-page-node-id="zk1tErPhiwzGBYZfQcFybP" class="cat-corner"><!--pnid:FadLmzwDh3OCmXIu3oqVWC-->调研分析</span><img data-page-node-id="HGyXHtxJhkkXjtZ7CQT6De" alt="骑楼街巷现状" loading="lazy" src="assets/img/ql-01.jpg"><figcaption data-page-node-id="GXPDq4i1st8dwhBa1Oq7o2" class="cap"><b data-page-node-id="koPSMQf6xXvAF0Hl99w51O"><!--pnid:Kl6Z6qAMVJrKqM01Zr7PPl-->骑楼街巷现状</b><span data-page-node-id="Typczw9qRIu7AgED4HVnj2"><!--pnid:2GsAxuyw0b0N1FBb07w4O3-->FIG.QL-01 · FIELD PHOTO</span></figcaption></figure>
+    <figure data-page-node-id="3bVVFi2m1zD01BT0MEyVa8" class="witem rv" data-cap="骑楼功能分区现状总结" data-cat="survey" data-img="assets/img/ql-04.jpg"><span data-page-node-id="gfeO0fZFPYnztWabBff3Pr" class="cat-corner"><!--pnid:93ePqHVwZZAhQXOeKXU5JF-->调研分析</span><img data-page-node-id="6aSt8opme3sZqxsEDQBlU9" alt="功能分区现状" loading="lazy" src="assets/img/ql-04.jpg"><figcaption data-page-node-id="osQ7s4jG3d4ye7vujwjpNI" class="cap"><b data-page-node-id="FbUXjPaXwlIwUm59fJDcdC"><!--pnid:mt0eYRBQUDBlr9ztod8cwH-->骑楼功能分区现状总结</b><span data-page-node-id="wzjIkzFVN1NwYXLxdmachS"><!--pnid:Z2KKHVYFVIrqfaCQxEj39K-->FIG.QL-04 · ZONING SURVEY</span></figcaption></figure>
+    <figure data-page-node-id="wl6yi5Uth0EIztNsUMcvQj" class="witem rv" data-cap="海口钟楼 · 地标记录" data-cat="survey" data-img="assets/img/ql-02.jpg"><span data-page-node-id="zNMnDTbnZzPakYY0Fpc41l" class="cat-corner"><!--pnid:kx1oLctJVbosat4DQmnEhq-->调研分析</span><img data-page-node-id="n3aTbjRUV8audo4qHbkyPz" alt="海口钟楼" loading="lazy" src="assets/img/ql-02.jpg"><figcaption data-page-node-id="JkKY0mzaU8JHgJ2SpuvwH5" class="cap"><b data-page-node-id="2HJQkcVJBHO5a8Ly9jzv2T"><!--pnid:YdU01umEGPHG51my79Jljd-->海口钟楼 · 地标记录</b><span data-page-node-id="Mg8tyPXUfphGh4lTVnUd33"><!--pnid:ImCqGx6bCkqWwdOUYScrUp-->FIG.QL-02 · LANDMARK</span></figcaption></figure>
+    <figure data-page-node-id="QDxoB8RHfPNH10nLIgL81z" class="witem rv" data-cap="步行街人流现状" data-cat="survey" data-img="assets/img/ql-03.jpg"><span data-page-node-id="ATSsNkrkcULyLIGb9iMiIY" class="cat-corner"><!--pnid:OYj2yYJMGCUYFd4Zadt576-->调研分析</span><img data-page-node-id="MPNwy33MDF3e6akEPlhkyX" alt="步行街现状" loading="lazy" src="assets/img/ql-03.jpg"><figcaption data-page-node-id="mQI7KqVgGnAYVYJDfQv04N" class="cap"><b data-page-node-id="dwnVXVkRXfDe1dbhPknAmC"><!--pnid:jK77VuDq0qHAa1LCgxXyoU-->步行街人流现状</b><span data-page-node-id="q5ZvxQsGLYgMiT4yfknpNM"><!--pnid:7QIsTKPeGXBtdvJt5pB9en-->FIG.QL-03 · STREET</span></figcaption></figure>
+    <figure data-page-node-id="3noduF1gSnmxQEUSxfEY3W" class="witem rv" data-cap="建筑功能分布图" data-cat="survey" data-img="assets/img/ql-05.jpg"><span data-page-node-id="lDG1s3B03yHSG45UBI3PZO" class="cat-corner"><!--pnid:XUFGVulloFTTx3s8VuZy1j-->调研分析</span><img data-page-node-id="xswQ7eRaOOovsEB45iScQR" alt="建筑功能分布" loading="lazy" src="assets/img/ql-05.jpg"><figcaption data-page-node-id="hk6v51Zs0SjkqWKG5RkNBh" class="cap"><b data-page-node-id="NuDH8a1m18zg7guWC0KM3r"><!--pnid:2tViBNTyIhSVfgfBwueikd-->建筑功能分布图</b><span data-page-node-id="sPl78xtOqJc4EHRGkV3B7N"><!--pnid:fqPRM9FEWJi8acLBR6wmJ4-->FIG.QL-05 · FUNCTION MAP</span></figcaption></figure>
+    <figure data-page-node-id="hoRKIJcJZqxYUGDHkRk9CP" class="witem rv" data-cap="骑楼建筑立面记录" data-cat="survey" data-img="assets/img/ql-06.jpg"><span data-page-node-id="2nCLuiMmzqzAJmu1OZh9XD" class="cat-corner"><!--pnid:j2efoGLpK5n9e8My430V6y-->调研分析</span><img data-page-node-id="2SxI6GZCXKhS9gFvrV2B40" alt="骑楼立面" loading="lazy" src="assets/img/ql-06.jpg"><figcaption data-page-node-id="lKMbm4o6Pxw0F9ejNxvYKJ" class="cap"><b data-page-node-id="axAWJJN3ua58I2kQeE3B4s"><!--pnid:8zsXzCfrxvJaUk1SM7cym3-->骑楼建筑立面记录</b><span data-page-node-id="zZIyXju5zRiTIpxGlW8bwf"><!--pnid:MeSvDGb2Zq6dtFVK0wkCBj-->FIG.QL-06 · FACADE</span></figcaption></figure>
+    <figure data-page-node-id="2WqViR8AbpfzDRtYfGMTJZ" class="witem rv" data-cap="片区区位分析图" data-cat="survey" data-img="assets/img/ql-08.jpg"><span data-page-node-id="TXkY296tIXwR7eQqYtUjol" class="cat-corner"><!--pnid:CVohQOAwUj4dUT8pc2fUpE-->调研分析</span><img data-page-node-id="nVXXCgPqUqnXGHuxkAq44I" alt="片区区位" loading="lazy" src="assets/img/ql-08.jpg"><figcaption data-page-node-id="FLJ37Uf0ol7bb63qnmzELr" class="cap"><b data-page-node-id="Bi4PT0IvYTuj8tPC7VhSgo"><!--pnid:aN1LCaKiRsQgvwfGkfPac9-->片区区位分析图</b><span data-page-node-id="tqfHEPSNIsSxupUSIOFHqn"><!--pnid:5breQYalSlPeOZdB5UQpCX-->FIG.QL-08 · LOCATION</span></figcaption></figure>
+    <figure data-page-node-id="cLnIosOtH5wOlfZf9aIZ2s" class="witem rv" data-cap="校园内涝点 · 实地走访" data-cat="survey" data-img="assets/img/xn-01.jpg"><span data-page-node-id="xtCRFdOiHNrgUwHTiCWict" class="cat-corner"><!--pnid:x2Ep1jIqHpj6bQIYnnTEdJ-->调研分析</span><img data-page-node-id="yxovMwdNYJK91YzaLgKIX7" alt="校园内涝点" loading="lazy" src="assets/img/xn-01.jpg"><figcaption data-page-node-id="bdZq9W0kCtj4LyIfoDzRQA" class="cap"><b data-page-node-id="0nLhBynrwuimICOLcHPPiu"><!--pnid:WJprm8mTAk8t4kfSCylHqj-->校园内涝点调研 ①</b><span data-page-node-id="AR5Crl0gpUfSh2jPF7ghs5"><!--pnid:f0Fu8kvwLT1ve6YSBo7Noi-->FIG.XN-01 · FIELD</span></figcaption></figure>
+    <figure data-page-node-id="yvgQkUm7LfMmbGX9kVQTe5" class="witem rv" data-cap="内涝点排水现状记录" data-cat="survey" data-img="assets/img/xn-02.jpg"><span data-page-node-id="3xAmT5ekmaxZeTCTJneSDc" class="cat-corner"><!--pnid:WbI4CQeRxAWsqaVceNNp5Q-->调研分析</span><img data-page-node-id="wLFTJ8ZBIaW3Sbc4LB7bh1" alt="内涝点排水现状" loading="lazy" src="assets/img/xn-02.jpg"><figcaption data-page-node-id="u7x3R8q56vhLNSywOJXZs0" class="cap"><b data-page-node-id="XHoQnrv5BDU817Vx2bIYXq"><!--pnid:Kp107qpkq6cufFyyIiKXko-->校园内涝点调研 ②</b><span data-page-node-id="3JZgtz3tdGsM36sHR3sMGC"><!--pnid:d36Aketn9OjXC5txeaA39T-->FIG.XN-02 · DRAINAGE</span></figcaption></figure>
+    <figure data-page-node-id="DpjMLQrvIXzsamoePEOveU" class="witem rv" data-cap="管线综合体检 · 现场记录" data-cat="survey" data-img="assets/img/xn-03.jpg"><span data-page-node-id="SpEb182ZZacgopcWyJ6QeZ" class="cat-corner"><!--pnid:YnlMNxBIqHjnHA0PgALuBi-->调研分析</span><img data-page-node-id="f2odHWZycBZRoTi6rR8KIu" alt="管线体检现场" loading="lazy" src="assets/img/xn-03.jpg"><figcaption data-page-node-id="1cFw49XMxywFgJS2kZGdMS" class="cap"><b data-page-node-id="hgFzLKXgrYQ2CgP2cMAECv"><!--pnid:oih06G55d4Ua13xEEXSCyg-->管线综合体检记录</b><span data-page-node-id="Hc1i7ZcEvhqr78CMZxJ14J"><!--pnid:NUlLJ1Bu731RBpaW91qQYm-->FIG.XN-03 · PIPELINE</span></figcaption></figure>
+    <figure data-page-node-id="Xhin3qnOBAFF0mM357BRee" class="witem rv" data-cap="道路现状对比影像" data-cat="survey" data-img="assets/img/xn-04.jpg"><span data-page-node-id="rY6cW33ArAkB1XyK6RUof4" class="cat-corner"><!--pnid:bhTUiAJWJaffLsl7O9SWVe-->调研分析</span><img data-page-node-id="ax4yH56LQx1ZPiD28j6Ldz" alt="道路现状对比" loading="lazy" src="assets/img/xn-04.jpg"><figcaption data-page-node-id="DK4oaSnWORmcdk3FTcgeOg" class="cap"><b data-page-node-id="CFOUiYhtoYQzjdnj8rwfaV"><!--pnid:LRFSZvXsUBx6V8mhJcdruv-->道路现状对比影像</b><span data-page-node-id="1AHkQxTlkUIII3mhvfVk4j"><!--pnid:m36deNHj5vQmxZ8OHepfGC-->FIG.XN-04 · COMPARE</span></figcaption></figure>
+
+    <!--pnid:KdyiPmcpdklv5pppE8NPUX--><!-- 改造方案 -->
+    <figure data-page-node-id="dFDvWufWBlbWRrzuX1TAIs" class="witem rv" data-cap="中心广场改造效果图" data-cat="renew" data-img="assets/img/qp-03.jpg"><span data-page-node-id="zSOVv6H0qE8UxQC0sH6KA6" class="cat-corner"><!--pnid:7ONDXmFcWX2WpJRf21Nr4B-->改造方案</span><img data-page-node-id="WO5GyLtUmbHvLI99Tjv2BV" alt="中心广场效果图" loading="lazy" src="assets/img/qp-03.jpg"><figcaption data-page-node-id="j91ay0nUfImxjNXYjRQomU" class="cap"><b data-page-node-id="Od5ZTwmf1J83xTtUkRsCOu"><!--pnid:DuDFer0kz1fRBCsVA6XNK8-->中心广场改造效果图</b><span data-page-node-id="F63gkSq0JoEvRTeG2XGEbh"><!--pnid:Pf7QGae2zrGGbcxacF5gMY-->FIG.QP-03 · PLAZA</span></figcaption></figure>
+    <figure data-page-node-id="xufXQYAGfE9YzddyftU2RG" class="witem rv" data-cap="街巷改造 · 整体航拍" data-cat="renew" data-img="assets/img/qp-07.jpg"><span data-page-node-id="iaYYqEj6uao5pZxtqdP6KV" class="cat-corner"><!--pnid:vBx9pTswAQrV3CxidH4pvF-->改造方案</span><img data-page-node-id="P9F4AWg0NX3sTUQyp6JXOt" alt="街巷改造航拍" loading="lazy" src="assets/img/qp-07.jpg"><figcaption data-page-node-id="j6MLbl5XbGSNT9dfqynn6q" class="cap"><b data-page-node-id="GG7A9UrVMcr7REeKMUezvb"><!--pnid:mDB8CgDVqp4ltV85xc7Alx-->街巷改造整体航拍</b><span data-page-node-id="OwILT4flqj8tvzjJJeLyrz"><!--pnid:Rn5xcTnJKektfl03bZEyWT-->FIG.QP-07 · AERIAL</span></figcaption></figure>
+    <figure data-page-node-id="iLQabshmeIbRTQwhpCTHBN" class="witem rv" data-cap="片区更新方案平面" data-cat="renew" data-img="assets/img/qp-02.jpg"><span data-page-node-id="JSdNDo0OzarJzfFaNJH4Gq" class="cat-corner"><!--pnid:SXRDpv1i9mHClOgQgsRkXt-->改造方案</span><img data-page-node-id="dkTiIx9CBH8AphHL6hlBeg" alt="更新方案平面" loading="lazy" src="assets/img/qp-02.jpg"><figcaption data-page-node-id="BvG0f6rI2p9kvz8Tbvm68O" class="cap"><b data-page-node-id="ETSBdJDzkCnwA5UMyEohbN"><!--pnid:acu8bypeFgGZNSGvTi42DR-->片区更新方案平面</b><span data-page-node-id="yvIYqKfDRtfwqGrSfSXJEF"><!--pnid:Wd4VnLJlqPhMdbAQnVInan-->FIG.QP-02 · PLAN</span></figcaption></figure>
+    <figure data-page-node-id="WnMUANRJM5etpeJ41Ni9zu" class="witem rv" data-cap="片区现状白模航拍" data-cat="renew" data-img="assets/img/qp-01.jpg"><span data-page-node-id="x893TdGkEMwriunsELUPYu" class="cat-corner"><!--pnid:eDxeSyJ6XnSA25x4Jv0Pwb-->改造方案</span><img data-page-node-id="RkCPqEotabBnfGUV4u5mSO" alt="片区白模航拍" loading="lazy" src="assets/img/qp-01.jpg"><figcaption data-page-node-id="LUxzEzwhthvNyg1gq92BdQ" class="cap"><b data-page-node-id="fFKIw0TfC8qO2UzCiZorK6"><!--pnid:Oz1Xd1nLVpIyoTSszjnhO5-->片区现状白模航拍</b><span data-page-node-id="NyoDVWqnTc46hSOsWIZclV"><!--pnid:od8YyQct4V33LxRLojSLnA-->FIG.QP-01 · MASSING</span></figcaption></figure>
+    <figure data-page-node-id="5uT5bl1iCvaoY3fme7Z19d" class="witem rv" data-cap="巷口休息区改造分析" data-cat="renew" data-img="assets/img/qp-04.jpg"><span data-page-node-id="y90sCOj8gMMsQ0m0fWKU5M" class="cat-corner"><!--pnid:hLIqk7yhPNa68F1KcYP6hs-->改造方案</span><img data-page-node-id="NXbw5goowRCi8Oql65AxCu" alt="巷口休息区分析" loading="lazy" src="assets/img/qp-04.jpg"><figcaption data-page-node-id="D2Nf0STE2QFHBKYKrJqLLF" class="cap"><b data-page-node-id="m1A49xCmmD8UtwTsHSyGz2"><!--pnid:ZbwErJT8qWMPEktlWZpxpg-->巷口休息区改造分析</b><span data-page-node-id="fEWnAmls9Uo5CQgtDo5tUQ"><!--pnid:wiXN4lZsF7oa92t4uKQdqi-->FIG.QP-04 · NODE</span></figcaption></figure>
+    <figure data-page-node-id="S87FYylS07ZJjSA2K0pnq2" class="witem rv" data-cap="历史博物馆骑楼改造分析" data-cat="renew" data-img="assets/img/qp-05.jpg"><span data-page-node-id="TSxyDLZmL3kB3JbzNaujwp" class="cat-corner"><!--pnid:0pi4rlJXDACdYIgspmF7gt-->改造方案</span><img data-page-node-id="DZxmKtuTWnKN6bVDlQzsWj" alt="博物馆骑楼改造分析" loading="lazy" src="assets/img/qp-05.jpg"><figcaption data-page-node-id="BlsZ9GdYV9if5O254q3MMU" class="cap"><b data-page-node-id="uEuo4ApBlbzXsvmEhSHBD9"><!--pnid:OhB83lTxl0YlIaCjouWa1b-->历史博物馆骑楼改造分析</b><span data-page-node-id="nj833DVLH63W6WqOIfRkQA"><!--pnid:93AePXwI4ilyJ6CgkrrAZd-->FIG.QP-05 · MUSEUM</span></figcaption></figure>
+    <figure data-page-node-id="wCznkehK50LcFPCKcXFNfu" class="witem rv" data-cap="口袋公园功能分析" data-cat="renew" data-img="assets/img/qp-06.jpg"><span data-page-node-id="hid2coHB1cmnjkIH9hGJgc" class="cat-corner"><!--pnid:M4ItaLRwxDrB7KVyf2Sh6a-->改造方案</span><img data-page-node-id="M2c4ZAItveK4VqjRDItl3X" alt="口袋公园分析" loading="lazy" src="assets/img/qp-06.jpg"><figcaption data-page-node-id="UMqz3pE3sbpWXGkFljndcp" class="cap"><b data-page-node-id="BsgOycRSgdGPo9s2u9zsas"><!--pnid:z715cY5m65BcC7y823kirY-->口袋公园功能分析</b><span data-page-node-id="AD1LBT7A3cL5G8k39ZLyJ2"><!--pnid:NSMHmcJVImrGJhIopHOneR-->FIG.QP-06 · POCKET PARK</span></figcaption></figure>
+    <figure data-page-node-id="1TRCAvMtmq8TJhIXqmTNRW" class="witem rv" data-cap="节点详图 · 设计表达" data-cat="renew" data-img="assets/img/qp-08.jpg"><span data-page-node-id="vtGNEWv9y6tbPLje5Ebksq" class="cat-corner"><!--pnid:3IWmXzTVNwqX149spJNSja-->改造方案</span><img data-page-node-id="GCrOTTE8Q3e90r5kMxdQHk" alt="节点详图" loading="lazy" src="assets/img/qp-08.jpg"><figcaption data-page-node-id="dCdMz0bY5R5PH7XM5UXI51" class="cap"><b data-page-node-id="GV5LVxM5jdaiqNGKkhqv2O"><!--pnid:FyEku08tmiTRwUes8t6ogl-->节点详图 · 设计表达</b><span data-page-node-id="3q4rvIi4GoyocwStSMXPxt"><!--pnid:QfZceJZ6z79VVmQgE78G1D-->FIG.QP-08 · DETAILS</span></figcaption></figure>
+
+    <!--pnid:zx7At3z7NJS2IUV0LMR9VN--><!-- 游戏与像素 -->
+    <figure data-page-node-id="54JGBDY4um1NAAst1j7nJi" class="witem rv" data-cap="《太空冒险》 · 深空场景" data-cat="game" data-img="assets/img/game-space.jpg"><span data-page-node-id="L4TGvbsRiXubY1M7ruauhJ" class="cat-corner"><!--pnid:NmcOMeby9y1q0bzrIhcwxx-->游戏与像素</span><img data-page-node-id="JM6Ql7mEEyARoV66HHGKJ3" alt="太空冒险场景" loading="lazy" src="assets/img/game-space.jpg"><figcaption data-page-node-id="45wXaqdApZkBcNGRrM762Z" class="cap"><b data-page-node-id="ji9Wenixia4A9yhUoxUHJ6"><!--pnid:C7FiaGxChWYmJyzCHgjpCZ-->《太空冒险》深空场景</b><span data-page-node-id="nTfWYtP7FPuupPY4f4fsr9"><!--pnid:VcFpiR20KyScB4P82pHqmn-->FIG.GM-01 · RPG MAKER MV</span></figcaption></figure>
+
+    <!--pnid:NRC7XGBt8Y09yRlKWa21TY--><!-- CAD 文本卡 -->
+    <figure data-page-node-id="iU30jp9RDQjH8qzpLtE8qG" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="heawsVUXy25XJhFhj0OM3f" class="cad-top"><span data-page-node-id="0tCeqvlfuMHiIAdYUBDsVT" class="icon"><!--pnid:97ekcekoE4RH0FDZzUWRV5-->DWG</span><span data-page-node-id="LZHaWMrzIQQoaDgoVGRa1t" class="ext"><!--pnid:L4hnbnTqzb0arbo1UywZNT-->.dwg</span></div>
+      <figcaption data-page-node-id="Y5xbg6QxbMucpesentTt0B" class="cap"><b data-page-node-id="e0qoHm9oG7m3oF2jFWtslZ"><!--pnid:i1MN2cCcKW0vHmXUEgvkk3-->基础工程图 Drawing 1 / 2</b><span data-page-node-id="zEriuNWSM783IjT2EMW2pj"><!--pnid:ARRJj7N8jNyUf4szo5WhG6-->AutoCAD · 2 张</span></figcaption>
+    </figure>
+    <figure data-page-node-id="ZIThbrf72YKnNlWECDXM4W" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="XzEgXzFMmrY7FNfmagWAyw" class="cad-top"><span data-page-node-id="NkELoCxAx3mEO8lslJxtNL" class="icon"><!--pnid:Vi7R8434ZJ5Ur5he2W6pHW-->总图</span><span data-page-node-id="uCbWrkLfWjeUQ9k2cLeK6R" class="ext"><!--pnid:cZgdKNMR6nNTrjOxvI797l-->.dwg</span></div>
+      <figcaption data-page-node-id="wW0TFZGSbi1qyXT62Bk9Gi" class="cap"><b data-page-node-id="w9RAfiM5dsidn4lSHBQQyv"><!--pnid:6G63NB34Dv80keqYGPPvwm-->海口经济学院总平面图</b><span data-page-node-id="qcCZDWaM7lPOTPyDJWWgkZ"><!--pnid:TYobRyEJ8udfaQ242wFwqn-->AutoCAD · 校园测绘</span></figcaption>
+    </figure>
+    <figure data-page-node-id="M8TY8ThPt7h1RL9cpfJqgQ" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="WmgwFUWcBoM5q0OU5nrbJo" class="cad-top"><span data-page-node-id="E9EJGhP7evI9ZPV5l88Id6" class="icon"><!--pnid:qZqww20i7nfREV3gE5UMKa-->骑楼</span><span data-page-node-id="chES7vXvNNLdYlf0F52EzV" class="ext"><!--pnid:a2RRWYp5fvLYXh83joflXF-->.dwg</span></div>
+      <figcaption data-page-node-id="771H2XjmgMpahDX633aNDJ" class="cap"><b data-page-node-id="oEV7alPcylEh6sD85RTMlw"><!--pnid:Mg6wHu3bnwnSJH54H7DPnt-->骑楼老街地块 CAD 图</b><span data-page-node-id="P9WeoEp87Zd19eVSKs2UVu"><!--pnid:vs77VFuEREMXVz4GQPAsLS-->AutoCAD · 调研底图</span></figcaption>
+    </figure>
+    <figure data-page-node-id="9605yM9FtXzwrSCjV93rm4" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="rVRDXcDCvGiYmUKadb6rxu" class="cad-top"><span data-page-node-id="Q6k5qkeaUuI5H648Y7LON7" class="icon"><!--pnid:aN5rlaUE6e3cIjNNjvwwjE-->SKP</span><span data-page-node-id="Zvu6wcFAQ5kESxDa31dWxj" class="ext"><!--pnid:W7xNHe7hAxzMCc3EBifbTO-->.skp</span></div>
+      <figcaption data-page-node-id="7lZdxi7ZC6kvD4PseRJnP1" class="cap"><b data-page-node-id="jhl3aKs0jZdiKpeYpXEcDv"><!--pnid:4KO0fhZN7RubcOr9h1MuhQ-->SketchUp 建模练习 ×3</b><span data-page-node-id="itEFfvJy9ge78JxPD5tpHf"><!--pnid:mwJakV4tj09v4II9wrkIJp-->材质与体量研究 · .skp/.skb</span></figcaption>
+    </figure>
+    <figure data-page-node-id="piylfuVJW0KRsnwTRZZVC0" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="TB0pqt6FJbLM24RuXviPT9" class="cad-top"><span data-page-node-id="B5Fsc8aLt6N175dgQ6AkTO" class="icon"><!--pnid:JRHugAbbDeHDQdq6CaZRB1-->XMD</span><span data-page-node-id="9026gdebnyPZTqbuObDQ4O" class="ext"><!--pnid:9Zo89Mf2kcRtPy4mgLGn5v-->.xmind</span></div>
+      <figcaption data-page-node-id="ViclgX03XJV1u2qAuqaefo" class="cap"><b data-page-node-id="0VinAT0juNm5JRIUodASbd"><!--pnid:z4mQPA2sZJjQj22afNarhl-->清凉城市设计 · 思维导图</b><span data-page-node-id="IABxKFPiPxNgJSHVoMbzI8"><!--pnid:zpAoCowSnwCmvdbUUBaWZY-->XMind · 前期逻辑梳理</span></figcaption>
+    </figure>
+    <figure data-page-node-id="iRKnGn1uZDkfJDChTrG3fP" class="witem cad-card rv" data-cat="cad">
+      <div data-page-node-id="qMIwWN7lCyvexjon0qC3z4" class="cad-top"><span data-page-node-id="9au2QircaAdAtyrdvooSZ6" class="icon"><!--pnid:DqyisCjj5nEf87zltHyN9J-->MPP</span><span data-page-node-id="nGMt5iRlww3mlLf4Nk2g3v" class="ext"><!--pnid:u4JdQ8Vyj8muixlwV8oM6M-->.mpx</span></div>
+      <figcaption data-page-node-id="qosnODEYS3CsKjY7TsqyKC" class="cap"><b data-page-node-id="qAj1zBvn1tFRXWl4kOXAMj"><!--pnid:HLoYOjAn7YOjMoLptnQLrS-->项目进度计划 ×2</b><span data-page-node-id="Ps64g9N5SkunVAcGh1Bz6I"><!--pnid:XqyiTw84GLo5TUHSIzP14E-->Project · 施工组织安排</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!--pnid:3DXObRRl3Z9WD7nX1hoh4Y--><!-- ================= TIMELINE ================= -->
+<section data-page-node-id="wXKmUgmpnKlLT1iCLkAjta" id="timeline">
+  <div data-page-node-id="DhlZMdU6uNHdCii1zorlnM" class="sec-head rv">
+    <div data-page-node-id="9Wsarks04NIrJxgWSZP6Ih" class="sec-no"><!--pnid:064846drps3dnHm6DHQbOc-->SHEET 04 — 成长轨迹 TIMELINE</div>
+    <h2 data-page-node-id="g3d3CMqVQjfAeIywINCKAP"><!--pnid:zUaWpNtEB1H14FIaYMiLON-->两年，一条向上的线</h2>
+  </div>
+  <div data-page-node-id="94l6Y37vV3mgo0r37TPKUz" class="tl-wrap">
+    <div data-page-node-id="wvEuYh9yIj7fHIwb1GyxpA" class="tl-item rv"><div data-page-node-id="BniMg1AN6HScpsYOQKHjhz" class="t"><!--pnid:VYdOpAICd54SSpCFt8pH4t-->2024.09</div><b data-page-node-id="uEd5ShfKj1hrU8iRYpxYz1"><!--pnid:UK0bOfbf4CeqvQ9LCdQdxy-->入学 · 城乡规划专业</b><p data-page-node-id="4r53X8WneVtz3dypq5OR8p"><!--pnid:WZY9N6T4TwFdAcql16Gqwr-->进入海口经济学院，开始接触制图基础与规划初步。</p></div>
+    <div data-page-node-id="yzh77hKA2bZSi6o14UnTJ1" class="tl-item rv"><div data-page-node-id="7flA7JWGiSdozpErBGDdRR" class="t"><!--pnid:tQygkBK8TQq9338BgfPohc-->2024.12</div><b data-page-node-id="HB6Ef0AopM0AII1z0HdwLh"><!--pnid:MxBnJ9Na1OAF2XHbFG53yN-->首本职业证书落地</b><p data-page-node-id="qNYKk8hM7mQTvZHplCwpvr"><!--pnid:runk9m3uTyWuT0ZLrTRYlg-->通过建筑工程识图职业技能等级考核（初级），同期取得普通话二级乙等（83.1 分）。</p></div>
+    <div data-page-node-id="LfGq6CegAGRLXQPGteMh6o" class="tl-item rv"><div data-page-node-id="63ybCk55Hn96knTzM2ZORq" class="t"><!--pnid:KznXbnc13sFj19wsKIVrrm-->2025.11 — 12</div><b data-page-node-id="zp8STLxNWfpb3s5pK2MiTk"><!--pnid:wfAl6F2oJbKx0sDTTdJvZ6-->SketchUp 深入 + 居住区设计启动</b><p data-page-node-id="vs8HttToP3tm8uPlT2I9OC"><!--pnid:iLOxnXwnJUJb8aMo55hXIu-->完成多个 SU 建模练习，「清凉城市」主题居住区设计进入前期分析与体量推敲。</p></div>
+    <div data-page-node-id="EuZee1b5jYw26CfFiRWwpe" class="tl-item rv"><div data-page-node-id="mckbtXj5kTSZS74EiIqV4a" class="t"><!--pnid:C48dw6SwYabDRJNuYYG0hh-->2026.01</div><b data-page-node-id="mNupt76mGctbt1iu2s81yH"><!--pnid:Pxc47QQ2Z6fjatJ3DO79Cc-->《太空冒险》上线自研</b><p data-page-node-id="8FygkGskMUGR5dpguIDu8m"><!--pnid:VLbahnWxKIeqUja7fe1uQR-->用 RPG Maker MV 完成一款完整的像素 RPG，自定义剧情、地图与战斗。</p></div>
+    <div data-page-node-id="bqMnS3gJ1mEnVS8w7gXorm" class="tl-item rv"><div data-page-node-id="X0NaUqZoQJ0mfwUrIaAYue" class="t"><!--pnid:8QcgTHp4GIF53k9JHSXVZo-->2026.03</div><b data-page-node-id="dq4X7qiUJNA0mqrxIp5ObP"><!--pnid:NPq5lXj58ZiYxL8Mfos9YW-->骑楼老街调研 + 两大设计成图</b><p data-page-node-id="fDIOqwZFljhG5ZzHtoGxSz"><!--pnid:W382ZlpDY1ssC4tiy0vlTH-->完成骑楼老街六维现状调研与更新设计；居住区设计完成 A1/A3 排版与 PSD 规划说明图。</p></div>
+    <div data-page-node-id="wrLA6K0flmTp0tJdQNdQNZ" class="tl-item rv"><div data-page-node-id="ly0uvZ0xthhB0ptsdTDtDP" class="t"><!--pnid:nBeOJ8DWh6jJYXM7uoovbz-->2026.06</div><b data-page-node-id="k9rRQVOgboiMhoELmCxMiK"><!--pnid:wcNcA497IzQoFlW6bzQYYo-->两份实地调研报告</b><p data-page-node-id="sILm5uWLU8XSbGkMbjBh71"><!--pnid:bZZdgPNpOBCBVlNxnWcg3p-->完成校园内涝点调研分析与管线综合体检报告，把课堂延伸到校园与市政一线。</p></div>
+  </div>
+</section>
+
+<!--pnid:PszsuQJAvHzErZ0GC6ff9Y--><!-- ================= CERTS ================= -->
+<section data-page-node-id="vkBH914QueTIFNUGWZY2nj" id="certs">
+  <div data-page-node-id="u1k31fb9I6JyoirsPxWeWH" class="sec-head rv">
+    <div data-page-node-id="KtJtIZbJ2kFXNzrJah5vE3" class="sec-no"><!--pnid:qsLXfXtPoT1zokYhUu4fv8-->SHEET 05 — 技能证书 CERTIFICATES</div>
+    <h2 data-page-node-id="4Bo1d08cGL0fSAqtvMwNFX"><!--pnid:s5JYS8iHAAG39JdWiWcv6d-->纸面上的认可</h2>
+  </div>
+  <div data-page-node-id="NLOkuTUcdzeexRld190BSj" class="cert-grid">
+    <div data-page-node-id="1NTI5phzCfX0RsEbRkphnd" class="cert rv">
+      <div data-page-node-id="eMQupiqqlmKWsmLBDjWb2j" class="seal"><!--pnid:mIotau3PNoxjA8LcadMuxa-->识</div>
+      <b data-page-node-id="ufmxPzIeOC6B444apkXedA"><!--pnid:e6HpD15yEvznUsPc9f2rSm-->建筑工程识图职业技能等级证书（初级）</b>
+      <p data-page-node-id="JPs0Qxr6Jwh28g3wQCVlNN"><!--pnid:HiUVpnpfbCrDIpZMpsmNnW-->教育部 1+X 职业技能等级认证 · 考核合格</p>
+      <div data-page-node-id="3BKR2TPOUIfFvzWmJr9zXT" class="yr"><!--pnid:gaCvvYP942ZQTbivtuCyew-->ISSUED 2024.12</div>
+    </div>
+    <div data-page-node-id="3FeRdI0LtzfXo1H1G49kcN" class="cert rv">
+      <div data-page-node-id="bYrNhxEoYf5l8jEkOAHHeI" class="seal"><!--pnid:JXV4H9jVNwDp0kJLOuDS05-->语</div>
+      <b data-page-node-id="R4RAxRIAioEvxMvqKeTAXc"><!--pnid:49NzBKPwFZm9d8jRjEWe2p-->普通话水平测试 · 二级乙等</b>
+      <p data-page-node-id="pV7NMVkBymcanjoWeAkeo3"><!--pnid:PywzboyYCZn1bHkERyDVy9-->综合得分 83.1 分 · 国家普通话水平测试在线报名系统</p>
+      <div data-page-node-id="0ieM7suUNMOLws8Zl9ODT4" class="yr"><!--pnid:CvYpwQqTVmCjfHwz81qbCS-->ISSUED 2024.12</div>
+    </div>
+    <div data-page-node-id="wfdu2XqLtzWwAd3cia5pfC" class="cert rv">
+      <div data-page-node-id="nW7x5eDp6ut8siWt4tj4SG" class="seal"><!--pnid:dC4CnxOtOEP92s3fBnkh5B-->驾</div>
+      <b data-page-node-id="Mze4k5q3JRd0Uqc8Q1NHUv"><!--pnid:As0LHFi5G7fOXwy5FTGRwN-->机动车驾驶证 C1E</b>
+      <p data-page-node-id="C33FwFtMR1r5nrUhKfOpJa"><!--pnid:6JiXzMnuYKbhuIHzwGFS3s-->小型汽车与摩托车准驾 · 实地调研出行保障</p>
+      <div data-page-node-id="iZ1Yqa71g2jLqolXDL0z0q" class="yr"><!--pnid:T0aXWx3JoDwKIfIJtYtlpH-->ISSUED 2024.08</div>
+    </div>
+  </div>
+</section>
+
+<!--pnid:IT4Pi9cuiShAwLnyfsNghX--><!-- ================= FOOTER ================= -->
+<footer data-page-node-id="YpdHmg9iqom6aJz8I41W9E">
+  <div data-page-node-id="z2b1SwgHAkphlIClTEuOVB" class="tb">
+    <div data-page-node-id="NYPRA4BIH0Uo098wonjIAW"><div data-page-node-id="VdigCc9tOqfq1lgIEJlL8r" class="k"><!--pnid:FFFrYRIygX3Nd4pNvgDlbd-->项目名称 / PROJECT</div><div data-page-node-id="J5hO1GWyqXTGbaAZew6lax" class="v"><!--pnid:GkbukiEDlLGCqsviv2ZiRw-->个人作品集<small data-page-node-id="QLcfNnN5p2XfAKtqywLypa"><!--pnid:IDk3g8sRHSiznsaZN0k8Oy-->PORTFOLIO WEBSITE</small></div></div>
+    <div data-page-node-id="Y5Ur6GW03AUnqCksUJOwWP"><div data-page-node-id="qFvSp82XTJXPIa9s3gcmDn" class="k"><!--pnid:WE57wsP5YjK85DcDxZVXxb-->设计人 / DESIGNER</div><div data-page-node-id="LMgNjCy7zhWl4ZlgaatvC4" class="v"><!--pnid:9w3KlNeRcOFNfWiSqt59jm-->胡云亮<small data-page-node-id="9vCdFENtNH3DJ1gs97xP73"><!--pnid:gs9lniJghBrB65us1ENiSl-->HU YUNLIANG</small></div></div>
+    <div data-page-node-id="P2scdoAoUPguy4pnPVbkPO"><div data-page-node-id="26ZhVegcEcpXPJL1hV6Kd4" class="k"><!--pnid:veuf3dTt29benlNaM7vEQ2-->学号 / NO.</div><div data-page-node-id="j5jQdhyBMQBMmP3DLGmULW" class="v"><!--pnid:HoPyz1FgiNeJpzQ0BfkY1V-->202415012235<small data-page-node-id="o98GRCngHXEz90Ph9IbdTm"><!--pnid:AgCNupLondU97n2GpSwzr6-->海口经济学院 · 城乡规划</small></div></div>
+    <div data-page-node-id="EqCXkyNQb0xCwQZlynCoKi"><div data-page-node-id="CfRlvA9PXHYguNGznh8Ntf" class="k"><!--pnid:QKJG1rFEGbiCb6p7nseErn-->图别 / TYPE</div><div data-page-node-id="uV1vQuVqq8d7iB1GSxETyA" class="v"><!--pnid:yDvA1iALvaAk2x61IByRtE-->作品归档<small data-page-node-id="M2eYOamfyAbCsIOzOMJUQN"><!--pnid:mhbIp1j5StvP7H46FzmV1b-->2024 — 2026</small></div></div>
+  </div>
+  <div data-page-node-id="K0fEFcND2MJifnnLsg4dEK" class="foot-end">
+    <span data-page-node-id="diG9TjimAZteXS2RV79sJd"><!--pnid:FBcOf2voyQXPA1Ku11nbfA-->DRAWN BY 胡云亮 · CHECKED BY SELF · 海南 · 海口</span>
+    <a data-page-node-id="9cbQ3USoPd7IUnbmRISlV4" href="demo.html" style="color:var(--sun)"><!--pnid:x3yexESoqqRW0wOfrhUK4G-->▶ 观看 60s 作品演示 DEMO</a>
+    <span data-page-node-id="WuCijSw3hVwqoTwinnRSbW"><!--pnid:g8uAIpExpiJcFylcApuJAJ-->SHEET 00—05 · END OF FILE</span>
+  </div>
+</footer>
+
+<button data-page-node-id="x7kwQGJwltdTtKSoMwLWcr" id="toTop" title="回到顶部"><!--pnid:Sb7VMY7bojgKy2X1LhaCgA-->↑</button>
+
+<!--pnid:44dbSYD5eE5MsZOk16jYcE--><!-- ================= LIGHTBOX ================= -->
+<div data-page-node-id="TtUrMJf6INbpqxZaz2Q96d" id="lightbox">
+  <button data-page-node-id="mKj4PNcyE04AXLUYjnXNsL" id="lb-close"><!--pnid:EPm6PcDdLwOuA3oDrmAKQJ-->✕</button>
+  <button data-page-node-id="DWWLY0ptUg0zExfY7npGRU" class="lb-btn" id="lb-prev"><!--pnid:P7jI9kiPm5wgJBeqYFqXb3-->←</button>
+  <img data-page-node-id="PyCdRZe5Wsq6kffmKi2QL5" alt="preview" src>
+  <button data-page-node-id="89S4GL2vJAIhVFG8LbuXgp" class="lb-btn" id="lb-next"><!--pnid:d7VCeexCN7Hza2AvtNLT9p-->→</button>
+  <div data-page-node-id="jE8Z9uCzWqNU1MOVNBb1gy" id="lb-cap"></div>
+</div>
+
+<script data-page-node-id="ro8mzaTfjC96maor4DjaCX" data-pnid-children="IZQXBgxJPTQstjBZxwFLhm">
+// marquee duplicate
+const mq = document.getElementById('mq');
+mq.innerHTML += mq.innerHTML;
+
+// scroll progress + nav + toTop
+const prog = document.getElementById('progress'), toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  toTop.classList.toggle('show', h.scrollTop > 600);
+});
+toTop.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+    io.unobserve(e.target);
+  }
+}), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// filters
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const f = b.dataset.f;
+  document.querySelectorAll('#masonry .witem').forEach(it => {
+    it.classList.toggle('hide', f !== 'all' && it.dataset.cat !== f);
+  });
+});
+
+// lightbox
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = document.getElementById('lb-cap');
+let cur = -1, list = [];
+function openLb(src, cap){
+  list = [...document.querySelectorAll('.witem:not(.hide)[data-img]')].map(x => x.dataset.img);
+  cur = list.indexOf(src);
+  showLb(src, cap);
+}
+function showLb(src, cap){
+  lbImg.src = src; lbCap.textContent = cap || '';
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+function step(d){
+  cur = (cur + d + list.length) % list.length;
+  const item = document.querySelector('.witem[data-img="'+list[cur]+'"]');
+  showLb(list[cur], item ? item.dataset.cap : '');
+}
+document.querySelectorAll('.witem[data-img], .feat-img').forEach(el =>
+  el.addEventListener('click', () => openLb(el.dataset.img, el.dataset.cap)));
+document.querySelectorAll('.view-btn').forEach(b =>
+  b.addEventListener('click', () => openLb(b.dataset.img, b.dataset.cap)));
+document.getElementById('lb-close').onclick = closeLb;
+document.getElementById('lb-prev').onclick = e => { e.stopPropagation(); step(-1); };
+document.getElementById('lb-next').onclick = e => { e.stopPropagation(); step(1); };
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>
