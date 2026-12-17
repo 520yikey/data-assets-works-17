@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html data-page-node-id="wDAhZPZxHDV5nHKnmkypxJ" lang="zh-CN">
+<head data-page-node-id="QZAV08C8yOjSeVtSksjeaX">
+<meta data-page-node-id="pvn90lCvf0u2rsaINT2QId" charset="UTF-8">
+<meta data-page-node-id="WyUQfIUlBGgf1P5MdZfJVp" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title data-page-node-id="RccKU0U2s4iKf8MrYHhrO9" data-pnid-children="1JHhX6BKq4PC7bSplgbRgW">现场数据采集 · 离线填写版</title>
+<style data-page-node-id="WVWT9eHzsNBXejq5XPdmVV" data-pnid-children="8jzIFHxv94hC8iRgTJKTwd">
+  :root{
+    --primary:#2F6FED; --primary-dark:#1D4FB8; --primary-light:#E8F0FE;
+    --bg:#F4F6FA; --card:#FFFFFF; --text:#1A1D24; --muted:#6B7280;
+    --border:#D9DFE8; --danger:#D92D20; --danger-bg:#FEF3F2;
+    --success:#079455; --success-bg:#ECFDF3; --warn:#DC6803; --warn-bg:#FFFAEB;
+    --radius:14px; --shadow:0 2px 10px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.5; padding-bottom:env(safe-area-inset-bottom)}
+  header{background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff;
+    padding:18px 16px 16px; box-shadow:var(--shadow)}
+  header h1{margin:0 0 4px; font-size:19px; font-weight:700; letter-spacing:.5px}
+  header p{margin:0; font-size:12px; opacity:.88}
+  .stats{display:flex; gap:8px; margin-top:12px}
+  .stat{flex:1; background:rgba(255,255,255,.16); border-radius:10px; padding:8px 10px; text-align:center}
+  .stat b{display:block; font-size:18px; line-height:1.2}
+  .stat span{font-size:11px; opacity:.9}
+  .tabs{display:flex; background:var(--card); border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:19}
+  .tab{flex:1; text-align:center; padding:13px 0; font-size:14px; font-weight:600; color:var(--muted);
+    cursor:pointer; border-bottom:3px solid transparent; user-select:none}
+  .tab.active{color:var(--primary); border-bottom-color:var(--primary)}
+  main{padding:14px; max-width:960px; margin:0 auto}
+  .panel{display:none} .panel.active{display:block}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:16px; margin-bottom:14px}
+  .group-title{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700;
+    color:var(--primary-dark); margin:0 0 14px; padding-bottom:10px; border-bottom:2px solid var(--primary-light)}
+  .group-title .num{background:var(--primary); color:#fff; width:22px; height:22px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; flex:none}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .field{display:flex; flex-direction:column; gap:5px; min-width:0}
+  .field.full{grid-column:1/-1}
+  label{font-size:13px; font-weight:600; color:#374151}
+  label .req{color:var(--danger); margin-left:2px}
+  input,select,textarea{width:100%; padding:10px 11px; border:1px solid var(--border);
+    border-radius:9px; background:#fff; font-size:15px; color:var(--text); font-family:inherit;
+    outline:none; transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--primary);
+    box-shadow:0 0 0 3px var(--primary-light)}
+  textarea{resize:vertical; min-height:64px}
+  input.invalid,select.invalid,textarea.invalid{border-color:var(--danger); background:var(--danger-bg)}
+  .hint{font-size:11px; color:var(--muted)}
+  .btn{border:none; border-radius:10px; padding:12px 16px; font-size:15px; font-weight:600;
+    cursor:pointer; font-family:inherit; transition:opacity .15s,transform .05s}
+  .btn:active{transform:scale(.98)} .btn:disabled{opacity:.5; cursor:not-allowed}
+  .btn-primary{background:var(--primary); color:#fff}
+  .btn-ghost{background:var(--primary-light); color:var(--primary-dark)}
+  .btn-danger{background:var(--danger-bg); color:var(--danger)}
+  .btn-sm{padding:8px 10px; font-size:13px}
+  .btn-row{display:flex; gap:10px; margin-top:4px}
+  .btn-row .btn{flex:1}
+  .progress{text-align:center; font-size:12px; color:var(--muted); margin:10px 0 2px}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1A1D24;
+    color:#fff; padding:11px 18px; border-radius:10px; font-size:14px; z-index:90; opacity:0;
+    pointer-events:none; transition:opacity .2s; max-width:90vw; text-align:center}
+  .toast.show{opacity:1}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .toolbar .btn{flex:1; min-width:96px; font-size:13px; padding:10px 8px}
+  .search{width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:9px;
+    font-size:14px; margin-bottom:10px; background:#fff}
+  .table-wrap{overflow-x:auto; border-radius:10px; border:1px solid var(--border); background:#fff}
+  table{border-collapse:collapse; width:100%; font-size:12px; white-space:nowrap}
+  th,td{padding:9px 10px; border-bottom:1px solid var(--border); text-align:left}
+  th{background:var(--primary-light); color:var(--primary-dark); font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block; padding:2px 7px; border-radius:20px; font-size:11px; font-weight:600}
+  .b-green{background:var(--success-bg); color:var(--success)}
+  .b-red{background:var(--danger-bg); color:var(--danger)}
+  .b-yellow{background:var(--warn-bg); color:var(--warn)}
+  .b-gray{background:#F2F4F7; color:#475467}
+  .row-actions{display:flex; gap:4px}
+  .mini{border:none; background:none; color:var(--primary); cursor:pointer; font-size:12px; padding:2px 4px}
+  .mini.del{color:var(--danger)}
+  .empty{text-align:center; color:var(--muted); padding:36px 12px; font-size:14px}
+  .empty .icon{font-size:34px; display:block; margin-bottom:8px; opacity:.5}
+  .mode-tip{background:var(--warn-bg); border:1px solid #FEDF89; color:#93370D; border-radius:10px;
+    padding:10px 12px; font-size:12px; margin-bottom:12px}
+  .mode-tip.serious{background:var(--danger-bg); border-color:#FDA29B; color:#912018}
+  .offline-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#32D583;
+    margin-right:5px}
+  footer{text-align:center; color:var(--muted); font-size:11px; padding:16px 12px 26px}
+  .modal{display:none; position:fixed; inset:0; background:rgba(16,24,40,.55); z-index:60;
+    align-items:center; justify-content:center; padding:18px}
+  .modal.show{display:flex}
+  .modal-card{background:#fff; border-radius:16px; padding:20px; width:100%; max-width:440px;
+    max-height:86vh; overflow:auto; box-shadow:0 12px 40px rgba(16,24,40,.2)}
+  .modal-card h3{margin:0 0 10px; font-size:17px}
+  .modal-card p{font-size:13px; color:var(--muted); margin:0 0 16px}
+  .modal-card .btn{margin-top:8px}
+  .detail-row{display:flex; justify-content:space-between; gap:12px; padding:7px 0;
+    border-bottom:1px solid var(--border); font-size:13px}
+  .detail-row span:first-child{color:var(--muted); flex:none}
+  .detail-row span:last-child{text-align:right; word-break:break-all}
+  .guide h3{font-size:15px; color:var(--primary-dark); margin:18px 0 8px}
+  .guide ol,.guide ul{padding-left:20px; margin:0; font-size:13px; color:#374151}
+  .guide li{margin-bottom:6px}
+  .guide .key{background:var(--primary-light); border-radius:6px; padding:1px 5px; font-weight:600}
+  /* 多选标签 */
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{border:1px solid var(--border); background:#fff; color:#374151; border-radius:20px;
+    padding:6px 12px; font-size:13px; cursor:pointer; user-select:none; transition:all .12s}
+  .chip.on{background:var(--primary); border-color:var(--primary); color:#fff; font-weight:600}
+  .input-with-btn{display:flex; gap:6px}
+  .input-with-btn input{flex:1}
+  .input-with-btn .btn{flex:none; white-space:nowrap}
+  /* 配置面板 */
+  .tpl-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .tpl{border:2px solid var(--border); border-radius:12px; padding:12px; cursor:pointer; background:#fff}
+  .tpl b{display:block; font-size:14px; margin-bottom:4px}
+  .tpl span{font-size:11px; color:var(--muted)}
+  .tpl.on{border-color:var(--primary); background:var(--primary-light)}
+  .fcard{border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; background:#FBFCFE}
+  .fcard .row1{display:grid; grid-template-columns:26px 1fr 110px 120px; gap:8px; align-items:center}
+  .fcard .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .fcard .row3{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; font-size:12px; color:#374151}
+  .fcard .idx{width:24px; height:24px; border-radius:50%; background:var(--primary-light); color:var(--primary-dark);
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center}
+  .fcard input,.fcard select{padding:7px 9px; font-size:13px}
+  .fcard .opts{grid-column:1/-1}
+  .chk{display:inline-flex; align-items:center; gap:4px; cursor:pointer}
+  .chk input{width:auto; padding:0; margin:0}
+  .sub{font-size:12px; color:var(--muted); margin:-6px 0 12px}
+  .colpick{display:flex; flex-wrap:wrap; gap:8px 14px; font-size:13px}
+  @media(min-width:720px){ .grid{grid-template-columns:repeat(3,1fr)} main{padding:18px} }
+  @media(max-width:480px){ header h1{font-size:17px} .grid{gap:10px} label{font-size:12px}
+    .toolbar .btn{min-width:calc(50% - 4px)}
+    .fcard .row1{grid-template-columns:26px 1fr 1fr}
+    .fcard .row2{grid-template-columns:1fr} }
+  @media print{
+    header,.tabs,.toolbar,.search,.mode-tip,.progress,.btn-row,footer,.modal,.toast,.empty{display:none!important}
+    main{padding:0; max-width:none}
+    .panel{display:none!important}
+    .panel#panel-list{display:block!important}
+    .table-wrap{border:1px solid #999}
+    table{font-size:10px; white-space:normal}
+    th,td{padding:5px 6px; border:1px solid #999}
+    th{background:#eee!important; color:#000!important}
+    .row-actions{display:none}
+    body{background:#fff}
+    @page{size:A4 landscape; margin:12mm}
+  }
+</style>
+</head>
+<body data-page-node-id="DBxkJ63naMHWs40QluKuZs">
+
+<header data-page-node-id="LClDnCBDskIh9BX3jpsNCS">
+  <h1 data-page-node-id="GDKHqxXxxNHx8lgIaTl8Ed" id="hTitle"><!--pnid:3RgvhhMTiu3AYyhPRs19xf-->数据采集</h1>
+  <p data-page-node-id="5JlHLHPNukkcLLcjnRBL22"><span data-page-node-id="CYUKsPubVqYFXCnVW0a1YK" class="offline-dot"></span><span data-page-node-id="0BlgvKXzWQZKNLFMk1wDhD" id="hSub"><!--pnid:SBJ8AspN0MDaBgzBBSqTJQ-->无需联网 · 自动存本机 · 可多人合并 · 回来导出 Excel</span></p>
+  <div data-page-node-id="qxtaCfqP0PUVa9Gguu5un6" class="stats" id="stats"></div>
+</header>
+
+<div data-page-node-id="Evf0tgTcsmNjMLZq8iGD3s" class="tabs">
+  <div data-page-node-id="MRD9U1FZy6RaYQ31kWu63s" class="tab active" data-panel="form"><!--pnid:3GM1TfpmD6KulhWgaEtJQ4-->填写采集</div>
+  <div data-page-node-id="5qj0eLtEymPRnnDusOHPRj" class="tab" data-panel="list"><!--pnid:C3WmjCx6Efb7qhQdrJXuGD-->数据列表 <span data-page-node-id="LeCfDTtWImaMMSekMBx3np" id="tabCount"></span></div>
+  <div data-page-node-id="d5S6nCsQv9cbdNkNZxd7iW" class="tab" data-panel="config"><!--pnid:N7i9OVlEl8b2se5wQZTuue-->字段配置</div>
+  <div data-page-node-id="jm4T3kD1tBl6dCJvZofme9" class="tab" data-panel="guide"><!--pnid:nZPwJbxmMCD01bGALdXIN6-->使用说明</div>
+</div>
+
+<main data-page-node-id="YVJxzBxkejh55EzQsOr2x3">
+  <!--pnid:hPsvLH4YjozwfmG5YnrXz7--><!-- 填写面板 -->
+  <section data-page-node-id="zDzLkecPrC3WvvFDpr7pk9" class="panel active" id="panel-form">
+    <div data-page-node-id="8HXraCM8spGxXs68BZRzrw" class="mode-tip" id="modeTip"></div>
+    <form data-page-node-id="JFZFM9sC7NQdqgNFLHiGHC" autocomplete="off" id="collectForm">
+      <div data-page-node-id="foVQKVSWBUH2QxClN0VJyS" id="groupsWrap"></div>
+      <div data-page-node-id="ZipCHychVndfI9EPpyx2Iv" class="progress" id="progress"></div>
+      <div data-page-node-id="kjftQ5G40p6Fj20wlcLBUL" class="btn-row" style="margin-bottom:14px">
+        <button data-page-node-id="3BQZDshWCmH4lch2u2L9uQ" class="btn btn-ghost" id="btnDraft" type="button"><!--pnid:AF131qR8MWiLtbcoEJYsxU-->存草稿</button>
+        <button data-page-node-id="QlCzKhs4PErp2TKw2Z45pU" class="btn btn-primary" id="btnSubmit" type="submit"><!--pnid:xsNQCtvjEBl7HWEFnNR1Bv-->保存这条记录</button>
+      </div>
+    </form>
+  </section>
+
+  <!--pnid:IgITjvLq7hgYBZjQsGMCbO--><!-- 列表面板 -->
+  <section data-page-node-id="bEIFeVtY8WsSxQMvh4w6D0" class="panel" id="panel-list">
+    <div data-page-node-id="NA4wZNlehP35I4ZIkoGCBe" class="toolbar">
+      <button data-page-node-id="WOOevHE5UDiSlrxmDS9QPe" class="btn btn-primary" id="btnExport"><!--pnid:9OaUTYEbFsnm5nhlOwLFay-->导出 Excel</button>
+      <button data-page-node-id="ZjpQqGpnzgYvtHvG1ygIDC" class="btn btn-ghost" id="btnBackup"><!--pnid:JeYR60Li2PZ6mf2tLTloLX-->备份数据</button>
+      <button data-page-node-id="HtxmJtuV1jVjfXwNZ1qXEd" class="btn btn-ghost" id="btnRestore"><!--pnid:ch6vPDFFggtpVs4rUUX7Jf-->导入/合并</button>
+      <button data-page-node-id="D10g6q5BQl71AneB6nV1qW" class="btn btn-ghost" id="btnPrint"><!--pnid:HNyHkUOoVBXSfUc6OCeNOL-->打印列表</button>
+      <button data-page-node-id="BMQ7Dyphd7LGr27m9KsFJN" class="btn btn-ghost" id="btnTrash"><!--pnid:brEJTD4cJFSw5OAP6KF4Xy-->回收站 <span data-page-node-id="2VSjYhvMmqtNAnXvvRpsvC" id="trashCount"></span></button>
+      <button data-page-node-id="6W248k7o7DjQBJq4VNwtKw" class="btn btn-danger" id="btnClear"><!--pnid:99oduUkuhlEYxOS5tdQknI-->清空全部</button>
+    </div>
+    <input data-page-node-id="GiV5Qkw5xdkAdMf2nQaxfI" accept=".json,.csv,.txt" id="fileInput" type="file" style="display:none">
+    <input data-page-node-id="oteBXmWjLOk7WMZwZJI7Hm" class="search" id="searchInput" placeholder="搜索任意内容…" type="search">
+    <div data-page-node-id="B3hmKtMNJ3c0Ptr4ZYegY6" class="table-wrap">
+      <table data-page-node-id="mxWYg59PCqTCDo4tTnnEYl" id="dataTable">
+        <thead data-page-node-id="5U2en5f9EDruhrru1km2eb"><tr data-page-node-id="Gk8UJxQfN0izZyizcFUoGW" id="tableHead"></tr></thead>
+        <tbody data-page-node-id="SZxIABgum181dJ3s3DFHN9" id="tableBody"></tbody>
+      </table>
+    </div>
+    <div data-page-node-id="mxX91ZWZMLL3f1QtSmMzFK" class="empty" id="emptyState" style="display:none">
+      <span data-page-node-id="65mJ27bfBitdKoF1UQ3lLI" class="icon"><!--pnid:MYRtxhGfooNT1qknz0kFkn-->📋</span><!--pnid:G3AKWf2QJfUGktSZXYNvKq-->还没有数据，去「填写采集」添加第一条吧
+    </div>
+  </section>
+
+  <!--pnid:co8DdJFc1B7x2yhbA6FsvD--><!-- 配置面板 -->
+  <section data-page-node-id="GfIuENXB6knplSWCaqzKEx" class="panel" id="panel-config">
+    <div data-page-node-id="zgNQAXhbhglCaHTIoYmmct" class="card">
+      <h2 data-page-node-id="IqTZGziWqkWxGNUpSaNjL2" class="group-title"><span data-page-node-id="MzfTxVF24TB4eNtYZqFRi4" class="num"><!--pnid:N7ZHTAfRDyebmM6SAFonXA-->1</span><!--pnid:JxfDHyB1CivsJ7lMV9Li2y-->选择模板</h2>
+      <p data-page-node-id="rVKeUDFcj6HXp66oPf3ud2" class="sub"><!--pnid:NS2uMxvme23xjRd0jqCnZC-->每个模板的数据各自独立保存，互不影响。</p>
+      <div data-page-node-id="PIOqzsemDa5OezFN0xX9ZB" class="tpl-grid" id="tplGrid"></div>
+    </div>
+
+    <div data-page-node-id="O1dihDc6ROsTQCUuMw5A51" class="card">
+      <h2 data-page-node-id="iBU3WzULF4dBV4E3nt8LZK" class="group-title"><span data-page-node-id="vjl4jg8pd406cTxQe6PzUB" class="num"><!--pnid:K3k1uq1pH4hZ6C1FlUFOan-->2</span><!--pnid:o4Swr4MYaylFWZTSFtrOD5-->标题与导出名</h2>
+      <div data-page-node-id="RVnlP9b2imYiFUHGEVba7b" class="grid">
+        <div data-page-node-id="AzA4nZ8I9rOtrvFQto36lf" class="field"><label data-page-node-id="khVFVvPajrC6hSMCAjFBrj"><!--pnid:1OTej9i7QiSi0n8E73LxTy-->工具标题</label><input data-page-node-id="pJs5WAxp1oRqb4jWj4uJfZ" id="cfgTitle"></div>
+        <div data-page-node-id="uHwGCmJId7YVyFKtMS081d" class="field"><label data-page-node-id="uAcN8fDTEOhLxDTAUqq50J"><!--pnid:oGttVumHGMhJY081Vs2ewp-->副标题</label><input data-page-node-id="qfSU90VHoaavArUavBHLh8" id="cfgSub"></div>
+        <div data-page-node-id="LhfCJ9N7h2XK3VNKmmslAc" class="field"><label data-page-node-id="oy93OcUt1GfHmKYOXME4aO"><!--pnid:AetrWKojaPrJNkWJQ47emq-->导出文件名前缀</label><input data-page-node-id="4O2bk3QhmbZp0L577HGc8c" id="cfgExport"></div>
+        <div data-page-node-id="FQ36MVjjqmXCoyuffqhoGe" class="field"><label data-page-node-id="MdywYyXhCbODKbAKnJtifq"><!--pnid:f8HxrjCJwbzgR06umKDCCl-->自动递增的编号字段</label>
+          <select data-page-node-id="ujUKnO4Ukm0RrnsPYGSTUF" id="cfgAuto"></select></div>
+      </div>
+      <p data-page-node-id="GMGSDFp1qbjDqkGbnfZEYi" class="sub" style="margin:10px 0 0"><!--pnid:xe1k8e86QhKSXXPjdkQypY-->保存后，编号会在每条记录保存后自动 +1，方便连续录入。</p>
+    </div>
+
+    <div data-page-node-id="bm7o58Sgp21ZUSYu2IPLjT" class="card">
+      <h2 data-page-node-id="1Pgn5ly5uiD0qDJWP4fM3V" class="group-title"><span data-page-node-id="Lm3bQZrs9Msy2EVWNVSOPW" class="num"><!--pnid:o7X1UEXSPKjO107iGbWlA6-->3</span><!--pnid:MIMGzeu44filSqB7inlNOK-->字段（可增删改排序）</h2>
+      <p data-page-node-id="V0X6wngQ3h9DJGxIzv2Izx" class="sub"><!--pnid:S6S6EVUxFzEzLxW77xR7dp-->改完点最下方「保存配置」立即生效；已有记录里被删掉的字段值仍会保留在备份里。</p>
+      <div data-page-node-id="IfL6ijtR1GKEuB5NWsYD30" id="fieldEditor"></div>
+      <div data-page-node-id="ZZuDih9Nb5bVG1klYcTp8W" class="btn-row">
+        <button data-page-node-id="0xIQ9D5yDOIVHVxRpBW8vR" class="btn btn-ghost" id="btnAddField"><!--pnid:SjoAA7rGYpIUnPcZoL2Lc9-->＋ 新增字段</button>
+        <button data-page-node-id="ESQVRUhaNCg1iTxxrsZOgd" class="btn btn-ghost" id="btnAddGroup"><!--pnid:uTubarTBgHmU743ASKnrli-->＋ 新增分组</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="lmVxFmGWTloQ61rx77LCHV" class="card">
+      <h2 data-page-node-id="zXNPaU7zuyoDFgu6gaYDUT" class="group-title"><span data-page-node-id="hjnfKgWj5PaMy5Gxy7QQhq" class="num"><!--pnid:0qtkm9WvHib2sEPCWZAxLn-->4</span><!--pnid:4UlosvrvQGbqYH2jUu2AVW-->列表显示列</h2>
+      <div data-page-node-id="2vWL7PQcGuD9ETD4vUlAXh" class="colpick" id="colPick"></div>
+    </div>
+
+    <div data-page-node-id="FvL6JucPmvwD39bv7wIGs8" class="btn-row" style="margin-bottom:14px">
+      <button data-page-node-id="14JSuphSj0sG8bpWMv4Pqc" class="btn btn-primary" id="btnSaveCfg"><!--pnid:reJVaQmIUm60YCWTl2qIJ9-->保存配置</button>
+      <button data-page-node-id="mPjyFJAnR78YqkDeczEweP" class="btn btn-ghost" id="btnExportCfg"><!--pnid:3FmWZU6Yxk0ZBVCbKjVH2X-->导出配置</button>
+      <button data-page-node-id="zcVQKRSUpqjBuOB8UUCugu" class="btn btn-ghost" id="btnImportCfg"><!--pnid:wJp5WbN0Su7i20frzjvPZk-->导入配置</button>
+      <button data-page-node-id="aax0gmWuimh5LSOl6kwtfs" class="btn btn-danger" id="btnResetCfg"><!--pnid:SBswJHzHIMB5m0jLdGKpXn-->还原模板</button>
+    </div>
+    <input data-page-node-id="vkvqRwO8YUMmYfmWssDxom" accept=".json" id="cfgFile" type="file" style="display:none">
+  </section>
+
+  <!--pnid:3YuPs6ljK0Bw5tQB5CS1IV--><!-- 使用说明 -->
+  <section data-page-node-id="OoaGaFVrtqtqbvHcE3xEKz" class="panel guide" id="panel-guide"><div data-page-node-id="z1EHl7DZSDi4eBE0BhqhdK" id="guideWrap"></div></section>
+</main>
+
+<div data-page-node-id="0zTPSQyMWWycuoBrekdycJ" class="toast" id="toast"></div>
+<footer data-page-node-id="R6l39MsGxexIgG3RNyUQIw" id="footer"></footer>
+
+<div data-page-node-id="s3eluH9TF92WwIHtGWIlHq" class="modal" id="restoreModal">
+  <div data-page-node-id="A1QaKnKB9SqR8N3OOl1k6D" class="modal-card">
+    <h3 data-page-node-id="bGSPCltrFQRafsOGloMWTx"><!--pnid:XBRjBFoYHhnfmaQ5RZFBJ0-->导入数据</h3>
+    <p data-page-node-id="Gt9wbPu4RgmH7IVX1BOYF3" id="restoreInfo"></p>
+    <div data-page-node-id="GjgmK58Uj6EnqpObmmgMdj" class="btn-row">
+      <button data-page-node-id="ADXgHXst5gxqUksGT5cr7U" class="btn btn-ghost" id="btnMerge"><!--pnid:hXBiRlf7IMuVVv2y2ABxEH-->合并追加</button>
+      <button data-page-node-id="4Jkt3fXmRgKphmohzQMeDh" class="btn btn-primary" id="btnReplace"><!--pnid:vC3tZhQNZzPYXyoBGBIBDR-->覆盖全部</button>
+    </div>
+    <button data-page-node-id="HUxYlh39ete1VCKVJXHvNS" class="btn btn-danger" id="btnCancelRestore" style="width:100%"><!--pnid:33KYQd5EVfYy4WSTfEOZN7-->取消</button>
+  </div>
+</div>
+
+<div data-page-node-id="sro18vCQJP8HDviMdnaaPi" class="modal" id="detailModal">
+  <div data-page-node-id="KitMlwcMAWPuiCt0fV0Bp0" class="modal-card">
+    <h3 data-page-node-id="8F2AsdZj63NvjHJbxMMOts" id="detailTitle"><!--pnid:Y4UgtUusVfSIioErtMUymW-->记录详情</h3>
+    <div data-page-node-id="ycBshQ95ABZDcZSmJqaPhD" id="detailBody"></div>
+    <button data-page-node-id="tcE99W9yiUgRm26e54uHGs" class="btn btn-ghost" id="btnCloseDetail" style="width:100%"><!--pnid:2arW4nCTNpy89fGVdTaHgF-->关闭</button>
+  </div>
+</div>
+
+<div data-page-node-id="HqIWPJrcGc44QpWYiAnutZ" class="modal" id="trashModal">
+  <div data-page-node-id="JwtcRNfGW7LsgUllh1Fr0s" class="modal-card" style="max-width:560px">
+    <h3 data-page-node-id="zSHT1o9Gx0mEtBkNdFEsaQ"><!--pnid:9K8aL3RJPp2F5lzt834E6e-->回收站 <span data-page-node-id="OmvoYTrbdtHoxQR0gX9n35" id="trashTitleCount"></span></h3>
+    <p data-page-node-id="UU3JqZMikDjVoigiuQYpWo"><!--pnid:l86RlhSFcyXspoCJt50j39-->删除的记录会保留 30 天，可恢复；清空回收站后不可找回。</p>
+    <div data-page-node-id="aErEsGEZfubvqpN78wIGsr" id="trashBody"></div>
+    <div data-page-node-id="gW9hpLCuCIWRtiMumDNH6V" class="btn-row">
+      <button data-page-node-id="1airVNSULcnhs4tHqWNNJg" class="btn btn-ghost" id="btnCloseTrash"><!--pnid:B8CIGNlqFmBhuZRaQjAIXh-->关闭</button>
+      <button data-page-node-id="rCa7GvMHqVeUUJFR5qkMA7" class="btn btn-danger" id="btnEmptyTrash"><!--pnid:tPWZVzWdgV5bpxqG68Brsv-->清空回收站</button>
+    </div>
+  </div>
+</div>
+
+<script data-page-node-id="4mGWLsC4ubiwOTEmDt6WwD" data-pnid-children="jDBIzP7SDC32LKeepzAjL2">
+/* ============================================================
+   内置模板：字段全部由配置驱动，改字段不用改代码
+   ============================================================ */
+const TEMPLATES = {
+  street:{
+    id:'street', name:'小吃街 / 商户采集',
+    desc:'沿街摊位逐个登记：品类、价格、设施、卫生',
+    title:'小吃街数据采集 · 离线填写版', sub:'无需联网 · 自动存本机 · 可多人合并 · 回来导出 Excel',
+    exportName:'小吃街采集数据', storageKey:'wbfc_street_v1', autoInc:'code',
+    theme:{primary:'#2F6FED', dark:'#1D4FB8', light:'#E8F0FE'},
+    keep:['person','date','area'],
+    groups:[{k:'basic',l:'基础信息'},{k:'product',l:'品类与菜品'},{k:'business',l:'价格与营业'},
+            {k:'facility',l:'设施与座位'},{k:'evidence',l:'环境与佐证'}],
+    fields:[
+      {k:'code',   l:'摊位编号', t:'text',   g:'basic',    req:1, ph:'如 A-01'},
+      {k:'name',   l:'摊位名称', t:'text',   g:'basic',    req:1, ph:'按招牌实际写法'},
+      {k:'area',   l:'所属路段/区域', t:'select', g:'basic', o:['主街','东段','西段','入口区','广场区','支巷','其他']},
+      {k:'addr',   l:'方位/门牌', t:'text',   g:'basic',    ph:'近东门 / 18号旁'},
+      {k:'status', l:'经营状态', t:'select', g:'basic',    o:['在营','停业','转让','待核实'], d:'在营'},
+      {k:'form',   l:'经营形式', t:'select', g:'basic',    o:['固定店铺','流动摊位','推车','临街铺面']},
+      {k:'size',   l:'商户规模', t:'select', g:'basic',    o:['小型(3㎡以下)','中型(3-10㎡)','大型(10㎡以上)','待核实'],
+        hint:'目测三档：推车约<3㎡；标准摊位约3-10㎡；门店>10㎡'},
+      {k:'cat',    l:'主营品类', t:'select', g:'product',  req:1, o:['早餐小吃','粉面','烧烤','炸物','卤味','甜品饮品','水果','主食简餐','地方特色','其他']},
+      {k:'dish',   l:'招牌菜/产品', t:'text', g:'product',  ph:'1–3个主打产品'},
+      {k:'price',  l:'价格区间(元)', t:'text', g:'business', ph:'¥5–15 / 时价'},
+      {k:'hours',  l:'营业时间', t:'text',   g:'business', ph:'10:00–22:00'},
+      {k:'peak',   l:'客流高峰', t:'select', g:'business', o:['早餐','午餐','晚餐','夜宵','全天','周末']},
+      {k:'pay',    l:'支付方式', t:'multi',  g:'business', o:['微信','支付宝','现金','刷卡','待核实']},
+      {k:'dine',   l:'就餐方式', t:'select', g:'facility', o:['堂食','外带','站立','均可']},
+      {k:'seats',  l:'座位数', t:'number',  g:'facility', ph:'无座位填0'},
+      {k:'smoke',  l:'排烟设施', t:'select', g:'facility', o:['有','无','待核实']},
+      {k:'water',  l:'上下水', t:'select',   g:'facility', o:['有','无','待核实']},
+      {k:'elec',   l:'供电', t:'select',     g:'facility', o:['有','无','待核实']},
+      {k:'hygiene',l:'卫生观感', t:'select', g:'evidence', o:['良好','一般','较差','待核实']},
+      {k:'photo',  l:'照片编号', t:'text',   g:'evidence', ph:'A-01-1、A-01-2',
+        hint:'与照片文件名一致；填好摊位编号后会给出命名建议'},
+      {k:'person', l:'采集人', t:'text',     g:'evidence', req:1},
+      {k:'date',   l:'采集日期', t:'date',   g:'evidence', req:1},
+      {k:'note',   l:'备注', t:'textarea',   g:'evidence', full:1, ph:'临时歇业 / 价格待核实 / 环境描述…'}
+    ],
+    cols:['code','name','area','cat','size','price','status','hygiene','photo','person','date'],
+    badges:{green:['在营','良好','有'], red:['停业','转让','较差','无'], yellow:['待核实']},
+    stats:[{t:'total',l:'累计摊位'},{t:'today',l:'今日新增'},{t:'missing',f:'photo',l:'待补照片'}],
+    guide:[
+      {title:'现场调研流程',type:'ol',items:[
+        '分组分段：各组认领不同路段，编号用不同字母（A 段 A-01…，B 段 B-01…）。',
+        '逐摊编号：沿街顺序给在营摊位编号，停业/转让也登记并标注状态。',
+        '逐摊填写：基础信息 → 品类菜品 → 价格营业 → 设施座位 → 卫生佐证。',
+        '拍照存证：照片按 <span class="key">编号-序号</span> 命名，如 A-01-1、A-01-2。',
+        '每天导出一次 Excel 或备份数据，防止换设备/清缓存丢失。',
+        '多人数据汇总：用「导入/合并」→ 合并追加，按摊位编号自动去重。']},
+      {title:'字段口径要点',type:'ul',items:[
+        '<span class="key">必填</span>：带 * 的项，编号不可重复。',
+        '<span class="key">价格</span>：写区间或文字，如 ¥5–15、¥8、时价；不猜价。',
+        '<span class="key">待核实</span>：不确定的状态/设施选「待核实」，不要留空猜填。',
+        '<span class="key">座位</span>：无座位填 0，不要留空。',
+        '字段口径可在「字段配置」里直接增删改，不用改代码。']},
+      {title:'数据安全',type:'ul',items:[
+        '数据只存在当前浏览器本机，不上传任何服务器。',
+        '换手机、换浏览器、清缓存前，务必先「备份数据」下载 JSON。',
+        '导出的 CSV 可用 Excel/WPS 直接打开；JSON 备份可在本工具「导入/合并」恢复。']}
+    ]
+  },
+
+  village:{
+    id:'village', name:'乡村入户 / 产业调研',
+    desc:'农户与经营主体访谈：人口、收入、意愿、需求痛点',
+    title:'乡村调研采集 · 离线填写版', sub:'无需联网 · 自动存本机 · 可多人合并 · 回来导出 Excel',
+    exportName:'乡村调研数据', storageKey:'wbfc_village_v1', autoInc:'code',
+    theme:{primary:'#2E9E5B', dark:'#1B7A43', light:'#E6F6EC'},
+    keep:['person','date','area'],
+    groups:[{k:'basic',l:'基础信息'},{k:'family',l:'家庭与经营'},{k:'income',l:'收入与意愿'},
+            {k:'need',l:'需求与痛点'},{k:'evidence',l:'佐证与备注'}],
+    fields:[
+      {k:'code',   l:'编号', t:'text', g:'basic', req:1, ph:'如 H-01'},
+      {k:'name',   l:'户主/主体名称', t:'text', g:'basic', req:1, ph:'按实际称呼'},
+      {k:'type',   l:'对象类型', t:'select', g:'basic', req:1,
+        o:['农户','个体商户','民宿/农家乐','合作社','返乡创业者','村集体','企业','其他']},
+      {k:'area',   l:'所属片区', t:'select', g:'basic',
+        o:['村口','主巷','东片','西片','水塘周边','坡地','田洋','其他']},
+      {k:'addr',   l:'方位/门牌', t:'text', g:'basic', ph:'近村委 / 12号'},
+      {k:'status', l:'现状', t:'select', g:'basic', o:['在营','空置','在建','待核实'], d:'在营'},
+      {k:'contact',l:'联系方式', t:'text', g:'basic', ph:'电话/微信（选填）'},
+      {k:'gps',    l:'坐标', t:'gps', g:'basic', ph:'点右侧按钮定位',
+        hint:'定位失败可手动填经纬度，如 19.9987,110.4521'},
+      {k:'people', l:'家庭/从业人数', t:'number', g:'family', ph:'人'},
+      {k:'labor',  l:'劳动力情况', t:'select', g:'family', o:['充足','一般','短缺','待核实']},
+      {k:'land',   l:'经营/承包面积(亩)', t:'text', g:'family', ph:'如 3.5'},
+      {k:'asset',  l:'主要资产', t:'multi', g:'family',
+        o:['耕地','林地','鱼塘','老屋','宅基地','商铺','车辆','农机','民宿','其他']},
+      {k:'income', l:'年收入区间', t:'select', g:'income',
+        o:['3万以下','3-8万','8-15万','15万以上','待核实']},
+      {k:'source', l:'主要收入来源', t:'multi', g:'income',
+        o:['农业种植','养殖','务工','经商','旅游服务','租金','补贴','其他']},
+      {k:'willing',l:'参与项目意愿', t:'select', g:'income', o:['强烈','一般','观望','无意愿']},
+      {k:'needs',  l:'发展需求', t:'multi', g:'need',
+        o:['资金','技术','土地','渠道','人才','政策','基础设施','品牌','其他']},
+      {k:'pain',   l:'痛点/困难', t:'textarea', g:'need', full:1, ph:'用受访者原话记录，别自己概括'},
+      {k:'idea',   l:'受访者自己的想法', t:'textarea', g:'need', full:1, ph:'他希望村里变成什么样、想做什么'},
+      {k:'photo',  l:'照片编号', t:'text', g:'evidence', ph:'H-01-1、H-01-2',
+        hint:'与照片文件名一致；填好编号后会给出命名建议'},
+      {k:'person', l:'采集人', t:'text', g:'evidence', req:1},
+      {k:'date',   l:'采集日期', t:'date', g:'evidence', req:1},
+      {k:'note',   l:'备注', t:'textarea', g:'evidence', full:1, ph:'访谈氛围 / 待回访 / 需补充核实…'}
+    ],
+    cols:['code','name','type','area','status','income','willing','photo','person','date'],
+    badges:{green:['在营','强烈','充足','良好'], red:['空置','无意愿','短缺','较差'], yellow:['待核实','观望']},
+    stats:[{t:'total',l:'累计访谈'},{t:'today',l:'今日新增'},{t:'missing',f:'photo',l:'待补照片'}],
+    guide:[
+      {title:'入村访谈流程',type:'ol',items:[
+        '先分片：按巷道/片区认领，编号用不同前缀（东片 E-01…，西片 W-01…）。',
+        '先打招呼再问：说明来意与用途，<span class="key">联系方式</span>只在对方愿意时记。',
+        '按顺序聊：基本情况 → 经营与收入 → 意愿 → 需求与痛点，<span class="key">痛点栏用原话</span>。',
+        '遇到不在家的先记编号和位置，回头补访，别跳过。',
+        '每天收工导出一次 Excel 或备份数据，换设备前必须先备份。',
+        '多人汇总：「导入/合并」→ 合并追加，按编号自动去重。']},
+      {title:'口径要点',type:'ul',items:[
+        '<span class="key">收入</span>：只记对方给出的区间，不追问精确数字，不估算。',
+        '<span class="key">待核实</span>：拿不准的选「待核实」，不要留空猜填。',
+        '<span class="key">多选</span>：收入来源、需求等可多选，点一下选中，再点取消。',
+        '<span class="key">坐标</span>：站在院落/铺面门口定位，定位失败就手动填经纬度。']},
+      {title:'数据安全',type:'ul',items:[
+        '数据只存在当前浏览器本机，不上传任何服务器。',
+        '涉及农户隐私，手机尽量不外借；导出的文件妥善保管。',
+        '换手机、换浏览器、清缓存前，务必先「备份数据」下载 JSON。']}
+    ]
+  }
+};
+
+/* ============================================================
+   工具函数
+   ============================================================ */
+const CFG_STORE='wbfc_active_tpl_v1';
+const cfgKey=id=>'wbfc_cfg_'+id;
+const dataKey=c=>c.storageKey;
+const trashKey=c=>c.storageKey+'_trash';
+const commonKey=c=>c.storageKey+'_common';
+const draftKey=c=>c.storageKey+'_draft';
+const markKey=c=>c.storageKey+'_mark';
+const TRASH_DAYS=30;
+
+let cfg=null;          // 当前生效配置
+let records=[];
+let editing=null;
+let pendingImport=null;
+let storageOK=true;
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');}catch(e){storageOK=false;}
+
+function todayStr(){const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function labelOf(k){const f=cfg.fields.find(x=>x.k===k);return f?f.l:k;}
+function allFields(){return cfg.fields;}
+function typeName(t){return {text:'文本',number:'数字',date:'日期',select:'单选下拉',multi:'多选标签',
+  textarea:'多行文本',gps:'坐标定位'}[t]||t;}
+
+/* ============================================================
+   配置装载 / 模板切换
+   ============================================================ */
+function loadCfg(){
+  let id='street';
+  try{id=localStorage.getItem(CFG_STORE)||'street';}catch(e){}
+  if(!TEMPLATES[id])id='street';
+  const base=clone(TEMPLATES[id]);
+  try{
+    const custom=JSON.parse(localStorage.getItem(cfgKey(id))||'null');
+    if(custom&&Array.isArray(custom.fields))Object.assign(base,custom);
+  }catch(e){}
+  base.id=id;
+  if(!base.fields.some(f=>f.k===base.autoInc))base.autoInc='';
+  return base;
+}
+function persistCfg(){  localStorage.setItem(cfgKey(cfg.id),JSON.stringify({
+    title:cfg.title,sub:cfg.sub,exportName:cfg.exportName,autoInc:cfg.autoInc,keep:cfg.keep,
+    groups:cfg.groups,fields:cfg.fields,cols:cfg.cols}));
+  localStorage.setItem(CFG_STORE,cfg.id);}
+
+function applyTheme(){
+  const r=document.documentElement.style;
+  r.setProperty('--primary',cfg.theme.primary);
+  r.setProperty('--primary-dark',cfg.theme.dark);
+  r.setProperty('--primary-light',cfg.theme.light);
+}
+
+/* ============================================================
+   渲染：头部 / 表单 / 说明
+   ============================================================ */
+function renderHeader(){
+  document.getElementById('hTitle').textContent=cfg.title;
+  document.getElementById('hSub').textContent=cfg.sub;
+  document.title=cfg.title;
+  document.getElementById('stats').innerHTML=cfg.stats.map((s,i)=>
+    `<div class="stat"><b id="stat${i}">0</b><span>${esc(s.l)}</span></div>`).join('');
+  document.getElementById('footer').textContent='数据保存在本机浏览器 · 建议每天导出一次备份';
+}
+function renderStats(){
+  cfg.stats.forEach((s,i)=>{
+    let v=0;
+    if(s.t==='total')v=records.length;
+    else if(s.t==='today')v=records.filter(r=>(r._date||r.date)===todayStr()).length;
+    else if(s.t==='missing')v=cfg.fields.some(f=>f.k===s.f)?records.filter(r=>!r[s.f]).length:0;
+    else if(s.t==='sum')v=records.reduce((a,r)=>a+(Number(r[s.f])||0),0);
+    const el=document.getElementById('stat'+i); if(el)el.textContent=v;
+  });
+}
+function renderForm(){
+  const wrap=document.getElementById('groupsWrap');
+  wrap.innerHTML='';
+  cfg.groups.forEach((g,i)=>{
+    const fs=cfg.fields.filter(f=>f.g===g.k);
+    if(!fs.length)return;
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<h2 class="group-title"><span class="num">${i+1}</span>${esc(g.l)}</h2>`;
+    const grid=document.createElement('div');grid.className='grid';
+    fs.forEach(f=>grid.appendChild(buildField(f)));
+    card.appendChild(grid);wrap.appendChild(card);
+  });
+  // 无分组归属的字段兜底
+  const orphan=cfg.fields.filter(f=>!cfg.groups.some(g=>g.k===f.g));
+  if(orphan.length){
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML='<h2 class="group-title"><span class="num">·</span>其他</h2>';
+    const grid=document.createElement('div');grid.className='grid';
+    orphan.forEach(f=>grid.appendChild(buildField(f)));
+    card.appendChild(grid);wrap.appendChild(card);
+  }
+  bindFormEvents();
+  updateProgress();
+}
+function buildField(f){
+  const w=document.createElement('div');
+  w.className='field'+(f.full?' full':'');
+  const lab=document.createElement('label');lab.htmlFor='f_'+f.k;
+  lab.innerHTML=esc(f.l)+(f.req?'<span class="req">*</span>':'');
+  w.appendChild(lab);
+  if(f.t==='select'){
+    const s=document.createElement('select');s.id='f_'+f.k;s.name=f.k;
+    s.innerHTML='<option value="">请选择</option>'+(f.o||[]).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    if(f.d)s.value=f.d;
+    w.appendChild(s);
+  }else if(f.t==='multi'){
+    const box=document.createElement('div');box.className='chips';box.id='f_'+f.k;box.dataset.multi='1';
+    (f.o||[]).forEach(v=>{
+      const c=document.createElement('span');c.className='chip';c.dataset.v=v;c.textContent=v;
+      box.appendChild(c);
+    });
+    w.appendChild(box);
+  }else if(f.t==='textarea'){
+    const t=document.createElement('textarea');t.id='f_'+f.k;t.name=f.k;t.placeholder=f.ph||'';
+    w.appendChild(t);
+  }else if(f.t==='gps'){
+    const row=document.createElement('div');row.className='input-with-btn';
+    const i=document.createElement('input');i.id='f_'+f.k;i.name=f.k;i.type='text';i.placeholder=f.ph||'';
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost btn-sm';b.textContent='定位';
+    b.onclick=()=>locate(i,b);
+    row.appendChild(i);row.appendChild(b);w.appendChild(row);
+  }else{
+    const i=document.createElement('input');i.id='f_'+f.k;i.name=f.k;i.type=f.t||'text';
+    i.placeholder=f.ph||'';w.appendChild(i);
+  }
+  if(f.hint){const h=document.createElement('div');h.className='hint';h.id='hint_'+f.k;h.textContent=f.hint;w.appendChild(h);}
+  return w;
+}
+function locate(input,btn){
+  if(!navigator.geolocation){toast('此设备/浏览器不支持定位，请手动填写');return;}
+  const old=btn.textContent;btn.textContent='定位中…';btn.disabled=true;
+  navigator.geolocation.getCurrentPosition(p=>{
+    input.value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);
+    btn.textContent=old;btn.disabled=false;toast('已获取坐标');updateProgress();
+  },err=>{
+    btn.textContent=old;btn.disabled=false;
+    toast('定位失败：'+(err.message||'无权限')+'，可手动填经纬度');
+  },{enableHighAccuracy:true,timeout:12000});
+}
+function getVal(f){
+  if(f.t==='multi'){
+    const box=document.getElementById('f_'+f.k);
+    if(!box)return '';
+    return [...box.querySelectorAll('.chip.on')].map(c=>c.dataset.v).join('、');
+  }
+  const el=document.getElementById('f_'+f.k);
+  return el?el.value.trim():'';
+}
+function setVal(f,v){
+  if(f.t==='multi'){
+    const box=document.getElementById('f_'+f.k);if(!box)return;
+    const set=new Set(String(v||'').split(/[、,，]/).map(s=>s.trim()).filter(Boolean));
+    box.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',set.has(c.dataset.v)));
+    return;
+  }
+  const el=document.getElementById('f_'+f.k);if(el)el.value=v==null?'':v;
+}
+function bindFormEvents(){
+  const form=document.getElementById('collectForm');
+  form.oninput=updateProgress;form.onchange=updateProgress;
+  form.onclick=e=>{
+    const c=e.target.closest('.chip');
+    if(c){c.classList.toggle('on');updateProgress();}
+  };
+  // 编号 → 照片命名建议
+  if(cfg.autoInc){
+    const codeEl=document.getElementById('f_'+cfg.autoInc);
+    if(codeEl)codeEl.addEventListener('input',()=>{
+      const hint=document.getElementById('hint_photo');if(!hint)return;
+      const v=codeEl.value.trim();
+      hint.textContent=v?('建议命名：'+v+'-1、'+v+'-2…'):'与照片文件名一致；填好编号后会给出命名建议';
+    });
+  }
+}
+function updateProgress(){
+  const n=cfg.fields.filter(f=>getVal(f)).length;
+  document.getElementById('progress').textContent='本条已填 '+n+' / '+cfg.fields.length+' 项';
+}
+function renderGuide(){
+  document.getElementById('guideWrap').innerHTML=cfg.guide.map((g,i)=>`
+    <div class="card"><h2 class="group-title"><span class="num">${i+1}</span>${esc(g.title)}</h2>
+    <${g.type||'ul'}>${g.items.map(x=>`<li>${x}</li>`).join('')}</${g.type||'ul'}></div>`).join('');
+}
+
+/* ============================================================
+   数据存取
+   ============================================================ */
+function withId(r){
+  if(!r||typeof r!=='object')return null;
+  if(!r._id)r._id='r'+Date.now()+Math.random().toString(36).slice(2,6);
+  if(!r._date)r._date=r.date||todayStr();
+  return r;
+}
+function loadRecords(){
+  try{return JSON.parse(localStorage.getItem(dataKey(cfg))||'[]').map(withId).filter(Boolean);}
+  catch(e){return [];}
+}
+function saveRecords(){
+  try{localStorage.setItem(dataKey(cfg),JSON.stringify(records));}catch(e){
+    toast('本机存储写入失败，请立刻「备份数据」');}
+  refresh();updateModeTip();
+}
+function loadTrash(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(trashKey(cfg))||'[]');
+    const cut=Date.now()-TRASH_DAYS*86400000;
+    const kept=arr.filter(x=>x&&x._deletedAt&&x._deletedAt>=cut);
+    if(kept.length!==arr.length)localStorage.setItem(trashKey(cfg),JSON.stringify(kept));
+    return kept;
+  }catch(e){return [];}
+}
+function saveTrash(arr){
+  localStorage.setItem(trashKey(cfg),JSON.stringify(arr));updateTrashCount();
+}
+function toTrash(items){
+  if(!items.length)return;
+  const arr=loadTrash();
+  items.forEach(r=>{const c=clone(r);c._deletedAt=Date.now();arr.push(c);});
+  saveTrash(arr);
+}
+function updateTrashCount(){
+  const n=loadTrash().length;
+  document.getElementById('trashCount').textContent=n?'('+n+')':'';
+  document.getElementById('trashTitleCount').textContent=n?'('+n+')':'';
+}
+function renderTrash(){
+  const arr=loadTrash();
+  document.getElementById('trashBody').innerHTML=arr.length?arr.map(r=>{
+    const title=(r.name||r.code||'未命名')+' · '+new Date(r._deletedAt).toLocaleDateString('zh-CN');
+    return `<div class="detail-row"><span>${esc(title)}</span>
+     <span><button class="mini" data-restore="${esc(r._id)}">恢复</button>
+     <button class="mini del" data-purge="${esc(r._id)}">彻底删</button></span></div>`;
+  }).join(''):'<div class="empty" style="padding:20px 0">回收站为空</div>';
+  updateTrashCount();
+}
+function exportMark(){try{return Number(localStorage.getItem(markKey(cfg))||0)}catch(e){return 0;}}
+function updateModeTip(){
+  const tip=document.getElementById('modeTip');
+  const pending=records.length-exportMark();
+  if(pending>=20){
+    tip.className='mode-tip serious';
+    tip.textContent='⚠ 已有 '+pending+' 条新记录未导出。请点「数据列表 → 导出 Excel」或「备份数据」，避免数据丢失。';
+  }else if(!storageOK){
+    tip.className='mode-tip serious';
+    tip.textContent='⚠ 当前浏览器无法使用本机存储（可能处于隐私模式）。请务必随时点「备份数据」下载文件，否则关闭页面数据会丢失。';
+  }else{
+    tip.className='mode-tip';
+    tip.innerHTML='填写会自动保存到这台设备；'+cfg.keep.map(k=>labelOf(k)).filter(Boolean).join('、')+
+      '在保存后会保留，连续录入不用重复填。换设备前请先「备份数据」。';
+  }
+}
+
+/* ============================================================
+   提交 / 校验
+   ============================================================ */
+function collect(existing){
+  const o=existing?clone(existing):{};
+  cfg.fields.forEach(f=>{o[f.k]=getVal(f);});
+  o._ts=existing?existing._ts:Date.now();
+  o._date=existing?existing._date:todayStr();
+  return o;
+}
+function dupCode(code,excludeId){
+  const c=(code||'').trim().toLowerCase();
+  if(!c)return false;
+  const key=cfg.autoInc||'code';
+  return records.some(r=>r._id!==excludeId&&String(r[key]||'').trim().toLowerCase()===c);
+}
+function validate(){
+  let first=null;
+  cfg.fields.filter(f=>f.req).forEach(f=>{
+    const bad=!getVal(f);
+    const el=document.getElementById('f_'+f.k);
+    if(el&&el.classList)el.classList.toggle('invalid',bad);
+    if(bad&&!first)first=el;
+  });
+  if(first){first.focus();toast('请填写带 * 的必填项');return false;}
+  if(cfg.autoInc){
+    const el=document.getElementById('f_'+cfg.autoInc);
+    if(el&&dupCode(el.value,editing)){
+      el.classList.add('invalid');el.focus();
+      toast(labelOf(cfg.autoInc)+'「'+el.value.trim()+'」已存在，请换号或先编辑原记录');return false;
+    }
+  }
+  for(const f of cfg.fields){
+    if(f.t!=='number')continue;
+    const el=document.getElementById('f_'+f.k);const v=el.value.trim();
+    if(v&&!/^-?\d+(\.\d+)?$/.test(v)){
+      el.classList.add('invalid');el.focus();toast('「'+f.l+'」请填数字');return false;
+    }
+    el.classList.remove('invalid');
+  }
+  return true;
+}
+function clearForm(keepCommon){
+  cfg.fields.forEach(f=>{
+    const keep=keepCommon&&cfg.keep.includes(f.k);
+    if(!keep)setVal(f,(f.t==='date')?todayStr():(f.d||''));
+    const el=document.getElementById('f_'+f.k);
+    if(el&&el.classList)el.classList.remove('invalid');
+  });
+  const hint=document.getElementById('hint_photo');
+  if(hint)hint.textContent='与照片文件名一致；填好编号后会给出命名建议';
+  updateProgress();
+}
+document.getElementById('collectForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!validate())return;
+  const wasEdit=!!editing;let o;
+  if(editing){
+    const i=records.findIndex(r=>r._id===editing);
+    if(i<0){toast('这条记录已不存在');return;}
+    o=collect(records[i]);o._id=editing;records[i]=o;editing=null;
+    document.getElementById('btnSubmit').textContent='保存这条记录';
+  }else{
+    o=collect(null);o._id='r'+Date.now()+Math.random().toString(36).slice(2,6);records.push(o);
+  }
+  saveRecords();
+  try{localStorage.removeItem(draftKey(cfg));}catch(err){}
+  try{const m={};cfg.keep.forEach(k=>{const f=cfg.fields.find(x=>x.k===k);if(f)m[k]=getVal(f);});
+    localStorage.setItem(commonKey(cfg),JSON.stringify(m));}catch(err){}
+  if(wasEdit){clearForm(false);toast('已更新这条记录');}
+  else{
+    clearForm(true);
+    if(cfg.autoInc){
+      const el=document.getElementById('f_'+cfg.autoInc);
+      const m=(o[cfg.autoInc]||'').match(/^(.*?)(\d+)$/);
+      if(el&&m)el.value=m[1]+String(parseInt(m[2],10)+1).padStart(m[2].length,'0');
+      updateProgress();
+    }
+    toast('已保存，共 '+records.length+' 条');
+  }
+});
+document.getElementById('btnDraft').onclick=()=>{
+  try{localStorage.setItem(draftKey(cfg),JSON.stringify(collect(null)));toast('草稿已存到本机');}
+  catch(e){toast('草稿保存失败');}
+};
+function restoreCommonAndDraft(){
+  try{const m=JSON.parse(localStorage.getItem(commonKey(cfg))||'{}');
+    cfg.keep.forEach(k=>{const f=cfg.fields.find(x=>x.k===k);if(f&&m[k])setVal(f,m[k]);});
+  }catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(draftKey(cfg))||'null');
+    if(d)cfg.fields.forEach(f=>{if(d[f.k]!==undefined)setVal(f,d[f.k]);});
+  }catch(e){}
+  const df=cfg.fields.find(f=>f.t==='date');
+  if(df&&!getVal(df))setVal(df,todayStr());
+  updateProgress();
+}
+
+/* ============================================================
+   列表
+   ============================================================ */
+function badge(v){
+  if(!v)return '<span class="b-gray">—</span>';
+  const b=cfg.badges||{};
+  const cls=(b.green||[]).includes(v)?'b-green':(b.red||[]).includes(v)?'b-red':
+            (b.yellow||[]).includes(v)?'b-yellow':null;
+  return cls?`<span class="badge ${cls}">${esc(v)}</span>`:esc(v);
+}
+function activeCols(){return cfg.cols.filter(k=>cfg.fields.some(f=>f.k===k));}
+function refresh(){
+  renderStats();
+  document.getElementById('tabCount').textContent='('+records.length+')';
+  const kw=document.getElementById('searchInput').value.trim().toLowerCase();
+  const list=records.filter(r=>!kw||Object.values(r).some(v=>String(v).toLowerCase().includes(kw)));
+  const cols=activeCols();
+  document.getElementById('tableHead').innerHTML='<th>操作</th>'+cols.map(k=>`<th>${esc(labelOf(k))}</th>`).join('');
+  document.getElementById('tableBody').innerHTML=list.map(r=>`<tr>
+    <td><div class="row-actions">
+      <button class="mini" data-detail="${esc(r._id)}">详情</button>
+      <button class="mini" data-edit="${esc(r._id)}">编辑</button>
+      <button class="mini del" data-del="${esc(r._id)}">删</button>
+    </div></td>
+    ${cols.map(k=>{const v=r[k]||'';
+      const isBadge=(cfg.badges&&[...(cfg.badges.green||[]),...(cfg.badges.red||[]),...(cfg.badges.yellow||[])].includes(v));
+      return `<td>${isBadge?badge(v):(v?esc(v):'<span class="b-gray">—</span>')}</td>`;
+    }).join('')}
+  </tr>`).join('');
+  document.getElementById('emptyState').style.display=list.length?'none':'block';
+}
+document.getElementById('tableBody').addEventListener('click',e=>{
+  const t=e.target.dataset;
+  if(t.detail){
+    const r=records.find(x=>x._id===t.detail);if(!r)return;
+    document.getElementById('detailTitle').textContent=r.name||r.code||'记录详情';
+    document.getElementById('detailBody').innerHTML=cfg.fields.map(f=>
+      `<div class="detail-row"><span>${esc(f.l)}</span><span>${esc(r[f.k]||'—')}</span></div>`).join('');
+    showModal('detailModal');
+  }
+  if(t.edit){
+    const r=records.find(x=>x._id===t.edit);if(!r)return;
+    cfg.fields.forEach(f=>{setVal(f,r[f.k]||'');const el=document.getElementById('f_'+f.k);
+      if(el&&el.classList)el.classList.remove('invalid');});
+    editing=t.edit;
+    document.getElementById('btnSubmit').textContent='更新这条记录';
+    updateProgress();switchPanel('form');toast('已载入，改完点「更新这条记录」');
+  }
+  if(t.del){
+    if(confirm('删除这条记录？（可在回收站恢复）')){
+      toTrash(records.filter(x=>x._id===t.del));
+      records=records.filter(x=>x._id!==t.del);saveRecords();
+      toast('已删除，30 天内可在回收站恢复');
+      if(editing===t.del){editing=null;
+        document.getElementById('btnSubmit').textContent='保存这条记录';clearForm(false);}
+    }
+  }
+});
+document.getElementById('searchInput').addEventListener('input',refresh);
+document.getElementById('btnTrash').onclick=()=>{renderTrash();showModal('trashModal');};
+document.getElementById('btnCloseTrash').onclick=()=>hideModal('trashModal');
+document.getElementById('btnEmptyTrash').onclick=()=>{
+  if(confirm('清空回收站后，里面的记录将无法恢复，确定吗？')){
+    saveTrash([]);renderTrash();toast('回收站已清空');}
+};
+document.getElementById('trashBody').addEventListener('click',e=>{
+  const rs=e.target.dataset.restore,pg=e.target.dataset.purge;
+  if(rs){
+    const arr=loadTrash();const r=arr.find(x=>x._id===rs);if(!r)return;
+    const key=cfg.autoInc;
+    if(key&&r[key]&&records.some(x=>String(x[key]||'').trim().toLowerCase()===String(r[key]).trim().toLowerCase())){
+      toast(labelOf(key)+' '+r[key]+' 已被占用，请先处理现有记录');return;}
+    delete r._deletedAt;records.push(r);saveRecords();
+    saveTrash(arr.filter(x=>x._id!==rs));renderTrash();toast('已恢复：'+(r.name||r.code||''));
+  }
+  if(pg){
+    if(confirm('彻底删除这条记录？不可恢复。')){
+      saveTrash(loadTrash().filter(x=>x._id!==pg));renderTrash();toast('已彻底删除');}
+  }
+});
+
+/* ============================================================
+   面板 / 弹层
+   ============================================================ */
+function switchPanel(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchPanel(t.dataset.panel));
+function showModal(id){document.getElementById(id).classList.add('show');}
+function hideModal(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)hideModal(m.id);}));
+document.getElementById('btnCloseDetail').onclick=()=>hideModal('detailModal');
+
+/* ============================================================
+   CSV
+   ============================================================ */
+function csvCell(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function parseCSV(text){
+  text=String(text).replace(/^\uFEFF/,'');
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){
+      if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}
+      else cur+=ch;
+    }else{
+      if(ch==='"')q=true;
+      else if(ch===','){row.push(cur);cur='';}
+      else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+      else if(ch!=='\r')cur+=ch;
+    }
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x!==''));
+}
+function csvToRecords(text){
+  const rows=parseCSV(text);
+  if(rows.length<2)throw new Error('empty');
+  const head=rows[0].map(h=>h.replace(/\s*\*/g,'').trim());
+  const map={};
+  cfg.fields.forEach(f=>{const i=head.indexOf(f.l);if(i>=0)map[f.k]=i;});
+  if(Object.keys(map).length<Math.min(3,cfg.fields.length))throw new Error('header');
+  return rows.slice(1).map(r=>{
+    const o={};
+    cfg.fields.forEach(f=>{const i=map[f.k];o[f.k]=i!==undefined?(r[i]||'').trim():'';});
+    o._date=o.date||todayStr();
+    return withId(o);
+  }).filter(o=>cfg.fields.some(f=>o[f.k]));
+}
+function download(name,content,type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ============================================================
+   导出 / 备份 / 导入 / 清空 / 打印
+   ============================================================ */
+document.getElementById('btnExport').onclick=()=>{
+  if(!records.length){toast('还没有数据可导出');return;}
+  const csv='\uFEFF'+[cfg.fields.map(f=>f.l+(f.req?' *':'')),...records.map(r=>cfg.fields.map(f=>r[f.k]||''))]
+    .map(r=>r.map(csvCell).join(',')).join('\r\n');
+  download(cfg.exportName+'_'+todayStr()+'_'+records.length+'条.csv',csv,'text/csv;charset=utf-8');
+  localStorage.setItem(markKey(cfg),String(records.length));
+  updateModeTip();toast('已导出 '+records.length+' 条，Excel 可直接打开');
+};
+document.getElementById('btnBackup').onclick=()=>{
+  download(cfg.exportName+'_备份_'+todayStr()+'.json',
+    JSON.stringify({_tool:'wb-field-collect',_tpl:cfg.id,_time:new Date().toISOString(),records},null,2),
+    'application/json');
+  localStorage.setItem(markKey(cfg),String(records.length));updateModeTip();
+  toast('备份已下载');
+};
+document.getElementById('btnRestore').onclick=()=>document.getElementById('fileInput').click();
+document.getElementById('btnClear').onclick=()=>{
+  if(!records.length){toast('本来就是空的');return;}
+  if(confirm('确定清空全部 '+records.length+' 条记录？（可在回收站恢复）')){
+    toTrash(records);localStorage.setItem(markKey(cfg),'0');
+    records=[];saveRecords();toast('已清空，30 天内可在回收站恢复');}
+};
+document.getElementById('fileInput').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let arr;
+    try{
+      if(/\.(csv|txt)$/i.test(f.name))arr=csvToRecords(rd.result);
+      else{
+        const j=JSON.parse(rd.result);
+        const list=Array.isArray(j)?j:(j&&Array.isArray(j.records)?j.records:null);
+        if(!list)throw new Error('json');
+        arr=list.filter(Boolean).map(withId);
+      }
+      if(!arr.length)throw new Error('empty');
+    }catch(err){
+      toast('读不出数据：请选择本工具导出的 CSV 或 JSON 备份');
+      e.target.value='';return;
+    }
+    pendingImport=arr;
+    const key=cfg.autoInc;
+    const codes=key?arr.map(r=>r[key]).filter(Boolean):[];
+    document.getElementById('restoreInfo').textContent=
+      '文件含 '+arr.length+' 条记录'+(codes.length?'（'+codes[0]+' … '+codes[codes.length-1]+'）':'')+
+      '。合并追加按'+labelOf(key||'code')+'去重；覆盖全部会替换当前 '+records.length+' 条。';
+    showModal('restoreModal');e.target.value='';
+  };
+  rd.readAsText(f,'UTF-8');
+});
+function doImport(mode){
+  if(!pendingImport)return;
+  if(mode==='replace'){
+    records=pendingImport.slice();
+  }else{
+    const key=cfg.autoInc;
+    const map=new Map();
+    records.forEach(r=>map.set(key?(String(r[key]||'').trim().toLowerCase()||r._id):r._id,r));
+    let added=0,dup=0;
+    pendingImport.forEach(r=>{
+      const k=key?(String(r[key]||'').trim().toLowerCase()||r._id):r._id;
+      if(map.has(k))dup++;else{map.set(k,r);added++;}
+    });
+    records=[...map.values()];
+    hideModal('restoreModal');pendingImport=null;saveRecords();
+    toast('已合并：新增 '+added+' 条，跳过重复 '+dup+' 条');return;
+  }
+  hideModal('restoreModal');pendingImport=null;saveRecords();
+  toast('已覆盖导入 '+records.length+' 条');
+}
+document.getElementById('btnMerge').onclick=()=>doImport('merge');
+document.getElementById('btnReplace').onclick=()=>{if(confirm('覆盖会替换当前全部数据，确定吗？'))doImport('replace');};
+document.getElementById('btnCancelRestore').onclick=()=>{hideModal('restoreModal');pendingImport=null;};
+document.getElementById('btnPrint').onclick=()=>{
+  if(!records.length){toast('还没有数据可打印');return;}
+  switchPanel('list');setTimeout(()=>window.print(),150);
+};
+
+/* ============================================================
+   配置面板
+   ============================================================ */
+let draft=null;   // 编辑中的配置副本
+
+function renderConfigPanel(){
+  draft=clone(cfg);
+  // 模板
+  document.getElementById('tplGrid').innerHTML=Object.values(TEMPLATES).map(t=>`
+    <div class="tpl ${t.id===cfg.id?'on':''}" data-tpl="${t.id}">
+      <b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div>`).join('');
+  document.getElementById('cfgTitle').value=draft.title;
+  document.getElementById('cfgSub').value=draft.sub;
+  document.getElementById('cfgExport').value=draft.exportName;
+  document.getElementById('cfgAuto').innerHTML='<option value="">不自动递增</option>'+
+    draft.fields.filter(f=>f.t==='text').map(f=>`<option value="${esc(f.k)}">${esc(f.l)}</option>`).join('');
+  document.getElementById('cfgAuto').value=draft.autoInc||'';
+  renderFieldEditor();
+  renderColPick();
+}
+function renderFieldEditor(){
+  const box=document.getElementById('fieldEditor');
+  box.innerHTML=draft.fields.map((f,i)=>{
+    const needOpts=f.t==='select'||f.t==='multi';
+    return `<div class="fcard" data-i="${i}">
+      <div class="row1">
+        <div class="idx">${i+1}</div>
+        <input data-prop="l" value="${esc(f.l)}" placeholder="字段名">
+        <select data-prop="t">${['text','number','date','select','multi','textarea','gps'].map(t=>
+          `<option value="${t}" ${f.t===t?'selected':''}>${typeName(t)}</option>`).join('')}</select>
+        <select data-prop="g">${draft.groups.map(g=>
+          `<option value="${esc(g.k)}" ${f.g===g.k?'selected':''}>${esc(g.l)}</option>`).join('')}</select>
+      </div>
+      <div class="row2">
+        ${needOpts?`<input class="opts" data-prop="o" value="${esc((f.o||[]).join('，'))}" placeholder="选项，用逗号分隔">`:''}
+        <input data-prop="ph" value="${esc(f.ph||'')}" placeholder="输入提示（选填）">
+        <input data-prop="hint" value="${esc(f.hint||'')}" placeholder="填写说明（选填）">
+      </div>
+      <div class="row3">
+        <label class="chk"><input type="checkbox" data-prop="req" ${f.req?'checked':''}>必填</label>
+        <label class="chk"><input type="checkbox" data-prop="full" ${f.full?'checked':''}>占整行</label>
+        <label class="chk"><input type="checkbox" data-prop="keep" ${(f.keep!==undefined?f.keep:draft.keep.includes(f.k))?'checked':''}>保存后保留</label>
+        <span style="flex:1"></span>
+        <button class="mini" data-act="up">上移</button>
+        <button class="mini" data-act="down">下移</button>
+        <button class="mini del" data-act="del">删除</button>
+      </div></div>`;
+  }).join('');
+}
+function renderColPick(){
+  document.getElementById('colPick').innerHTML=draft.fields.map(f=>`
+    <label class="chk"><input type="checkbox" data-col="${esc(f.k)}" ${draft.cols.includes(f.k)?'checked':''}>${esc(f.l)}</label>`).join('');
+}
+function syncDraftFromDom(){
+  draft.title=document.getElementById('cfgTitle').value.trim()||draft.title;
+  draft.sub=document.getElementById('cfgSub').value.trim();
+  draft.exportName=document.getElementById('cfgExport').value.trim()||draft.exportName;
+  draft.autoInc=document.getElementById('cfgAuto').value;
+  document.querySelectorAll('#fieldEditor .fcard').forEach(card=>{
+    const f=draft.fields[Number(card.dataset.i)];
+    card.querySelectorAll('[data-prop]').forEach(el=>{
+      const p=el.dataset.prop;
+      if(el.type==='checkbox')f[p]=el.checked;
+      else if(p==='o')f.o=el.value.split(/[，,、]/).map(s=>s.trim()).filter(Boolean);
+      else f[p]=el.value;
+    });
+  });
+  draft.cols=[...document.querySelectorAll('#colPick input:checked')].map(i=>i.dataset.col);
+}
+document.getElementById('fieldEditor').addEventListener('change',e=>{
+  syncDraftFromDom();
+  if(e.target.dataset.prop==='t'||e.target.dataset.prop==='l'){renderFieldEditor();renderColPick();}
+});
+document.getElementById('fieldEditor').addEventListener('click',e=>{
+  const act=e.target.dataset.act;if(!act)return;
+  syncDraftFromDom();
+  const i=Number(e.target.closest('.fcard').dataset.i);
+  const arr=draft.fields;
+  if(act==='up'&&i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];}
+  else if(act==='down'&&i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];}
+  else if(act==='del'){
+    if(!confirm('删除字段「'+arr[i].l+'」？新表单将不再收集该项。'))return;
+    arr.splice(i,1);
+  }else return;
+  renderFieldEditor();renderColPick();
+});
+document.getElementById('btnAddField').onclick=()=>{
+  syncDraftFromDom();
+  const g=draft.groups[0]?draft.groups[0].k:'';
+  draft.fields.push({k:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+    l:'新字段',t:'text',g:g,ph:'',hint:''});
+  renderFieldEditor();renderColPick();
+  const box=document.getElementById('fieldEditor');box.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.getElementById('btnAddGroup').onclick=()=>{
+  syncDraftFromDom();
+  const name=prompt('新分组名称：');
+  if(!name)return;
+  draft.groups.push({k:'g'+Date.now().toString(36),l:name.trim()});
+  renderFieldEditor();
+};
+document.getElementById('colPick').addEventListener('change',syncDraftFromDom);
+document.getElementById('cfgTitle').addEventListener('change',syncDraftFromDom);
+document.getElementById('cfgSub').addEventListener('change',syncDraftFromDom);
+document.getElementById('cfgExport').addEventListener('change',syncDraftFromDom);
+document.getElementById('cfgAuto').addEventListener('change',syncDraftFromDom);
+
+document.getElementById('tplGrid').addEventListener('click',e=>{
+  const t=e.target.closest('.tpl');if(!t)return;
+  const id=t.dataset.tpl;
+  if(id===cfg.id)return;
+  if(!confirm('切换到「'+TEMPLATES[id].name+'」？当前模板的数据会保留在本机，不会丢失。'))return;
+  try{localStorage.setItem(CFG_STORE,id);}catch(err){}
+  boot(true);switchPanel('config');toast('已切换模板：'+TEMPLATES[id].name);
+});
+document.getElementById('btnSaveCfg').onclick=()=>{
+  syncDraftFromDom();
+  if(!draft.fields.length){toast('至少保留一个字段');return;}
+  if(!draft.fields.some(f=>f.l.trim())){toast('字段名不能为空');return;}
+  draft.keep=draft.fields.filter(f=>f.keep).map(f=>f.k);
+  draft.fields.forEach(f=>{if(f.req===undefined)f.req=0;});
+  cfg=draft;
+  persistCfg();boot(false);toast('配置已保存并生效');
+};
+document.getElementById('btnResetCfg').onclick=()=>{
+  if(!confirm('还原为内置模板默认字段？当前模板已保存的记录不受影响。'))return;
+  try{localStorage.removeItem(cfgKey(cfg.id));}catch(e){}
+  boot(true);toast('已还原模板默认配置');
+};
+document.getElementById('btnExportCfg').onclick=()=>{
+  syncDraftFromDom();
+  download('采集字段配置_'+cfg.id+'_'+todayStr()+'.json',
+    JSON.stringify({_tool:'wb-field-collect-config',cfg:draft},null,2),'application/json');
+  toast('配置已导出，可发给别人导入复用');
+};
+document.getElementById('btnImportCfg').onclick=()=>document.getElementById('cfgFile').click();
+document.getElementById('cfgFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const j=JSON.parse(rd.result);
+      const c=j.cfg||j;
+      if(!c||!Array.isArray(c.fields)||!Array.isArray(c.groups))throw new Error('bad');
+      if(!c.theme)c.theme=cfg.theme;
+      c.id=cfg.id;c.storageKey=cfg.storageKey;c.badges=c.badges||cfg.badges;
+      c.stats=c.stats||cfg.stats;c.guide=c.guide||cfg.guide;
+      cfg=c;persistCfg();boot(false);switchPanel('config');toast('配置已导入');
+    }catch(err){toast('这个文件不是有效的字段配置');}
+    e.target.value='';
+  };
+  rd.readAsText(f,'UTF-8');
+});
+
+/* ============================================================
+   启动
+   ============================================================ */
+function boot(resetForm){
+  cfg=loadCfg();
+  applyTheme();renderHeader();renderForm();renderGuide();renderConfigPanel();
+  records=loadRecords();
+  if(resetForm)clearForm(false);
+  restoreCommonAndDraft();
+  editing=null;
+  document.getElementById('btnSubmit').textContent='保存这条记录';
+  updateTrashCount();updateModeTip();refresh();
+}
+boot(true);
+</script>
+</body>
+</html>
