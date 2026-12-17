@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html data-page-node-id="TQZLYTRw8Gv3OqOEdZLxGb" lang="zh-CN">
+<head data-page-node-id="02sAAWXGgma7bDB8aMCSvu">
+<meta data-page-node-id="YGucNtnSGX0jM5aUfAA0EC" charset="UTF-8">
+<meta data-page-node-id="YNfWmRQcC1PBQNEfbwQ5lu" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title data-page-node-id="5FwNGmiVqV2Z6rgj7r8qCW" data-pnid-children="cpqraJgx3Us32tTxeBYAIC">手势忍者 · Hand Ninja</title>
+<style data-page-node-id="rJmAYaEmJaxVitYAYpaSzo" data-pnid-children="085uFwSGBj3kjjxxWhTk7x">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1a3e; font-family: 'Comic Sans MS', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+  #video { display: none; }
+  #game { position: fixed; inset: 0; z-index: 1; }
+
+  .hidden { display: none !important; }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, rgba(40,30,80,.78), rgba(10,10,25,.9));
+    backdrop-filter: blur(8px); color: #fff; text-align: center; padding: 24px;
+  }
+  .title {
+    font-size: clamp(42px, 8vw, 84px); color: #ffd93d;
+    text-shadow: 0 5px 0 #c47b00, 0 10px 26px rgba(0,0,0,.6);
+    letter-spacing: 2px; transform: rotate(-2deg); margin-bottom: 6px;
+  }
+  .subtitle { font-size: clamp(14px, 2.4vw, 20px); color: #b8c0ff; margin-bottom: 32px; }
+
+  .btn {
+    background: linear-gradient(180deg, #ff9a5b, #ff5e3a);
+    color: #fff; border: 4px solid #fff; border-radius: 50px;
+    padding: 15px 52px; font-size: clamp(20px, 3vw, 28px);
+    font-family: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 6px 0 #b8331a, 0 10px 24px rgba(0,0,0,.45);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #b8331a; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+
+  .link-btn {
+    margin-top: 20px; background: none; border: none; color: #8ad8ff;
+    font-family: inherit; font-size: 15px; cursor: pointer; text-decoration: underline dotted;
+  }
+  .link-btn:hover { color: #fff; }
+
+  .tips { margin-top: 26px; max-width: 560px; line-height: 2.1; font-size: clamp(13px, 2vw, 16px); color: #d7defc; }
+  .tips b { color: #ffd93d; }
+
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 18px 28px; color: #fff; pointer-events: none;
+  }
+  .score-label { font-size: 14px; opacity: .85; text-shadow: 0 2px 6px #000; }
+  .score-value { font-size: 52px; font-weight: bold; color: #ffd93d; line-height: 1; text-shadow: 0 3px 0 #a86a00, 0 4px 12px #000; }
+  .lives { font-size: 30px; letter-spacing: 3px; text-shadow: 0 2px 8px #000; }
+
+  #status {
+    position: fixed; bottom: 16px; left: 0; right: 0; z-index: 5;
+    text-align: center; color: rgba(255,255,255,.75); font-size: 13px; pointer-events: none;
+  }
+
+  .result-label { font-size: 18px; color: #b8c0ff; margin-top: 12px; }
+  .result-score { font-size: 84px; color: #ffd93d; line-height: 1.1; text-shadow: 0 4px 0 #a86a00; }
+  .best { margin-top: 6px; font-size: 17px; color: #8affc1; }
+</style>
+</head>
+<body data-page-node-id="5Wwkozm2uLKZ5f3le0hdNF">
+
+<video data-page-node-id="0LFYKO9yMp5ihhMAtuYnMe" autoplay id="video" muted playsinline></video>
+<canvas data-page-node-id="JODoMN5YTvFRy9mhI6vHpu" id="game"></canvas>
+
+<div data-page-node-id="gVOmwo7Qjkgm5966kBSV5O" class="hidden" id="hud">
+  <div data-page-node-id="BskeklYaYxGrOMhXXhDQ60"><div data-page-node-id="mcYNmTLjpbIJsqldHjjGU1" class="score-label"><!--pnid:5nl8rH05gh7jSKxMDvm6KK-->得分</div><div data-page-node-id="ymuoviHMwCzklgc9WgWvWb" class="score-value" id="score"><!--pnid:9tiX3zoJNas20lWcGbtn4M-->0</div></div>
+  <div data-page-node-id="HXd4Zg51vUMobWyZal2Npq" class="lives" id="lives"><!--pnid:J7kQG0kDEJnsCZwJnKnNlO-->❤️❤️❤️</div>
+</div>
+<div data-page-node-id="ywRI7GMq7YfXA6sp0EUbD9" class="hidden" id="status"><!--pnid:Jy5Xv9mOWYLmIHWPQjHpTJ-->食指划过水果切开 · 别碰炸弹 💣 · 漏掉水果会扣命</div>
+
+<div data-page-node-id="IbrfiTUrepJCCyZbOS9FQT" class="overlay" id="startScreen">
+  <h1 data-page-node-id="HtrVDNNUtnPkvTxfTt6O1C" class="title"><!--pnid:gz19eIpNqXYkVPyvmq6Aja-->🍉 手势忍者</h1>
+  <div data-page-node-id="XoRAcnpQ26KglImiIYFP7n" class="subtitle"><!--pnid:wrLoTZLISjQv0YqWCO6UUy-->Hand Ninja — 用你的食指切开水果</div>
+  <div data-page-node-id="fC8uH3c6dhzuYSpZmtXSrB" id="camHint" style="font-size:14px; color:#8affc1; margin:-14px 0 18px"><!--pnid:UnczW7TDDUIViFhO7Sgp9K-->📷 正在请求摄像头权限…</div>
+  <button data-page-node-id="4BdxjHykMBTBieqhR9lvHm" class="btn" disabled id="startBtn"><!--pnid:5XKfmzSUHUCuWZB2Lc9GN2-->识别库加载中…</button>
+  <button data-page-node-id="WkTSItnFhvgDvCapldkOnR" class="link-btn" id="newWinBtn" style="display:block; margin-top:12px"><!--pnid:HQ7WpbzXSjxoDot7X33JjW-->🗗 在新窗口打开（摄像头更稳定）→</button>
+  <button data-page-node-id="auef2MLvEQF1rO1VUhAoy2" class="link-btn" id="mouseBtn"><!--pnid:qBDZZ6rJ9b2KL1LEpM4DbY-->没有摄像头？用鼠标试玩 →</button>
+  <div data-page-node-id="8NMq22Di2cqvZPpe3tXU6C" class="tips">
+    <div data-page-node-id="lQTGnyxmqJLhtZzSt1O2vo"><!--pnid:YFC84SJ7EjPMcvTjbeujgz-->📷 允许摄像头权限，<b data-page-node-id="EOueOqKuEN8Lp8OhCDuNGr"><!--pnid:sVm2O1EN0lV35BIfRQQX7X-->伸出食指</b><!--pnid:bN5uwWM3JvhCJXsejmjOBb-->对准镜头</div>
+    <div data-page-node-id="KyZmsRRAjRgdhL0rwrCaMy"><!--pnid:4WTJWOtzISfm4Kjw7Indi8-->🔪 用<b data-page-node-id="LkEK2Z7e3JL0LbMuqgla5h"><!--pnid:mGup1E5Id2DTc8Z6PWe9rY-->食指指尖</b><!--pnid:jXtCOmN5T4R5LOotKpdWV5-->快速划过水果即可切开</div>
+    <div data-page-node-id="M7LPCYqMZKG8Grn4EgxWGe"><!--pnid:KndV7gmp8OhgRWqhTTtT9a-->💣 切到炸弹扣一条命，漏掉水果也扣命</div>
+    <div data-page-node-id="6opl57E6zbjNWp6q18HCzQ"><!--pnid:8JthplwoGBpHZeMxk6kO8S-->🔥 一次划中多个水果触发 <b data-page-node-id="oNnnbBx1NjObAwkudCxAk1"><!--pnid:7vs4uelwomkKuUnI3TPtoO-->COMBO</b><!--pnid:Njd2W812CQZDZrDlKiJ0C8--> 加分</div>
+  </div>
+</div>
+
+<div data-page-node-id="O5BYibeZRMzrXrgq0KjNK2" class="overlay hidden" id="overScreen">
+  <h1 data-page-node-id="bqrHugyq8bgxvLLpIUPoPu" class="title" style="font-size:clamp(34px,6vw,64px)"><!--pnid:KvPjmWRdzJzGIXfRpdJTdr-->游戏结束</h1>
+  <div data-page-node-id="k97cWk5DVrtU5ZTJmD2eF1" class="result-label"><!--pnid:Sa4hT5MrZmNTe7UYM0iS3k-->本局得分</div>
+  <div data-page-node-id="OKXDvOY4z2wTZjikBS1ojX" class="result-score" id="finalScore"><!--pnid:Ze9FrBpOTuMhszmxOShV2S-->0</div>
+  <div data-page-node-id="AVyCwujCFLzWOqzQ14v44z" class="best" id="bestScore"><!--pnid:oOM18WheWbsY8GxYYI73m7-->最高分 0</div>
+  <button data-page-node-id="NQ1J7StLKv2Cs1ZSKCYO9Q" class="btn" id="restartBtn" style="margin-top:28px"><!--pnid:3N25KMShKgjOYr4RVlZ0lH-->再来一局</button>
+</div>
+
+<script data-page-node-id="bSUImTmfKPE8YGuCexu66q" src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script data-page-node-id="hVBDy7tT67iyonm1oOr1Z1" src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script data-page-node-id="jKZUJZiCp7On7OTNLmQQKV" data-pnid-children="lhxXbKQvRNkVmry8W273fH">
+(() => {
+'use strict';
+
+// ---------- DOM ----------
+const video = document.getElementById('video');
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const $ = id => document.getElementById(id);
+const startBtn = $('startBtn'), mouseBtn = $('mouseBtn'), restartBtn = $('restartBtn'), newWinBtn = $('newWinBtn');
+const startScreen = $('startScreen'), overScreen = $('overScreen');
+const hud = $('hud'), statusBar = $('status');
+const scoreEl = $('score'), livesEl = $('lives'), camHint = $('camHint');
+const finalScoreEl = $('finalScore'), bestScoreEl = $('bestScore');
+
+// ---------- 画布 ----------
+let W = 0, H = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------- 状态 ----------
+const state = {
+  mode: 'idle',            // idle | playing | over
+  score: 0, lives: 3,
+  fruits: [], halves: [], particles: [], texts: [], blade: [],
+  spawnTimer: 0, lastCut: 0, combo: 0, elapsed: 0,
+  handDetected: false, tip: null, prevTip: null,
+  shake: 0, shakeMax: 0, flash: 0, flashColor: '255,255,255',  // 镜头震动 / 闪光
+};
+const TYPES = ['watermelon', 'orange', 'apple', 'kiwi', 'lemon'];
+const FLESH = { watermelon: '#ff4d5a', orange: '#ffa42b', apple: '#fff2d5', kiwi: '#8bc34a', lemon: '#fff27a' };
+const SKIN  = { watermelon: '#39a84d', orange: '#ff9f1c', apple: '#e63348', kiwi: '#8b5a2b', lemon: '#f5d92b' };
+
+let hands = null, camera = null;
+let vp = { dx: 0, dy: 0, dw: 0, dh: 0 };
+let mouseMode = false;
+let cameraStarted = false;
+
+// ---------- MediaPipe ----------
+async function initMediaPipe() {
+  try {
+    if (typeof Hands === 'undefined') throw new Error('Hands 未加载');
+    hands = new Hands({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
+    hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.6, minTrackingConfidence: 0.6 });
+    hands.onResults(onHandResults);
+    startBtn.disabled = false;
+    startBtn.textContent = '🎮 开始游戏';
+    // 库就绪后先枚举设备，再请求摄像头权限
+    await probeDevices();
+    if (camDeviceInfo.indexOf('没有检测到') >= 0) {
+      camHint.innerHTML = camDeviceInfo + '<br>· 请改用下方「用鼠标试玩」';
+      camHint.style.color = '#ff9a9a';
+    } else {
+      startCamera();
+    }
+  } catch (e) {
+    startBtn.disabled = false;
+    startBtn.textContent = '识别库加载失败，点此重试';
+  }
+}
+
+async function initCamera() {
+  if (cameraStarted) return;
+  camera = new Camera(video, {
+    onFrame: async () => { if (hands) await hands.send({ image: video }); },
+    width: 640, height: 480
+  });
+  await camera.start();
+  cameraStarted = true;
+}
+
+// 摄像头错误诊断：把真实原因显示出来
+function camErrText(e) {
+  const n = (e && e.name) || '';
+  const m = {
+    NotAllowedError: '权限被拒绝（没弹出授权框，多半是 iframe 无权限或缺少点击手势）',
+    PermissionDeniedError: '权限被拒绝',
+    NotFoundError: '没有检测到摄像头设备',
+    DevicesNotFoundError: '没有检测到摄像头设备',
+    NotReadableError: '摄像头被占用或无法读取（关掉会议/相机类软件再试）',
+    TrackStartError: '摄像头被占用或无法启动',
+    OverconstrainedError: '摄像头不支持请求的分辨率',
+    SecurityError: '安全限制：需要 https 或 localhost',
+    TypeError: '摄像头 API 不可用（非安全上下文）'
+  };
+  return m[n] || ((e && e.message) ? e.message : '未知错误');
+}
+
+function camEnvHints() {
+  const tips = [];
+  if (!window.isSecureContext) tips.push('· 当前不是安全上下文：请用 localhost / https 打开，别用 file:// 双击');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) tips.push('· 浏览器未提供摄像头 API（非安全上下文或旧浏览器）');
+  if (window.self !== window.top) tips.push('· 检测到在预览面板(iframe)内：iframe 默认无摄像头权限，请点下方「在新窗口打开」');
+  if (camDeviceInfo) tips.push('· ' + camDeviceInfo);
+  return tips;
+}
+
+// 枚举摄像头设备，判断机器到底有没有摄像头
+let camDeviceInfo = '';
+async function probeDevices() {
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+      camDeviceInfo = '无法枚举设备（API 不可用）'; return;
+    }
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d => d.kind === 'videoinput');
+    camDeviceInfo = cams.length === 0
+      ? '⚠️ 本机没有检测到任何摄像头设备！可能是笔记本没开摄像头开关 / 没插 USB 摄像头 / 被禁用'
+      : `检测到 ${cams.length} 个摄像头设备：${cams.map(c => c.label || '(未授权)').join('、')}`;
+  } catch (e) {
+    camDeviceInfo = '枚举设备失败：' + (e && e.message ? e.message : '未知');
+  }
+}
+
+function showCamFail(e) {
+  const lines = ['⚠️ 摄像头开启失败：' + camErrText(e)].concat(camEnvHints());
+  camHint.innerHTML = lines.join('<br>');
+  camHint.style.color = '#ff9a9a';
+  startBtn.disabled = false;
+  startBtn.textContent = '📷 点击重试开启摄像头';
+}
+
+// 自动开启摄像头（预览在标题页就可见）
+async function startCamera() {
+  camHint.textContent = '📷 正在请求摄像头权限…';
+  camHint.style.color = '#ffd93d';
+  await probeDevices();   // 先枚举设备，便于诊断
+  try {
+    await initCamera();
+    camHint.textContent = '✅ 摄像头已开启 · 伸出食指对准镜头';
+    camHint.style.color = '#8affc1';
+  } catch (e) {
+    showCamFail(e);
+  }
+}
+
+function updateVideoParams() {
+  if (!video.videoWidth) return;
+  const s = Math.max(W / video.videoWidth, H / video.videoHeight);
+  const dw = video.videoWidth * s, dh = video.videoHeight * s;
+  vp = { dx: (W - dw) / 2, dy: (H - dh) / 2, dw, dh };
+}
+
+function onHandResults(res) {
+  updateVideoParams();
+  const lm = res.multiHandLandmarks && res.multiHandLandmarks[0];
+  state.handDetected = !!lm;
+  if (!lm) { state.tip = null; state.prevTip = null; return; }
+  const idx = lm[8];                       // 食指指尖
+  const x = W - (vp.dx + idx.x * vp.dw);   // 镜像映射
+  const y = vp.dy + idx.y * vp.dh;
+  state.prevTip = state.tip || { x, y };
+  state.tip = { x, y };
+  pushBlade(x, y);
+  if (state.mode === 'playing') checkSlices();
+}
+
+function pushBlade(x, y) {
+  state.blade.push({ x, y, t: performance.now() });
+  if (state.blade.length > 16) state.blade.shift();
+}
+
+// 镜头震动 + 闪光触发
+function kick(power, flashColor, flashStrength) {
+  state.shake = Math.max(state.shake, power);
+  state.shakeMax = Math.max(state.shakeMax, power);
+  if (flashColor && flashStrength) {
+    state.flash = Math.max(state.flash, flashStrength);
+    state.flashColor = flashColor;
+  }
+}
+
+// ---------- 切割判定 ----------
+function checkSlices() {
+  const a = state.prevTip, b = state.tip;
+  if (!a || !b) return;
+  if (Math.hypot(b.x - a.x, b.y - a.y) < 4) return;   // 手静止时不切
+  for (let i = state.fruits.length - 1; i >= 0; i--) {
+    if (segCircle(a, b, state.fruits[i])) sliceFruit(i);
+  }
+}
+
+function segCircle(p1, p2, c) {
+  const dx = p2.x - p1.x, dy = p2.y - p1.y;
+  const L2 = dx * dx + dy * dy;
+  let t = L2 ? ((c.x - p1.x) * dx + (c.y - p1.y) * dy) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(c.x - (p1.x + t * dx), c.y - (p1.y + t * dy)) < c.r + 8;
+}
+
+function sliceFruit(i) {
+  const f = state.fruits[i];
+  state.fruits.splice(i, 1);
+
+  if (f.type === 'bomb') {
+    state.lives--; state.combo = 0;
+    burst(f.x, f.y, '#ff6a2a', 34);
+    burst(f.x, f.y, '#ffd93d', 16);
+    state.texts.push({ x: f.x, y: f.y - 20, text: '💥 -1 ❤', color: '#ff6a4a', life: 1, vy: -1.2 });
+    kick(26, '255,90,40', .62);   // 炸弹：猛烈震动 + 橙红闪光
+    playBomb(); updateHUD();
+    if (state.lives <= 0) endGame();
+    return;
+  }
+
+  const now = performance.now();
+  state.combo = (now - state.lastCut < 420) ? state.combo + 1 : 1;
+  state.lastCut = now;
+  const gain = 10 * state.combo;
+  state.score += gain;
+
+  const ang = Math.atan2(f.vy, f.vx) + Math.PI / 2;
+  for (const dir of [-1, 1]) {
+    state.halves.push({
+      type: f.type, x: f.x + dir * f.r * 0.22, y: f.y,
+      vx: f.vx * 0.5 + Math.cos(ang) * dir * 3.4,
+      vy: f.vy * 0.5 + Math.sin(ang) * dir * 3.4 - 1.5,
+      rot: f.rot, vr: dir * 0.09, side: dir, r: f.r, life: 1
+    });
+  }
+  burst(f.x, f.y, FLESH[f.type], 16);
+  state.texts.push({
+    x: f.x, y: f.y - 28,
+    text: state.combo > 1 ? `${state.combo} COMBO! +${gain}` : `+${gain}`,
+    color: state.combo > 1 ? '#ffd93d' : '#ffffff', life: 1, vy: -1.3
+  });
+  // 连击越高，震动和闪光越强
+  const kickPower = state.combo > 1 ? Math.min(6 + state.combo * 2.2, 18) : 5;
+  kick(kickPower, state.combo > 2 ? '255,230,120' : '255,255,255', state.combo > 1 ? Math.min(.12 + state.combo * .045, .4) : .07);
+  if (state.combo > 1) playCombo(state.combo);
+  playSlice();
+  updateHUD();
+}
+
+function burst(x, y, color, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 7;
+    state.particles.push({
+      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2.5,
+      r: 3 + Math.random() * 5, color, life: 1, decay: 0.012 + Math.random() * 0.014
+    });
+  }
+}
+
+// ---------- 生成水果 ----------
+function spawnWave() {
+  const n = Math.random() < 0.5 ? 2 + Math.floor(Math.random() * 2) : 1;
+  const bombChance = Math.min(0.08 + state.elapsed / 60000 * 0.13, 0.22);
+  for (let i = 0; i < n; i++) {
+    const isBomb = i === 0 && Math.random() < bombChance;
+    const type = isBomb ? 'bomb' : TYPES[Math.floor(Math.random() * TYPES.length)];
+    const r = isBomb ? 34 : 36 + Math.random() * 16;
+    const x = W * 0.14 + Math.random() * W * 0.72;
+    const vy = -(16 + Math.random() * 4);
+    state.fruits.push({
+      type, x, y: H + 60,
+      vx: (W * 0.5 - x) / 110 + (Math.random() - 0.5) * 2.2,
+      vy, r, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.07
+    });
+  }
+}
+
+// ---------- 主循环 ----------
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((now - last) / 16.67, 2.5);
+  last = now;
+  render();
+  if (state.mode !== 'playing') return;
+  state.elapsed += dt * 16.67;
+  update(dt, now);
+}
+
+function update(dt, now) {
+  state.spawnTimer -= dt * 16.67;
+  if (state.spawnTimer <= 0) {
+    spawnWave();
+    const speed = Math.max(0.48, 1 - state.elapsed / 120000);
+    state.spawnTimer = (750 + Math.random() * 850) * speed;
+  }
+
+  for (let i = state.fruits.length - 1; i >= 0; i--) {
+    const f = state.fruits[i];
+    f.vy += 0.3 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt;
+    if (f.y - f.r > H + 70) {
+      state.fruits.splice(i, 1);
+      if (f.type !== 'bomb') {
+        state.lives--; state.combo = 0; updateHUD();
+        state.texts.push({ x: Math.min(Math.max(f.x, 70), W - 70), y: H - 70, text: '漏掉了!', color: '#ff9a9a', life: 1, vy: -1 });
+        if (state.lives <= 0) endGame();
+      }
+    }
+  }
+
+  for (let i = state.halves.length - 1; i >= 0; i--) {
+    const h = state.halves[i];
+    h.vy += 0.32 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.rot += h.vr * dt; h.life -= 0.008 * dt;
+    if (h.life <= 0 || h.y > H + 110) state.halves.splice(i, 1);
+  }
+  for (let i = state.particles.length - 1; i >= 0; i--) {
+    const p = state.particles[i];
+    p.vy += 0.22 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
+    if (p.life <= 0) state.particles.splice(i, 1);
+  }
+  for (let i = state.texts.length - 1; i >= 0; i--) {
+    const t = state.texts[i];
+    t.y += t.vy * dt; t.life -= 0.017 * dt;
+    if (t.life <= 0) state.texts.splice(i, 1);
+  }
+  const cutoff = now - 420;
+  while (state.blade.length && state.blade[0].t < cutoff) state.blade.shift();
+
+  // 镜头震动 / 闪光衰减
+  if (state.shake > 0) state.shake = Math.max(0, state.shake - state.shakeMax * 0.055 * dt);
+  state.shakeMax = Math.max(0, state.shakeMax - 0.35 * dt);
+  if (state.flash > 0) state.flash = Math.max(0, state.flash - 0.045 * dt);
+}
+
+// ---------- 绘制 ----------
+function render() {
+  // 镜头震动：整个画面（含摄像头背景）一起晃
+  const sx = state.shake ? (Math.random() * 2 - 1) * state.shake : 0;
+  const sy = state.shake ? (Math.random() * 2 - 1) * state.shake : 0;
+  ctx.save();
+  ctx.translate(sx, sy);
+
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1c1b42'); bg.addColorStop(1, '#2d1b4e');
+  ctx.fillStyle = bg; ctx.fillRect(-40, -40, W + 80, H + 80);
+
+  if (video.readyState >= 2 && video.videoWidth) {
+    updateVideoParams();
+    const p = vp;
+    ctx.save();
+    ctx.filter = 'brightness(.55) saturate(1.15)';
+    ctx.translate(W, 0); ctx.scale(-1, 1);
+    ctx.drawImage(video, p.dx, p.dy, p.dw, p.dh);
+    ctx.restore();
+    ctx.filter = 'none';
+  }
+
+  state.halves.forEach(h => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, h.life);
+    ctx.translate(h.x, h.y); ctx.rotate(h.rot);
+    drawFruit(h.type, h.r, h.side < 0 ? 'left' : 'right');
+    ctx.restore();
+  });
+  state.fruits.forEach(f => {
+    ctx.save();
+    ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+    drawFruit(f.type, f.r, null);
+    ctx.restore();
+  });
+
+  state.particles.forEach(p => {
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, p.r * p.life), 0, 7); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  drawBlade();
+
+  if (state.tip) {
+    ctx.save();
+    ctx.shadowBlur = 22; ctx.shadowColor = '#7df9ff';
+    ctx.fillStyle = '#7df9ff';
+    ctx.beginPath(); ctx.arc(state.tip.x, state.tip.y, 7, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(state.tip.x, state.tip.y, 14, 0, 7); ctx.stroke();
+    ctx.restore();
+  }
+
+  state.texts.forEach(t => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, t.life);
+    ctx.font = 'bold 28px "Comic Sans MS","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.55)';
+    ctx.strokeText(t.text, t.x, t.y);
+    ctx.fillStyle = t.color; ctx.fillText(t.text, t.x, t.y);
+    ctx.restore();
+  });
+
+  if (state.mode === 'playing' && !state.handDetected && !mouseMode) {
+    ctx.save();
+    ctx.font = '20px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillText('✋ 请让食指出现在画面中', W / 2, H / 2);
+    ctx.restore();
+  }
+
+  ctx.restore();  // 结束镜头震动变换
+
+  // 闪光覆盖层（不随震动，铺满全屏）
+  if (state.flash > 0.002) {
+    ctx.fillStyle = `rgba(${state.flashColor},${state.flash})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function drawBlade() {
+  const b = state.blade;
+  if (b.length < 2) return;
+  const now = performance.now();
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.shadowBlur = 18; ctx.shadowColor = '#7df9ff';
+  for (let i = 1; i < b.length; i++) {
+    const alpha = Math.max(0, 1 - (now - b[i].t) / 420);
+    ctx.strokeStyle = `rgba(125,249,255,${alpha * 0.85})`;
+    ctx.lineWidth = 2 + (i / b.length) * 13;
+    ctx.beginPath(); ctx.moveTo(b[i - 1].x, b[i - 1].y); ctx.lineTo(b[i].x, b[i].y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// 单个水果；cut = null | 'left' | 'right'
+function drawFruit(type, r, cut) {
+  ctx.save();
+  if (cut) {
+    ctx.beginPath();
+    if (cut === 'left') ctx.rect(-r - 5, -r - 5, r + 5, 2 * r + 10);
+    else ctx.rect(0, -r - 5, r + 5, 2 * r + 10);
+    ctx.clip();
+  }
+  if (type === 'bomb') { drawBomb(r, cut); ctx.restore(); return; }
+
+  const oval = type === 'lemon' || type === 'kiwi';
+  const rx = oval ? r * 1.12 : r, ry = oval ? r * 0.88 : r;
+
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.beginPath(); ctx.ellipse(3, 5, rx, ry, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = SKIN[type];
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 7); ctx.fill();
+
+  if (type === 'watermelon') {
+    ctx.strokeStyle = '#237a36'; ctx.lineWidth = r * 0.11; ctx.lineCap = 'round';
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * r * 0.38, -r * 0.95);
+      ctx.quadraticCurveTo(i * r * 0.55, 0, i * r * 0.38, r * 0.95);
+      ctx.stroke();
+    }
+  } else if (type === 'orange' || type === 'lemon') {
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * rx * .72, Math.sin(a) * ry * .72, r * .055, 0, 7); ctx.fill();
+    }
+  } else if (type === 'apple') {
+    ctx.strokeStyle = '#5b3a1a'; ctx.lineWidth = r * 0.1; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -r * .88); ctx.quadraticCurveTo(r * .12, -r * 1.3, r * .34, -r * 1.22); ctx.stroke();
+    ctx.fillStyle = '#4caf50';
+    ctx.beginPath(); ctx.ellipse(r * .46, -r * 1.14, r * .3, r * .14, -.4, 0, 7); ctx.fill();
+  }
+
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.ellipse(-rx * .32, -ry * .35, rx * .2, ry * .12, -.6, 0, 7); ctx.fill();
+
+  if (cut) {
+    ctx.fillStyle = FLESH[type];
+    ctx.beginPath(); ctx.ellipse(0, 0, rx * .86, ry * .86, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = type === 'watermelon' ? '#d8f0a8' : 'rgba(255,255,255,.75)';
+    ctx.lineWidth = r * .07;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx * .86, ry * .86, 0, 0, 7); ctx.stroke();
+
+    if (type === 'watermelon') {
+      ctx.fillStyle = '#2a1a1a';
+      [[-.4,-.25],[.35,-.3],[0,.12],[-.25,.42],[.42,.35]].forEach(([sx, sy]) => {
+        ctx.beginPath(); ctx.ellipse(sx * r, sy * r, r * .05, r * .08, .4, 0, 7); ctx.fill();
+      });
+    } else if (type === 'kiwi') {
+      ctx.strokeStyle = '#e8f5c8'; ctx.lineWidth = r * .05;
+      for (let i = 0; i < 10; i++) {
+        const a = i / 10 * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * rx * .7, Math.sin(a) * ry * .7); ctx.stroke();
+      }
+      ctx.fillStyle = '#1c1c1c';
+      for (let i = 0; i < 10; i++) {
+        const a = i / 10 * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(Math.cos(a) * rx * .48, Math.sin(a) * ry * .48, r * .035, 0, 7); ctx.fill();
+      }
+    } else if (type === 'orange' || type === 'lemon') {
+      ctx.strokeStyle = type === 'orange' ? '#ffd98a' : '#fff9b0'; ctx.lineWidth = r * .06;
+      for (let i = 0; i < 8; i++) {
+        const a = i / 8 * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * rx * .78, Math.sin(a) * ry * .78); ctx.stroke();
+      }
+    } else if (type === 'apple') {
+      ctx.fillStyle = '#c9a227';
+      ctx.beginPath(); ctx.ellipse(0, 0, r * .13, r * .2, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#3a2a12';
+      ctx.beginPath(); ctx.arc(-r * .1, -r * .05, r * .035, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(r * .1, r * .08, r * .035, 0, 7); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawBomb(r, cut) {
+  ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = r * .12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -r * .85); ctx.quadraticCurveTo(r * .25, -r * 1.4, r * .62, -r * 1.2); ctx.stroke();
+  ctx.fillStyle = '#ffd93d'; ctx.shadowBlur = 14; ctx.shadowColor = '#ff8a00';
+  ctx.beginPath(); ctx.arc(r * .62, -r * 1.2, r * .14, 0, 7); ctx.fill();
+  ctx.shadowBlur = 0;
+
+  if (cut) {
+    ctx.fillStyle = '#444';
+    ctx.beginPath(); ctx.arc(0, 0, r * .9, 0, 7); ctx.fill();
+    return;
+  }
+  ctx.fillStyle = '#1c1c22';
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.2)';
+  ctx.beginPath(); ctx.ellipse(-r * .32, -r * .35, r * .22, r * .13, -.6, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff4d5a';
+  ctx.beginPath(); ctx.arc(-r * .25, r * .08, r * .08, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(r * .25, r * .08, r * .08, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#ff4d5a'; ctx.lineWidth = r * .06;
+  ctx.beginPath(); ctx.arc(0, r * .28, r * .22, .15 * Math.PI, .85 * Math.PI); ctx.stroke();
+}
+
+// ---------- 音效（Web Audio，无需外部文件） ----------
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function noise(dur, type, freq, vol) {
+  if (!audioCtx) return;
+  const len = Math.floor(audioCtx.sampleRate * dur);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const flt = audioCtx.createBiquadFilter(); flt.type = type; flt.frequency.value = freq;
+  const g = audioCtx.createGain(); g.gain.value = vol;
+  src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+  src.start();
+}
+// 切水果：短促"唰"声 + 轻微高频
+function playSlice() {
+  noise(.13, 'highpass', 2200, .25);
+  tone(880, 1500, .07, .05, 'sine', 0);
+}
+// 炸弹：低频轰鸣 + 下滑音 + 爆炸噪声
+function playBomb() {
+  if (!audioCtx) return;
+  noise(.55, 'lowpass', 340, .6);
+  tone(160, 40, .5, .35, 'sawtooth', 0);
+  tone(90, 30, .55, .28, 'triangle', .02);
+}
+// 连击：音高随连击数递增，双音和弦 + 上扬"嗖"声
+function playCombo(n) {
+  if (!audioCtx) return;
+  const base = 520 * Math.pow(1.09, Math.min(n, 12));  // 每级升 ~9%
+  tone(base, base * 1.5, .16, .14, 'triangle', 0);
+  tone(base * 1.5, base * 2.0, .14, .09, 'sine', .02);
+  noise(.12, 'bandpass', 3200 + n * 120, .14);         // 嗖声
+}
+
+// 通用音调（带频率滑音）
+function tone(f0, f1, dur, vol, type, delay) {
+  if (!audioCtx) return;
+  const t = audioCtx.currentTime + (delay || 0);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+
+// ---------- 流程 ----------
+function updateHUD() {
+  scoreEl.textContent = state.score;
+  livesEl.textContent = '❤️'.repeat(state.lives) + '🖤'.repeat(Math.max(0, 3 - state.lives));
+}
+function startGame() {
+  ensureAudio();
+  state.mode = 'playing';
+  state.score = 0; state.lives = 3;
+  state.fruits = []; state.halves = []; state.particles = []; state.texts = []; state.blade = [];
+  state.spawnTimer = 650; state.lastCut = 0; state.combo = 0; state.elapsed = 0;
+  state.tip = null; state.prevTip = null;
+  state.shake = 0; state.shakeMax = 0; state.flash = 0;
+  updateHUD();
+  startScreen.classList.add('hidden');
+  overScreen.classList.add('hidden');
+  hud.classList.remove('hidden');
+  statusBar.classList.remove('hidden');
+}
+function endGame() {
+  state.mode = 'over';
+  hud.classList.add('hidden'); statusBar.classList.add('hidden');
+  finalScoreEl.textContent = state.score;
+  let best = +(localStorage.getItem('handNinjaBest') || 0);
+  if (state.score > best) { best = state.score; localStorage.setItem('handNinjaBest', best); }
+  bestScoreEl.textContent = '最高分 ' + best;
+  overScreen.classList.remove('hidden');
+}
+
+startBtn.addEventListener('click', async () => {
+  if (!hands) { location.reload(); return; }
+  if (!cameraStarted) {
+    startBtn.disabled = true; startBtn.textContent = '正在开启摄像头…';
+    try {
+      await initCamera();
+      camHint.textContent = '✅ 摄像头已开启 · 伸出食指对准镜头';
+      camHint.style.color = '#8affc1';
+    } catch (e) {
+      showCamFail(e);
+      return;
+    }
+  }
+  startBtn.disabled = false;
+  startGame();
+});
+newWinBtn.addEventListener('click', () => {
+  // 跟随当前页面地址；若是 file:// 则回退到本地安全服务
+  let safeUrl = location.href.split('#')[0];
+  if (!/^https?:/.test(safeUrl) || !window.isSecureContext) safeUrl = 'http://127.0.0.1:8080/index.html';
+  const w = window.open(safeUrl, '_blank');
+  if (!w) {
+    camHint.innerHTML = '浏览器拦截了弹窗，请手动复制这个地址到 <b>Chrome / Edge</b> 地址栏打开：<br><b style="color:#ffd93d">' + safeUrl + '</b>';
+    camHint.style.color = '#ffd93d';
+  }
+});
+mouseBtn.addEventListener('click', () => { mouseMode = true; startGame(); });
+restartBtn.addEventListener('click', startGame);
+
+// 鼠标降级模式：移动鼠标即挥刀
+window.addEventListener('mousemove', e => {
+  if (!mouseMode || state.mode !== 'playing') return;
+  state.prevTip = state.tip || { x: e.clientX, y: e.clientY };
+  state.tip = { x: e.clientX, y: e.clientY };
+  pushBlade(e.clientX, e.clientY);
+  checkSlices();
+});
+
+initMediaPipe();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
